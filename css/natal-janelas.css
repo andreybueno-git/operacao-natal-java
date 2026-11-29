@@ -1,0 +1,163 @@
+/* Operação Natal, camada de estilo "Livro de história na neve": as janelas.
+   O bloco de código (.cod), o console (.con) e o código solto no meio do texto (.jv), com a cor da
+   sintaxe e as marcas dentro do código. Vem depois de css/natal.css.
+
+   A regra desta folha: o que se DIGITA é janela de noite (vidro escuro, caixilho na cor do
+   capítulo, neve no beiral, três lâmpadas na aba); o que SAI é tira de papel de teletipo (papel
+   quente, letra de ameixa, serrilha grande em cima e embaixo, cordão de lampadazinhas no lugar
+   dos furos). De longe, sem ler rótulo nenhum, escuro é código e claro é saída.
+
+   Nenhuma medida muda: só cor, fundo, raio, sombra, border-image e enfeite em pseudo-elemento.
+   Os desenhos desta folha (--d-neve-baixa, --d-neve-baixa-2, --d-tira, --d-tira-campo,
+   --d-tira-correcao, --d-tira-alerta, --d-alerta) nascem no módulo de desenhos das janelas. */
+
+/* ================================================================== código: a janela de noite */
+/* O vidro é um tom mais fundo que var(--janela) no alto, para a palavra-chave rosa passar de 10 de
+   contraste sem desbotar até quase branco. */
+.cod, .q--campo .cod, .q--correcao .cod {
+  background: linear-gradient(180deg, #1C1A4F 0, #16153D 60%, #111030 100%);
+  border-color: var(--tinta); border-radius: 30px 22px 34px 24px / 24px 34px 22px 32px;
+  box-shadow: 0 0 0 6px var(--caixilho, var(--cm)), 0 0 0 9px var(--tinta), 12px 16px 0 5px var(--cod-sombra, var(--sombra-neve));
+}
+.col > .cod:nth-child(2n), .fila > .cod:nth-child(2n) { border-radius: 22px 30px 24px 34px / 34px 24px 32px 22px; }
+/* na página vermelha e na verde a cor do capítulo vira tinta: o caixilho é dourado */
+.q--campo .cod { --caixilho: var(--ouro-2); --cod-sombra: rgba(60, 4, 14, .4); }
+.q--correcao .cod { --caixilho: var(--ouro); --cod-sombra: rgba(0, 0, 0, .3); }
+/* dentro da pilha de papel (slide mesma-tarefa) a sombra é a própria pilha, mas o caixilho fica:
+   css/conceitos.css zera o box-shadow ali e o caixilho é feito de box-shadow */
+.pilha-papel .cod { box-shadow: 0 0 0 6px var(--caixilho, var(--cm)), 0 0 0 9px var(--tinta); }
+
+/* neve no beiral: senta na aresta de fora do caixilho e sobe só 21 px acima da janela, menos que o
+   menor vão entre duas peças (22 px), para nunca cobrir a linha de cima */
+.cod::before { content: ""; position: absolute; z-index: 2; left: -19px; right: -15px; top: -25px; height: 30px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
+.col > .cod:nth-child(2n)::before, .fila > .cod:nth-child(2n)::before { background-image: var(--d-neve-baixa-2); }
+/* sem folga: em duas-condicoes a perna da palavra cursiva do título desce até 5 px da janela */
+.q--duas .cod::before { content: none; }
+
+/* a aba: rótulo claro e três lâmpadas de pisca-pisca (vermelha, dourada, verde-lima), com brilho */
+.cod__aba { border-bottom-color: rgba(195, 207, 255, .22); color: #B9C2F0; }
+.cod__aba i { position: relative; background: none; box-shadow: none; }
+.cod__aba i::before {
+  content: ""; position: absolute; left: -4px; top: -4px; width: 60px; height: 20px; pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 8px, #fff 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 28px 8px, #fff 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 48px 8px, #fff 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 10px 10px, #FF5A6A 0 5.6px, rgba(255, 90, 106, .42) 6.1px, rgba(255, 90, 106, 0) 9.6px),
+    radial-gradient(circle at 30px 10px, #FFC83D 0 5.6px, rgba(255, 200, 61, .42) 6.1px, rgba(255, 200, 61, 0) 9.6px),
+    radial-gradient(circle at 50px 10px, #9FDB4A 0 5.6px, rgba(159, 219, 74, .42) 6.1px, rgba(159, 219, 74, 0) 9.6px);
+}
+
+/* a letra sobre o vidro, contraste medido na foto dos 76 slides: comum 14,7, palavra-chave 10,8,
+   texto entre aspas e número 11,7, comentário 9, número de linha 6,3 */
+.cod pre { color: var(--neve); }
+.ln__n { color: #969BE0; }
+.j-k { color: #FFC6E2; } .j-s { color: #FFD866; } .j-n { color: #BDEE78; } .j-c { color: #A9C1EA; }
+/* o cursor de digitação: bloco dourado, a cor mais clara da janela */
+.ln--dg .ln__c::after { background: var(--ouro-2); }
+
+/* linha marcada e linha em foco: uma moldura dourada (barra à esquerda, fio em cima e embaixo) com
+   um véu bem leve. O véu forte de antes clareava o vidro e tirava um terço do contraste da linha
+   que mais importa; a palavra-chave ganha um rosa mais claro para continuar acima de 10. */
+.ln--marca::before, .ln--foco::before {
+  --fio-cima: inset 0 2px 0 rgba(255, 220, 115, .55); --fio-baixo: inset 0 -2px 0 rgba(255, 220, 115, .55);
+  background: rgba(255, 220, 115, .07); box-shadow: inset 8px 0 0 var(--ouro-2), var(--fio-cima), var(--fio-baixo);
+}
+/* linhas marcadas em seguida formam um bloco só: sem fio entre uma e outra */
+:is(.ln--marca, .ln--foco) + :is(.ln--marca, .ln--foco)::before { --fio-cima: 0 0 transparent; }
+:is(.ln--marca, .ln--foco):has(+ :is(.ln--marca, .ln--foco))::before { --fio-baixo: 0 0 transparent; }
+.ln--marca .j-k, .ln--foco .j-k { color: #FFD3E8; }
+
+/* ------------------------------------------------------------------ marcas e grifos dentro do código
+   A marca pinta o fundo de claro e a letra de escuro. As cores de sintaxe desta folha vêm depois
+   de css/conceitos.css; a marca que tem um seletor só (.mk-fixo) perdia a letra escura para a cor
+   do número: verde-lima sobre dourado, contraste 1,0, nas correções c6 e c7. */
+.cod .mk { border-radius: 5px 7px 5px 8px / 7px 5px 8px 5px; }
+.cod .mk-fixo, .q--forfun .mk-lim { background: var(--ouro-2); color: var(--tinta); }
+/* duas-condicoes: a condição verdadeira era um véu verde a 28% com letra clara por cima (6,5 no
+   número); agora é grifo cheio verde com letra escura, como o grifo rosa da condição falsa */
+.q--duas .mk { background: var(--verde-2); color: #06241F; }
+
+/* ------------------------------------------------------------------ luzes apagadas (a maldição)
+   A folha fica sob a lanterna de css/natal-escuro.css, que escurece a beirada e a penumbra longe do
+   meio: a janela responde com letra mais clara e as três lâmpadas apagam (vidro cinza, sem brilho). */
+body[data-luz="off"]:not(.organizando) .cod__aba { color: #D3D9FA; }
+body[data-luz="off"]:not(.organizando) .cod__aba i::before {
+  background:
+    radial-gradient(circle at 10px 10px, #6A6794 0 4.6px, #8A87B2 5.1px 5.9px, transparent 6.4px),
+    radial-gradient(circle at 30px 10px, #6A6794 0 4.6px, #8A87B2 5.1px 5.9px, transparent 6.4px),
+    radial-gradient(circle at 50px 10px, #6A6794 0 4.6px, #8A87B2 5.1px 5.9px, transparent 6.4px);
+}
+body[data-luz="off"]:not(.organizando) .ln__n { color: #C9CDFF; }
+body[data-luz="off"]:not(.organizando) .j-k { color: #FFD3E8; }
+body[data-luz="off"]:not(.organizando) .j-c { color: #C4D6F5; }
+
+/* ================================================================== console: a tira de teletipo */
+/* O papel, o contorno de tinta, a serrilha e a sombra de neve são uma figura só, em nove fatias
+   (border-image): assim a sombra acompanha os dentes e nada disso é pseudo-elemento por cima do
+   texto. A figura desenha as beiradas; o miolo é o fundo do próprio console, recuado 12 x 14 px
+   para não aparecer nos vãos da serrilha. --con-papel tem de ser a cor do papel da figura.
+   Os quatro remendos de 3 x 10 px ficam atrás do primeiro e do último dente de cada serrilha,
+   onde a fatia do canto encosta na que se repete: sem eles, ampliado três vezes na página
+   vermelha, aparecia ali um fio da cor da página. */
+.con, .q--correcao .con {
+  --con-papel: #FFF4D6; --con-sinal: none;
+  --l1: var(--vermelho-2); --l2: var(--ouro); --l3: var(--lima); --l4: var(--rosa); --l-brilho: rgba(255, 255, 255, .9);
+  background:
+    var(--con-sinal) 3px 9px / 42px 40px no-repeat,
+    linear-gradient(var(--con-papel), var(--con-papel)) 8px 10px / calc(100% - 16px) calc(100% - 20px) no-repeat,
+    linear-gradient(var(--con-papel), var(--con-papel)) left 7.5px top 1px / 3px 10px no-repeat,
+    linear-gradient(var(--con-papel), var(--con-papel)) right 7.5px top 1px / 3px 10px no-repeat,
+    linear-gradient(var(--con-papel), var(--con-papel)) left 7.5px bottom 1px / 3px 10px no-repeat,
+    linear-gradient(var(--con-papel), var(--con-papel)) right 7.5px bottom 1px / 3px 10px no-repeat;
+  border-image: var(--con-tira, var(--d-tira)) 23 21 26 13 / 23px 21px 26px 13px / 0 8px 10px 0 round stretch;
+  box-shadow: none; color: var(--tinta);
+}
+.q--campo .con { --con-tira: var(--d-tira-campo); }
+.q--correcao .con { --con-tira: var(--d-tira-correcao); }
+.con__rot { color: var(--tinta); }
+
+/* os furos do teletipo viraram um cordão de lampadazinhas de cada lado: fio de tinta e duas cores
+   alternadas (vermelho e verde-lima de um lado, dourado e rosa do outro). O ladrilho de 56 px (duas
+   lâmpadas) se ajusta à altura do console (round): nenhuma lâmpada sai cortada no fim do fio. */
+.con::before, .con::after {
+  top: 16px; bottom: 16px; opacity: 1; pointer-events: none;
+  background:
+    radial-gradient(circle at 6px calc(25% - 2px), var(--l-brilho) 0 1.2px, transparent 1.7px) 0 0 / 16px 56px no-repeat round,
+    radial-gradient(circle at 6px calc(75% - 2px), var(--l-brilho) 0 1.2px, transparent 1.7px) 0 0 / 16px 56px no-repeat round,
+    radial-gradient(circle at 50% 25%, var(--la) 0 4.4px, var(--tinta) 4.9px 6.6px, transparent 7.1px) 0 0 / 16px 56px no-repeat round,
+    radial-gradient(circle at 50% 75%, var(--lb) 0 4.4px, var(--tinta) 4.9px 6.6px, transparent 7.1px) 0 0 / 16px 56px no-repeat round,
+    linear-gradient(var(--tinta), var(--tinta)) 50% 0 / 2px 100% no-repeat;
+}
+.con::before { --la: var(--l1); --lb: var(--l3); }
+.con::after { --la: var(--l2); --lb: var(--l4); }
+/* sem luz o cordão apaga: vidro cinza, sem o brilho */
+body[data-luz="off"]:not(.organizando) .con { --l1: #B4B0C8; --l2: #B4B0C8; --l3: #B4B0C8; --l4: #B4B0C8; --l-brilho: transparent; }
+/* quando o Run quebra a maldição (slide quebrada, etapa 1) o cordão dá um tranco e firma, uma vez só */
+.slide.e1 .q--quebrada .con::before, .slide.e1 .q--quebrada .con::after { animation: cordao-acende .5s steps(5, end) backwards; }
+@keyframes cordao-acende { 0% { opacity: .15; } 35% { opacity: 1; } 55% { opacity: .4; } 100% { opacity: 1; } }
+
+/* console de erro: papel rosado e a placa de atenção no alto da margem esquerda (nunca só a cor);
+   o cordão desse lado começa abaixo da placa. Hoje só existe em página branca: na vermelha e na
+   verde ele sairia com a sombra da página branca, mas com o papel certo. */
+.con--alerta, .q--campo .con--alerta, .q--correcao .con--alerta { --con-papel: #FFE1E7; --con-tira: var(--d-tira-alerta); --con-sinal: var(--d-alerta); }
+.con--alerta .con__rot { color: var(--tinta); }
+.con--alerta::before { top: 56px; }
+
+/* ================================================================== código solto no texto */
+/* uma janelinha de noite, com a mesma cor de sintaxe do bloco: no papel, na página vermelha, na
+   verde, no título e dentro das etiquetas */
+.jv, .titulo .jv, .pil .jv { background: var(--janela); color: var(--neve); }
+.jv { border-radius: .34em .5em .36em .52em / .5em .36em .52em .34em; }
+.titulo .jv { border-radius: .2em .28em .2em .3em / .28em .2em .3em .2em; }
+.jv .j-k { color: #FFC6E2; } .jv .j-s { color: #FFD866; } .jv .j-n { color: #BDEE78; }
+/* slide comentarios: na etapa 1 o comentário do BLOCO fica riscado e apagado (o programa não o lê);
+   a regra de origem pegava também o "//" e o barra-asterisco da etiqueta que ensina a escrever, e a
+   etiqueta ficava ilegível (contraste perto de 2). Na etiqueta eles continuam acesos. */
+.slide.e1 .q--comentarios .jv .j-c { opacity: 1; text-decoration: none; }
+/* dentro de uma peça que já é vidro de noite a janelinha some: ganha um fio claro em volta */
+.perg__q .jv, .card--escuro .jv { box-shadow: 0 0 0 2px rgba(195, 207, 255, .34); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.e1 .q--quebrada .con::before, .slide.e1 .q--quebrada .con::after { animation: none; }
+}

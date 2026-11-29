@@ -1,0 +1,293 @@
+/* Operação Natal: a camada de estilo dos slides, "Livro de história na neve, guardado na pasta do agente".
+
+   A folha é uma página de livro de história infantil: papel branco de neve com um toque quente,
+   moldura de caneta torta, neve acumulada em cima dos cartões, bengala doce nas réguas e na rota.
+   As faixas pretas de cima e de baixo viraram margem do próprio papel. O espião se lê em todo slide
+   pelo kicker de smoking: fita de ameixa, letra dourada e a gravata-borboleta vermelha do agente.
+
+   A camada tem sete folhas, nesta ordem (todas depois de css/mundo.css):
+     css/natal-desenhos.css   os desenhos em SVG embutido (GERADO por ferramentas/natal-desenhos.mjs)
+     css/natal.css            as cores, o cabeçalho e as peças de papel de todo slide (este arquivo)
+     css/natal-janelas.css    o código e o console (as janelas), e o código solto no meio do texto
+     css/natal-missoes.css    as peças próprias da abertura e da missão 1
+     css/natal-conceitos.css  as peças de conceito das missões 2 a 5
+     css/natal-pasta.css      a folha como objeto: moldura, pé da página e o que fica por fora
+     css/natal-escuro.css     luzes apagadas, modo organizar, quadros de diálogo e barra
+
+   Regras desta camada: nenhuma medida de peça com texto muda (fonte, largura, altura, padding,
+   margem, espessura de borda). Só cor, fundo, raio, sombra, transform pequeno e enfeite em
+   pseudo-elemento absoluto. Nas peças em que o conferidor mede scrollWidth (cartão, balão, pílula,
+   dica, tabela, lista, título, kicker, bilhete) o enfeite nunca passa mais de 5 px da borda direita.
+   Certo e alerta nunca só pela cor: sempre com o sinal desenhado (bola com visto, triângulo com
+   exclamação). Letra sobre papel é sempre tinta; rosa e dourado puros nunca viram letra pequena. */
+
+:root {
+  /* base: noite azul-arroxeada no lugar do preto, papel de neve no lugar do creme, tinta de ameixa */
+  --preto: #14143A; --preto-2: #1C1B4B; --preto-3: #2A2863;
+  --papel: #FBF8F0; --papel-2: #FFFFFF; --papel-3: #E9E4D8;
+  --tinta: #2A1B3D; --tinta-2: #5A4A6E;
+  --vermelho: #CF2233; --vermelho-2: #E5343F; --vermelho-3: #FF8E99;
+  --ouro: #F5B429; --ouro-2: #FFDC73; --ouro-3: #8F6200;
+  --verde: #2A7F38; --verde-2: #B9E86B; --verde-3: #153F2B;
+  --azul: #4050B5; --azul-2: #C3CFFF; --azul-3: #1A1F5C;
+  --aurora: #58B8D0;
+  /* as cores novas deste universo */
+  --lima: #8DC63F; --rosa: #F26CA7; --gelo: #BFE6F5; --neve: #F4F7FF; --janela: #17163F;
+  --violeta: #5B4BC4; --violeta-2: #9A8CF2;
+  /* vermelho fundo: letra pequena datilografada sobre papel e o fundo da etiqueta de alerta
+     (7,5 para 1 contra o branco; o vermelho vivo dá 4 e não aguenta as luzes apagadas) */
+  --vermelho-t: #A81426;
+  --sombra-neve: rgba(91, 95, 166, .24);
+  --cm-t0: #B5182B;
+}
+
+/* uma cor por capítulo: dourado (abertura), vermelho, dourado, verde-lima, rosa, violeta da noite
+   com dourado, gelo (Plano B). --cm-t0 é a mesma cor escurecida até dar leitura em texto sobre o
+   papel; --cm-2 é a clara, para letra sobre escuro; --cm-tinta é a letra sobre --cm.
+   O vermelho de letra da missão 1 desceu de #C21F31 para #B5182B (6,3 no papel): com as luzes
+   apagadas a palavra cursiva do título media 4,4. */
+[data-m="0"] { --cm: var(--ouro); --cm-2: var(--ouro-2); --cm-tinta: #2A1B3D; --cm-t0: #8F6200; }
+[data-m="1"] { --cm: #D6283A; --cm-2: #FF9AA6; --cm-tinta: #fff; --cm-t0: #B5182B; }
+[data-m="2"] { --cm: var(--ouro); --cm-2: var(--ouro-2); --cm-tinta: #2A1B3D; --cm-t0: #8F6200; }
+[data-m="3"] { --cm: var(--lima); --cm-2: #C9F08A; --cm-tinta: #17280B; --cm-t0: #2F7D32; }
+[data-m="4"] { --cm: var(--rosa); --cm-2: #FFB8D6; --cm-tinta: #2A1B3D; --cm-t0: #C2185B; }
+[data-m="5"] { --cm: var(--violeta); --cm-2: var(--ouro-2); --cm-tinta: #fff; --cm-t0: #4B3BB0; }
+[data-m="6"] { --cm: var(--aurora); --cm-2: #B8E6F2; --cm-tinta: #0E2A33; --cm-t0: #1F6F8B; }
+[data-m] .q { --cm-t: var(--cm-t0, var(--cm)); }
+[data-m] .q--campo, [data-m] .q--correcao { --cm-t: var(--ouro-2); }
+
+/* ------------------------------------------------------------------ margens: marca, missão e número, só em tinta */
+/* no alto da folha só o pisca-pisca de verdade e a neve têm cor: a marca, o nome da missão e o
+   número ficam em tinta cheia (o nome da missão na cor do capítulo media 3,2 a 4,0 na foto, e o
+   "Operação Natal" esmaecido, 4,2 com as luzes apagadas) */
+.hud { color: var(--tinta); }
+.hud__topo, .hud__base, body[data-tipo="cartela"] .hud__topo { background: transparent; }
+.hud__marca span { opacity: 1; }
+.hud__dir #hud-secao { color: var(--tinta); }
+
+/* a rota do trenó: pegadas de tinta na neve; o caminho já feito é uma bengala doce */
+.rota::before { top: 9px; height: 5px; background: radial-gradient(circle, var(--tinta) 0 2px, transparent 2.5px) 0 50% / 15px 5px repeat-x; opacity: .5; }
+.rota::after { top: 5px; height: 12px; border-radius: 7px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px); box-shadow: 0 0 0 2.5px var(--tinta); }
+.rota li { background: var(--papel); border-color: var(--tinta); }
+.rota li:nth-child(1) { --c: var(--vermelho-2); } .rota li:nth-child(2) { --c: var(--ouro); } .rota li:nth-child(3) { --c: var(--lima); }
+.rota li:nth-child(4) { --c: var(--rosa); } .rota li:nth-child(5) { --c: var(--violeta); }
+.rota li.feita { background: var(--c); border-color: var(--tinta); }
+.rota li.atual { background: var(--c); border-color: var(--tinta); box-shadow: 0 0 0 3px var(--papel); }
+/* a missão 5 é uma história só: corpo violeta da noite, acento dourado (aqui, o aro de dentro) */
+.rota li:nth-child(5).feita { box-shadow: inset 0 0 0 2.5px var(--ouro-2); }
+.rota li:nth-child(5).atual { box-shadow: inset 0 0 0 2.5px var(--ouro-2), 0 0 0 3px var(--papel); }
+.rota__nariz { box-shadow: 0 0 0 2.5px var(--tinta), 0 0 0 5px var(--papel); }
+
+/* ------------------------------------------------------------------ a página */
+.q { background: var(--papel); }
+/* o número gigante de cartaz saiu: quem diz o capítulo é a margem de cima e a cartela */
+.q[data-n]::after { content: none; }
+
+/* a bengala doce encostada no título (é a régua do cabeçalho) */
+.q__cab::after { content: ""; position: absolute; left: -68px; top: -8px; width: 60px; height: 117px; background: var(--d-bengala) center / contain no-repeat; transform: rotate(3deg); pointer-events: none; }
+
+/* ------------------------------------------------------------------ kicker de smoking (em TODO slide)
+   Fita de ameixa com fio dourado por dentro, letra dourada (11 para 1 na foto) e a gravata-borboleta
+   vermelha do agente amarrada na ponta. Por baixo, uma segunda folha na cor do capítulo: é ela que
+   diz a missão. Vale igual no papel, na atividade, na correção e na cartela (onde a base punha
+   uma etiqueta branca): o sinal de espião é sempre o mesmo. */
+.kicker, .q--correcao .kicker, .cartela .kicker {
+  background: var(--tinta); color: var(--ouro-2);
+  border-radius: 8px 20px 22px 9px / 9px 18px 21px 8px;
+  box-shadow: inset 0 0 0 2.5px var(--tinta), inset 0 0 0 4px rgba(255, 220, 115, .72), 0 0 0 3px var(--tinta), 7px 8px 0 1px var(--ponta, var(--cm)), 7px 8px 0 4px var(--tinta);
+}
+/* na atividade a cor do capítulo é a própria tinta: a ponta fica dourada, como o relógio */
+.q--campo .kicker { --ponta: var(--ouro-2); }
+/* a gravata: 45 px de largura (a bolinha da base tinha 16) sem mexer na caixa do kicker. Ela cresce
+   por transform e sai um pouco pela ponta esquerda da fita, por cima do contorno. */
+.kicker::before, .q--campo .kicker::before { border-radius: 0; box-shadow: none; background: var(--d-gravata-vermelha) center / contain no-repeat; transform: translateX(-8px) rotate(-7deg) scale(2.8); }
+.titulo { color: var(--tinta); }
+/* missão 5: a palavra cursiva é violeta com o acento dourado por trás (só nas fichas de papel) */
+[data-m="5"] .q--ficha .titulo em { text-shadow: .03em .045em 0 var(--ouro-2); }
+
+/* ================================================================== a fala do Duke: telegrama com fita de correio */
+.tx__dot { border-color: var(--tinta); box-shadow: 4px 6px 0 var(--sombra-neve); }
+/* a fita de correio aéreo (bengala doce) é fundo do próprio balão: assim o canto torto recorta a
+   fita sozinho e o pseudo-elemento da base, que era uma tira reta, sai de cena */
+.tx__fala { background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 13px, #fff 13px 26px) left top / 100% 11px no-repeat, #fff; color: var(--tinta); border-color: var(--tinta); border-radius: 26px 44px 34px 48px / 40px 30px 46px 28px; box-shadow: 8px 10px 0 var(--sombra-neve); }
+.tx__fala::before { content: none; }
+.tx__rot { color: var(--vermelho-t); }
+/* o selo postal com a gravata do agente e o carimbo de correio, no canto do telegrama: liga a aula
+   à carta da entrada. Sobe só 12 px acima do balão (as pernas das letras do título descem até 18 px
+   dele) e acaba antes da primeira linha do texto. Na maldição o canto é do cartaz de procurado:
+   lá o selo não entra. */
+.tx__fala::after { content: ""; position: absolute; right: 26px; top: -16px; width: 96px; height: 62px; background: var(--d-selo-postal) center / contain no-repeat; transform: rotate(4deg); pointer-events: none; }
+.q--maldicao .tx__fala::after { content: none; }
+/* na atividade há 36 px livres acima do balão (o relógio acaba antes): o selo cresce */
+.q--campo .tx__fala::after { top: -34px; width: 124px; height: 80px; }
+.q--campo .tx__fala, .q--campo .dica, .q--campo .tx__dot { box-shadow: 8px 10px 0 rgba(60, 4, 14, .35); }
+
+/* ================================================================== pergunta para a turma */
+.perg__q { background: linear-gradient(180deg, #201E57 0, #17163F 62%, #121133 100%); color: var(--neve); border-radius: 22px 32px 24px 36px / 32px 22px 34px 22px; box-shadow: 0 0 0 3px var(--tinta), 8px 10px 0 3px var(--sombra-neve); }
+.q--campo .perg__q { box-shadow: 0 0 0 3px var(--tinta), 8px 10px 0 3px rgba(60, 4, 14, .4); }
+.perg__r, .perg__r.ok, .perg__r.alerta { color: var(--tinta); border-color: var(--tinta); border-radius: 18px 28px 20px 30px / 26px 18px 28px 20px; box-shadow: 6px 8px 0 var(--sombra-neve); }
+.q--campo .perg__r { box-shadow: 6px 8px 0 rgba(60, 4, 14, .35); }
+/* certo e alerta nunca só pela cor: o sinal desenhado, pendurado no canto de cima do bilhete, do
+   lado esquerdo e por fora da caixa do texto (o texto começa 24 px para dentro e o sinal acaba
+   aos 18). À esquerda ele não conta na largura que o conferidor mede. Some junto com a tarja.
+   No bilhete empilhado sobe só 12 px: a pergunta fica 16 px acima. */
+.perg__r.ok::before, .perg__r.alerta::before { content: ""; position: absolute; left: -26px; top: -26px; width: 44px; height: 44px; background: var(--d-sinal-certo) center / contain no-repeat; transform: rotate(-8deg); pointer-events: none; transition: opacity .25s var(--troca) .35s, transform .4s var(--sai) .35s; }
+.perg__r.alerta::before { background-image: var(--d-sinal-alerta); }
+.perg--pilha .perg__r::before { top: -12px; }
+.perg__r[data-passo]:not(.visto)::before { opacity: 0; transform: rotate(-8deg) scale(.4); transition-delay: 0s; }
+/* a tarja de "confidencial" continua (é do espião), agora de smoking: ameixa com fio dourado */
+.perg__r::after { border-radius: inherit; background: var(--tinta); color: var(--ouro-2); box-shadow: inset 0 0 0 3px var(--tinta), inset 0 0 0 5px rgba(255, 220, 115, .55); }
+
+/* ================================================================== etiquetas de presente */
+.pil { color: var(--tinta); clip-path: none; border-radius: 30px 15px 18px 30px / 28px 14px 16px 30px; box-shadow: 0 0 0 3px var(--tinta), 5px 7px 0 2px var(--sombra-neve); }
+.pil::before { background: var(--papel); box-shadow: 0 0 0 3px var(--tinta); }
+/* certo: lima com letra de tinta (11 para 1). Alerta: vermelho fundo com letra branca (7,5 para 1);
+   o vermelho vivo com letra creme dava 4,0. Calma: papel branco. */
+.pil--alerta { background: var(--vermelho-t); color: #fff; }
+.pil--calma { background: #fff; }
+/* o sinal no lugar do furo da etiqueta: bola com visto, triângulo com exclamação */
+.pil--ok::before, .pil--alerta::before { left: 13px; width: 34px; height: 34px; margin-top: -17px; border-radius: 0; background: var(--d-sinal-certo) center / contain no-repeat; box-shadow: none; }
+.pil--alerta::before { background-image: var(--d-sinal-alerta); }
+/* dentro da etiqueta o negrito herda a cor e não leva grifo: na correção a regra do parágrafo
+   pintava a etiqueta de creme e o negrito de dourado (1,3 e 1,1 sobre a lima; 3,2 sobre o vermelho) */
+.q .q__corpo .pil { color: var(--tinta); }
+.q .q__corpo .pil--alerta { color: #fff; }
+.q .q__corpo .pil b { color: inherit; background: none; }
+.q--campo .pil, .q--correcao .pil { box-shadow: 0 0 0 3px var(--tinta), 5px 7px 0 2px rgba(0, 0, 0, .28); }
+
+/* ================================================================== cartão: recorte de papel, com neve em quem tem céu em cima */
+.card { background: var(--papel-2); border-color: var(--tinta); border-radius: 22px 34px 26px 38px / 34px 24px 36px 22px; box-shadow: 8px 10px 0 0 var(--cm); }
+.card:nth-child(2n) { border-radius: 34px 22px 38px 24px / 24px 36px 22px 34px; }
+/* as variações vêm DEPOIS da regra do cartão: antes, o fundo branco do cartão vencia o do cartão
+   de cor e "A ponte / A linguagem de programação" ficava branco sobre branco */
+.card--ouro { background: #FFE9A6; } .card--rosa { background: #FFDCE8; } .card--verde { background: #E2F5C4; }
+.card--ouro p, .card--rosa p, .card--verde p { color: #4A3B5E; }
+.card--escuro { background: linear-gradient(180deg, #201E57 0, #17163F 62%, #121133 100%); color: var(--neve); }
+.card--escuro p { color: #D9D7F0; }
+.card--cor { background: var(--cm); color: var(--cm-tinta); box-shadow: 8px 10px 0 0 var(--tinta); }
+.card--cor h3, .card--cor p { color: inherit; opacity: 1; }
+.card svg.ico { color: var(--cm-t, var(--vermelho)); }
+/* no cartão de cor o ícone herda a letra (na cor do capítulo ele sumia no fundo) */
+.card--cor svg.ico { color: inherit; }
+/* a neve só pousa no cartão que tem céu livre em cima: o primeiro da coluna, a primeira fileira de
+   uma grade que abre o corpo do slide e os três da ponte. Quem fica embaixo de outra peça (cartão,
+   código, console, balão) não leva neve: ela cobria a borda da peça de cima. Assim também some a
+   fila de neve boiando sobre os cartões que esperam a etapa (.pecas), que nunca são os primeiros. */
+.col > .card:first-child::before, .ponte > .card::before,
+.q__corpo > .g2:first-child > .card:nth-child(-n+2)::before, .q__corpo > .g3:first-child > .card:nth-child(-n+3)::before, .q__corpo > .g4:first-child > .card:nth-child(-n+4)::before,
+.lado > .g2 > .card:nth-child(-n+2)::before {
+  content: ""; position: absolute; left: -13px; right: -5px; top: -29px; height: 47px;
+  background: var(--d-neve-a) center / 100% 100% no-repeat; pointer-events: none;
+}
+.card:nth-child(3n+2)::before { background-image: var(--d-neve-b); }
+.card:nth-child(3n)::before { background-image: var(--d-neve-c); }
+/* cartão apagado à espera da etapa (o primeiro da coluna do editor): a neve apaga junto com ele */
+.card::before { transition: opacity .3s var(--troca); }
+.card[data-passo]:not(.visto)::before { opacity: 0; }
+
+/* ================================================================== tabela: a lista do Papai Noel */
+.tab { clip-path: inset(0 round 22px 30px 24px 32px / 28px 22px 30px 22px); }
+.tab th { background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px) left bottom / 100% 7px no-repeat, var(--janela); color: var(--ouro-2); }
+.tab td { background-color: var(--papel-2); border-bottom: 3px dotted rgba(42, 27, 61, .5); }
+/* sim e não com formas diferentes: o sim é uma pílula, o não é um retângulo */
+.tab .sim, .tab .nao { box-shadow: 0 0 0 2.5px var(--tinta); }
+.tab .sim { border-radius: 999px; background: var(--verde); color: #fff; }
+.tab .nao { border-radius: 5px; background: var(--vermelho); color: #fff; }
+.tab tr.tab--alerta td { background-color: #FFE1E7; }
+
+/* ================================================================== lista: bolas de enfeite e régua de caneta */
+.lst li { border-image: var(--d-risco-duplo) 10 0 / 0 0 9px 0 stretch; }
+.lst li:first-child, .lst--linha li { border-image-width: 9px 0 9px 0; }
+.q--correcao .lst li { border-image-source: var(--d-risco-duplo-claro); }
+.lst li > b { position: relative; box-shadow: inset -5px -5px 0 rgba(0, 0, 0, .16), inset 4px 4px 0 rgba(255, 255, 255, .3), 0 0 0 3px var(--tinta); }
+.lst li > b::before { content: ""; position: absolute; left: 50%; top: -12px; width: 18px; height: 11px; margin-left: -9px; background: var(--ouro-2); border: 3px solid var(--tinta); border-radius: 5px 5px 2px 2px; }
+
+/* ================================================================== dicas: cartas lacradas com o selo dourado */
+.dica { background: #fff; border-color: var(--tinta); border-radius: 20px 30px 24px 32px / 30px 22px 32px 22px; box-shadow: 8px 10px 0 var(--sombra-neve); }
+.dica__rot { color: var(--vermelho-t); }
+/* fechada, a dica é um envelope de correio aéreo de Natal: a fita vermelha e verde-lima dá a volta
+   inteira, as abas se cruzam no meio e o lacre é o selo dourado com a gravata do agente */
+.dica::before {
+  --fita-aerea: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 12px, #fff 12px 20px, var(--lima) 20px 32px, #fff 32px 40px);
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 2px), var(--tinta) calc(50% - 2px), var(--tinta) calc(50% + 2px), transparent calc(50% + 2px)),
+    linear-gradient(to bottom left, transparent calc(50% - 2px), var(--tinta) calc(50% - 2px), var(--tinta) calc(50% + 2px), transparent calc(50% + 2px)),
+    var(--fita-aerea) left top / 100% 10px no-repeat, var(--fita-aerea) left bottom / 100% 10px no-repeat,
+    var(--fita-aerea) left top / 10px 100% no-repeat, var(--fita-aerea) right top / 10px 100% no-repeat,
+    #FFF3DA;
+}
+.dica::after { width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 0; background: var(--d-selo) center / 100% 100% no-repeat; box-shadow: none; }
+.dica[data-passo]:not(.visto) .dica__rot { background: var(--tinta); color: var(--ouro-2); border-radius: 8px; }
+
+/* ================================================================== carimbo */
+/* o segundo fio do carimbo fica por DENTRO da borda (por fora ele engordava a peça em 6 px de cada lado) */
+.selo { border-radius: 10px 14px 9px 13px; outline: 1.5px solid currentColor; outline-offset: -7.5px; }
+/* na atividade o carimbo encostava no relógio (que tem 307 px, não os 250 do mínimo): sobe para a
+   faixa livre acima do título e anda para a esquerda, só por transform; sobram 20 px até o relógio */
+.q--campo .selo--cab { transform: translate(-46px, -30px) rotate(-4deg); }
+/* tinta cheia no carimbo branco da página vermelha (a 92% ele media 4,5 na foto, no limite) */
+.q--campo .selo { opacity: 1; }
+
+/* ================================================================== cronômetro: aparelho de espião, de smoking */
+/* os quatro parafusos dourados são fundo do próprio botão (na base eram um pseudo-elemento
+   estendido por cima dos dígitos) */
+.crono__b { border-color: var(--tinta); border-radius: 22px 28px 20px 26px; background: radial-gradient(circle at 14px 14px, var(--ouro) 3px, transparent 3.6px), radial-gradient(circle at calc(100% - 14px) 14px, var(--ouro) 3px, transparent 3.6px), radial-gradient(circle at 14px calc(100% - 14px), var(--ouro) 3px, transparent 3.6px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), var(--ouro) 3px, transparent 3.6px), linear-gradient(180deg, #332A63, #171331 52%, #261F4F); box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 8px 11px 0 6px rgba(42, 27, 61, .4); color: var(--ouro-2); }
+.crono__b::before { content: none; }
+.crono__b:active { box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 5px 8px 0 6px rgba(42, 27, 61, .4); }
+.crono__t { border-radius: 10px; background: #0B0920; border-color: #05040F; color: #FF5468; text-shadow: 0 0 14px rgba(255, 84, 104, .7); }
+.crono__r { color: var(--ouro-2); }
+.crono--rodando .crono__t { color: #FF7A8A; }
+.crono--fim .crono__t { background: #FF5468; color: #0B0920; }
+
+/* ================================================================== cartela de missão: a estampa do capítulo */
+.cartela { background: #0B0A26; color: var(--neve); }
+.cartela__veu { background: linear-gradient(90deg, rgba(14, 12, 46, .94) 0%, rgba(14, 12, 46, .82) 30%, rgba(14, 12, 46, .26) 58%, rgba(14, 12, 46, 0) 76%), linear-gradient(0deg, rgba(14, 12, 46, .9) 0%, rgba(14, 12, 46, 0) 36%); }
+.cartela--capa .cartela__veu { background: linear-gradient(90deg, rgba(14, 12, 46, .88) 0%, rgba(14, 12, 46, .64) 30%, rgba(14, 12, 46, .1) 55%, rgba(14, 12, 46, 0) 70%), linear-gradient(0deg, rgba(14, 12, 46, .86) 0%, rgba(14, 12, 46, 0) 30%); }
+.cartela__n { background-image: repeating-linear-gradient(-45deg, var(--cm) 0 .1em, #fff .1em .2em); filter: drop-shadow(.022em .03em 0 #0E0C2E) drop-shadow(-.012em -.012em 0 #0E0C2E); }
+.titulo--cartela { color: #fff; }
+/* a sombra da palavra cursiva era preta: agora é a noite da cartela */
+.titulo--cartela em { filter: drop-shadow(0 -.05em 0 #fff) drop-shadow(0 -.012em 0 rgba(14, 12, 46, .5)) drop-shadow(.04em .05em 0 #0E0C2E); }
+.cartela__sub { color: var(--neve); }
+.capa__sub { border-radius: 10px 22px 12px 24px / 18px 10px 20px 12px; box-shadow: 0 0 0 3px #0E0C2E; color: var(--tinta); }
+/* a trilha: cinco bolas de enfeite num cordão de bengala doce */
+.trilha::before { top: 41px; height: 10px; border-radius: 5px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 10px, #fff 10px 20px); box-shadow: 0 0 0 3px #0E0C2E; }
+/* a bola 1 no vermelho do capítulo (o número branco dava 4,0 no vermelho vivo; aqui dá 5,0) */
+.trilha__p:nth-child(1) { --c: #D6283A; --ct: #fff; }
+.trilha__p:nth-child(3) { --c: var(--lima); --ct: #17280B; } .trilha__p:nth-child(4) { --c: var(--rosa); --ct: #2A1B3D; }
+/* a bola 5 conta a mesma história da missão: corpo violeta da noite, estrela dourada */
+.trilha__p:nth-child(5) { --c: var(--violeta); --ct: var(--ouro-2); }
+.trilha__p b { position: relative; box-shadow: inset -8px -8px 0 rgba(0, 0, 0, .2), inset 6px 6px 0 rgba(255, 255, 255, .28), 0 0 0 4px #0E0C2E; }
+.trilha__p b::before { content: ""; position: absolute; left: 50%; top: -16px; width: 26px; height: 15px; margin-left: -13px; background: var(--ouro-2); border: 4px solid #0E0C2E; border-radius: 7px 7px 2px 2px; }
+.trilha__p--depois b { background: #0E0C2E; box-shadow: inset 0 0 0 6px var(--c), 0 0 0 4px #0E0C2E; }
+/* à espera, o violeta da noite some no escuro (2,9): o aro clareia e a estrela já é dourada */
+.trilha__p--depois:nth-child(5) b { color: var(--ouro-2); box-shadow: inset 0 0 0 6px var(--violeta-2), 0 0 0 4px #0E0C2E; }
+.trilha__p--atual b { box-shadow: inset -8px -8px 0 rgba(0, 0, 0, .2), inset 6px 6px 0 rgba(255, 255, 255, .28), 0 0 0 4px #0E0C2E, 0 0 0 11px #fff; }
+/* a bola atual cresce 30%: a tampinha desce um pouco para não encostar na linha dos tópicos (m2) */
+.trilha__p--atual b::before { top: -13px; }
+
+/* ================================================================== atividade: página vermelha, nevando
+   O vermelho da página é um tom abaixo do --vermelho (#CF2233): nele a palavra dourada do título
+   media 3,9 e o carimbo branco 4,5; em #BB1B2B o dourado dá 4,7 e o branco 6,3. */
+.q--campo {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .22) 0 4px, transparent 4.6px) 30px 40px / 190px 170px,
+    radial-gradient(circle, rgba(255, 255, 255, .13) 0 6px, transparent 6.6px) 120px 110px / 250px 230px,
+    radial-gradient(circle, rgba(255, 255, 255, .17) 0 3px, transparent 3.6px) 80px 10px / 140px 150px,
+    #BB1B2B;
+}
+.q--campo .titulo { color: #fff; }
+.q--campo .selo--cab { color: #fff; border-color: #fff; }
+
+/* ================================================================== correção: página verde de azevinho */
+.q--correcao {
+  background:
+    radial-gradient(circle, rgba(255, 220, 115, .3) 0 2.4px, transparent 3px) 60px 30px / 210px 190px,
+    radial-gradient(circle, rgba(255, 255, 255, .16) 0 3.4px, transparent 4px) 150px 120px / 260px 240px,
+    var(--verde-3);
+}
+.q--correcao .titulo { color: #fff; }
+
+/* ------------------------------------------------------------------ movimento reduzido: as transições novas desta folha */
+@media (prefers-reduced-motion: reduce) {
+  .perg__r.ok::before, .perg__r.alerta::before, .card::before { transition: none; }
+}

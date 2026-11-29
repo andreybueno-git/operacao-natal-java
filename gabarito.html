@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>Gabarito de quem apresenta · Operação Natal</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="pg pg--gabarito">
+
+<header class="pg-topo">
+  <p class="pg-marca">N.O.E.L. · Operação Natal</p>
+  <h1>Gabarito de <em>quem apresenta</em></h1>
+  <p class="pg-sub">Esta página não aparece no telão. Abra numa aba à parte ou no celular. Todo código e toda saída daqui foram compilados e rodados de verdade no Java antes de entrar.</p>
+  <nav id="indice" class="pg-indice" aria-label="Atividades"></nav>
+  <p class="pg-links"><a href="index.html">Abrir a apresentação</a> · <a href="#mapa-titulo">Mapa: página do PDF → slide</a> · <a href="#fora-do-pdf">O que não está no PDF</a></p>
+</header>
+
+<main>
+  <section class="pg-bloco">
+    <h2 class="pg-h">Como as atividades mudaram</h2>
+    <p>As 8 atividades ficaram um degrau acima da versão do PDF, sem exagero: o assunto, o objetivo e o tempo de cada uma são os mesmos. O que entrou foi <b>um passo de raciocínio a mais</b>: um caso de borda, a junção de duas coisas já vistas, ou prever o console antes de rodar. Em cada ficha, “No PDF” diz o que o material pedia e “O que mudou” diz o que mudou.</p>
+  </section>
+
+  <div id="gabarito"></div>
+
+  <section class="pg-bloco">
+    <h2 class="pg-h" id="mapa-titulo">Mapa: página do PDF → slide</h2>
+    <p><span id="conta-slides"></span>. O número do slide é o da ordem original; se você reorganizar, o número muda, o conteúdo não. Quatro páginas do PDF repetiam a anterior com a resposta: aqui a resposta aparece numa etapa do mesmo slide.</p>
+    <div id="mapa" class="pg-rolagem"></div>
+  </section>
+
+  <section class="pg-bloco" id="fora-do-pdf">
+    <h2 class="pg-h">O que não está no PDF</h2>
+    <ul class="pg-lista">
+      <li><b>A entrada</b> antes da capa: a praça da vila, com a carta para o Papai Noel. Um clique na caixa de correio, a carta leva dois carimbos e a apresentação começa (uns dois segundos e meio, com som opcional). A agência N.O.E.L. é a moldura da história.</li>
+      <li><b>A vila à noite atrás da folha</b> e o pisca-pisca no alto da tela. As lâmpadas apagam nos slides da maldição e voltam quando o código funciona.</li>
+      <li><b>O cartaz de “procurado”</b> com o Grinch em silhueta, no slide da maldição e no slide final. É brincadeira de cenário: não muda nada do que se ensina.</li>
+      <li><b>As ilustrações que explicam</b> cada conceito: a esteira do algoritmo, a caixa da variável, a cancela do if, a bifurcação do else, a volta do for, o console de 100 linhas, o loop infinito rolando.</li>
+      <li><b>Mensagens de erro de verdade</b> do Java em dois slides (o int que recebe texto e o else fora do lugar), copiadas do compilador.</li>
+      <li><b>Três exemplos conferidos</b> no slide de E, OU e NÃO (true &amp;&amp; false, false || true e !true).</li>
+      <li><b>O passo a mais de cada atividade</b>, com a pergunta “pense antes de rodar” e uma dica nova quando foi preciso.</li>
+    </ul>
+    <p>Nada do conteúdo de Java do PDF foi cortado.</p>
+  </section>
+</main>
+
+<script src="js/codigos.js"></script>
+<script src="js/base.js"></script>
+<script src="js/slides-0-abertura.js"></script>
+<script src="js/slides-1-maldicao.js"></script>
+<script src="js/slides-2-deposito.js"></script>
+<script src="js/slides-3-decisoes.js"></script>
+<script src="js/slides-4-fabrica.js"></script>
+<script src="js/slides-5-nataltech.js"></script>
+<script src="js/atividades.js"></script>
+<script src="js/gabarito.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* Operação Natal, camada de estilo "Livro de história na neve": o que não é slide.
+   As luzes apagadas da maldição (a lanterna do agente e as digitais que só aparecem no escuro),
+   a barra de botões, o foco de teclado, os quadros de diálogo e o modo organizar.
+   Vem depois de css/natal-pasta.css. As digitais (--d-digital-a, -b, -c) são de
+   ferramentas/desenhos/escuro.mjs; a gravata, a neve e a moldura são as das outras áreas. */
+
+/* ================================================================== luzes apagadas: a lanterna do agente
+   Antes era um véu chapado de 26% na folha inteira: a página ficava cinza e o kicker caía para 4,0.
+   Agora o escuro mora na beirada: as duas laterais (mais fundas a dois terços da altura), a margem
+   de baixo e os dois cantos de baixo, onde não há texto, mais a penumbra do facho, que só começa
+   longe do meio. O miolo, onde estão o título e as peças, fica sem véu nenhum.
+   O véu é o ::before do .hud: fica acima dos slides e abaixo da marca e da rota, e não existe nas
+   miniaturas do modo organizar (que só copiam o slide).
+   As três digitais são fosforescentes: estão no mesmo pseudo-elemento, então só aparecem quando ele
+   acende, e ficam onde o véu é mais fundo, na margem de baixo, cada uma entre dois pontos da rota
+   (uma ficava no canto de baixo à esquerda, cortada pela beira da folha, mas caía em cima da casinha).
+   Nenhuma fica sobre texto, peça, casinha ou figurinha: as peças dos slides apagados acabam em
+   y = 970 e o nariz do trenó, nesses slides, não passa de x = 447.
+   (O "none" de reserva nas digitais: se o desenho faltar, a lanterna continua valendo sem elas.) */
+.hud::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--troca);
+  background:
+    var(--d-digital-a, none) 600px 968px / 111px 132px no-repeat,
+    var(--d-digital-b, none) 1378px 980px / 130px 154px no-repeat,
+    var(--d-digital-c, none) 1496px 992px / 104px 124px no-repeat,
+    radial-gradient(ellipse 290px 178px at 0 100%, rgba(6, 7, 28, .92) 0, rgba(6, 7, 28, .7) 36%, rgba(6, 7, 28, .24) 72%, rgba(6, 7, 28, 0) 100%),
+    radial-gradient(ellipse 290px 178px at 100% 100%, rgba(6, 7, 28, .92) 0, rgba(6, 7, 28, .7) 36%, rgba(6, 7, 28, .24) 72%, rgba(6, 7, 28, 0) 100%),
+    radial-gradient(ellipse 96px 62% at 0 66%, rgba(6, 7, 28, .84) 0, rgba(6, 7, 28, .5) 40%, rgba(6, 7, 28, 0) 100%),
+    radial-gradient(ellipse 92px 62% at 100% 66%, rgba(6, 7, 28, .84) 0, rgba(6, 7, 28, .5) 40%, rgba(6, 7, 28, 0) 100%),
+    linear-gradient(to top, rgba(6, 7, 28, .88) 0, rgba(6, 7, 28, .74) 40px, rgba(6, 7, 28, .4) 72px, rgba(6, 7, 28, 0) 96px),
+    /* o facho: uma elipse clara, um pouco acima e à esquerda do meio (onde ficam o título e a
+       primeira peça), e a penumbra crescendo até os cantos. Entrou no acerto, depois que o kicker
+       virou fita de smoking (11 de contraste) e deixou de ser o limite: nos cinco slides apagados o
+       pior texto sob a penumbra continua acima de 4,5 (medido com ferramentas/medir-leitura). */
+    radial-gradient(ellipse 64% 74% at 45% 42%, rgba(6, 7, 28, 0) 0, rgba(6, 7, 28, 0) 56%, rgba(6, 7, 28, .16) 76%, rgba(6, 7, 28, .4) 100%);
+}
+/* com o modo organizar aberto nada disto é pintado (a grade cobre a folha) */
+body[data-luz="off"]:not(.organizando) .hud::before { opacity: 1; }
+
+/* ================================================================== barra de botões: plaquinha de noite, aro dourado e neve */
+.barra { background: linear-gradient(180deg, #221F58, #15143C); border-color: var(--tinta); border-radius: 20px 28px 22px 30px / 26px 20px 28px 20px; box-shadow: 0 0 0 3px var(--ouro), 0 0 0 5.5px var(--tinta), 7px 9px 0 5.5px rgba(3, 4, 18, .5); }
+.barra::before { content: ""; position: absolute; left: -14px; right: -12px; top: -29px; height: 42px; background: var(--d-neve-barra) center / 100% 100% no-repeat; pointer-events: none; }
+/* a barra é fixa a partir do meio da janela: sem nowrap, em 4:3 só sobra metade da largura e
+   "Tela cheia" quebrava em duas linhas */
+.barra button { color: #FFF1C4; border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; white-space: nowrap; }
+.barra button:hover:not(:disabled) { background: var(--ouro-2); color: var(--tinta); }
+.barra button.ligado { color: var(--verde-2); }
+.barra__conta { color: #FFF1C4; white-space: nowrap; }
+.barra__div { background: rgba(255, 220, 115, .45); border-radius: 2px; }
+
+/* ================================================================== foco de teclado
+   Anel dourado de 3 px dentro de um anel de tinta: o dourado sozinho some no papel dos diálogos e
+   das miniaturas, e a tinta sozinha some na noite da barra. Juntos aparecem nos dois. */
+.barra button:focus-visible, .org button:focus-visible, .dialogo button:focus-visible, .dialogo input:focus-visible, .org__link input:focus-visible {
+  outline: 3px solid var(--ouro-2); outline-offset: 2px; box-shadow: 0 0 0 7px var(--tinta);
+}
+
+/* ================================================================== quadros de diálogo: folha do livro, com neve em cima */
+.dialogo { background: rgba(10, 10, 40, .84); anchor-scope: --caixa-do-dialogo; }
+.dialogo__caixa {
+  anchor-name: --caixa-do-dialogo;
+  border-color: var(--tinta); border-radius: 26px 38px 30px 42px / 38px 28px 40px 26px;
+  /* a segunda folha, vermelha, com o mesmo contorno de tinta */
+  box-shadow: 10px 12px 0 0 var(--vermelho-2), 10px 12px 0 3px var(--tinta);
+}
+/* A neve não pode ser filha da caixa: a caixa rola por dentro (overflow: auto) e cortaria o que
+   passa da borda. Fica no véu do diálogo, presa à caixa por âncora de posição. Onde o navegador
+   não tiver âncora, o quadro só fica sem neve. */
+@supports (anchor-name: --a) {
+  .dialogo::before { content: ""; position: absolute; position-anchor: --caixa-do-dialogo; left: calc(anchor(left) - 15px); right: calc(anchor(right) - 11px); bottom: calc(anchor(top) - 20px); height: 42px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
+}
+.dialogo button { border-color: var(--tinta); background: var(--tinta); color: #fff; border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; box-shadow: 3px 4px 0 var(--sombra-neve); }
+.dialogo button:hover { background: var(--preto-3); }
+.dialogo button.secundario { background: var(--papel-2); color: var(--tinta); }
+.dialogo button.secundario:hover { background: var(--ouro-2); }
+.dialogo button.zap { border-color: var(--tinta); }
+.dialogo button.zap:hover { background: #24915B; }
+.dialogo input[type="url"], .dialogo input[type="text"] { border-color: var(--tinta); border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; }
+/* as teclas dos atalhos: tampinhas de papel */
+.dialogo kbd { background: var(--papel-2); border-radius: 7px 9px 7px 10px / 9px 7px 10px 7px; box-shadow: 2px 3px 0 var(--sombra-neve); }
+/* o QR code é para a câmera do celular: fundo branco liso, a margem de sempre e nada por cima.
+   Só o contorno de tinta e um canto pequeno, que não chega nos módulos. */
+.controle__qr { border-color: var(--tinta); border-radius: 10px; }
+.controle__aviso { border-color: var(--tinta); border-radius: 16px 22px 18px 24px / 22px 16px 24px 18px; box-shadow: 5px 7px 0 var(--sombra-neve); }
+
+/* ================================================================== modo organizar: a mesa de recortes
+   Cada miniatura é um recorte de papel branco, com letra de tinta, pousado numa cartolina de cor
+   (rosa, verde-lima, dourado, vermelho) sobre a mesa da noite. O cabeçalho é de smoking, com a
+   régua de bengala doce e a gravata-borboleta do agente no meio dela. */
+.org {
+  color: var(--neve);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .3) 0 1.7px, transparent 2.3px) 30px 40px / 190px 170px,
+    radial-gradient(circle, rgba(255, 255, 255, .18) 0 2.6px, transparent 3.2px) 120px 110px / 250px 230px,
+    radial-gradient(circle, rgba(255, 255, 255, .24) 0 1.2px, transparent 1.8px) 80px 10px / 140px 150px,
+    linear-gradient(180deg, #131139, #0A0E2A);
+}
+.org__topo { position: relative; z-index: 1; background: linear-gradient(180deg, #221F58, #17163F); border-image: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 10px, #fff 10px 20px) 0 0 7 0 / 0 0 7px 0; box-shadow: 0 3px 0 var(--tinta); }
+.org__topo::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 42px; height: 26px; margin-left: -21px; background: var(--d-gravata-vermelha, none) center / contain no-repeat; pointer-events: none; }
+.org__topo h2 { color: #fff; }
+.org__dica, .org__estado { color: #D9D7F0; }
+.org__dica kbd { border-radius: 6px 8px 6px 9px / 8px 6px 9px 6px; }
+.org button { border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; }
+.org button:hover:not(:disabled) { background: var(--ouro-2); border-color: var(--ouro-2); color: var(--tinta); }
+.org__link { border-bottom-color: rgba(195, 207, 255, .3); }
+.org__link input { border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; }
+
+.mini { --cartolina: var(--rosa); background: var(--papel-2); border-color: var(--tinta); border-radius: 16px 22px 18px 24px / 22px 16px 24px 18px; box-shadow: 6px 8px 0 0 var(--cartolina), 6px 8px 0 2px var(--tinta); }
+.mini:nth-child(2n) { border-radius: 22px 16px 24px 18px / 16px 22px 18px 24px; }
+.mini:nth-child(4n+2) { --cartolina: var(--lima); }
+.mini:nth-child(4n+3) { --cartolina: var(--ouro-2); }
+.mini:nth-child(4n) { --cartolina: var(--vermelho-2); }
+.mini:hover { border-color: var(--tinta); box-shadow: 0 0 0 3px var(--ouro-2), 0 0 0 5px var(--tinta), 6px 8px 0 5px var(--cartolina), 6px 8px 0 7px var(--tinta); }
+.mini:focus-visible, .mini:focus { border-color: var(--tinta); box-shadow: 0 0 0 4px var(--ouro-2), 0 0 0 6.5px var(--tinta), 6px 8px 0 6.5px var(--cartolina), 6px 8px 0 8.5px var(--tinta); }
+.mini.mini--pego { border-color: var(--tinta); box-shadow: 0 0 0 4px var(--vermelho-2), 0 0 0 6.5px var(--tinta), 12px 16px 0 6px rgba(3, 4, 18, .5); }
+.mini--fantasma { border-color: var(--tinta); box-shadow: 0 0 0 4px var(--ouro-2), 0 0 0 6.5px var(--tinta), 16px 22px 0 6px rgba(3, 4, 18, .45); }
+/* as duas etiquetas: letra de tinta no dourado e letra branca no vermelho, com contorno */
+.mini--atual::before { z-index: 3; background: var(--ouro-2); color: var(--tinta); border-radius: 7px 10px 8px 11px / 10px 7px 11px 8px; box-shadow: 0 0 0 2px var(--tinta); }
+.mini--pego::after { background: var(--vermelho); color: #fff; border-radius: 10px 7px 11px 8px / 7px 10px 8px 11px; box-shadow: 0 0 0 2px var(--tinta); }
+/* a miniatura é a mesma página de livro: papel nas margens e a mesma moldura torta do .quadro */
+.mini__quadro { background: var(--papel); border-radius: 9px 13px 10px 15px / 12px 9px 14px 10px; box-shadow: 0 0 0 2px var(--tinta); }
+.mini__quadro::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--d-moldura) center / 100% 100% no-repeat; }
+/* capa e cartelas: a moldura sem caracol, igual à do slide (css/natal-pasta.css) */
+.mini__quadro:has(.cartela)::after { background-image: var(--d-moldura-cartela, var(--d-moldura)); }
+/* o número era dourado e o nome era creme: no recorte branco sumiam */
+.mini__n { color: #C21F31; }
+.mini--fora .mini__n::after { color: var(--vermelho); }
+.mini__t { color: var(--tinta); }
+.mini button { border-color: var(--tinta); background: var(--papel-2); color: var(--tinta); box-shadow: 2px 3px 0 var(--sombra-neve); }
+.mini button:hover:not(:disabled) { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+/* o cronômetro das atividades também é um botão: dentro da miniatura ".mini button" e ".org button"
+   o repintavam como os botões da mesa. Aqui volta a pintura de css/natal.css (só cor, fundo e canto). */
+.mini__slide .crono__b { border-color: var(--tinta); border-radius: 22px 28px 20px 26px; background: radial-gradient(circle at 14px 14px, var(--ouro) 3px, transparent 3.6px), radial-gradient(circle at calc(100% - 14px) 14px, var(--ouro) 3px, transparent 3.6px), radial-gradient(circle at 14px calc(100% - 14px), var(--ouro) 3px, transparent 3.6px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), var(--ouro) 3px, transparent 3.6px), linear-gradient(180deg, #332A63, #171331 52%, #261F4F); box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 8px 11px 0 6px rgba(42, 27, 61, .4); color: var(--ouro-2); }
+/* O recorte que acompanha o ponteiro é uma cópia solta no body, fora do .org: os botões dela
+   perdiam o desenho (voltavam a ser botão do sistema, mais altos). Aqui recebem as mesmas medidas
+   que css/tema.css dá a ".org button" e a ".mini__acoes button". */
+.mini--fantasma button { appearance: none; border: 2px solid var(--tinta); padding: 8px 6px; font: 700 11px/1 var(--f-carimbo-u); letter-spacing: .08em; text-transform: uppercase; border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud::before { transition: none; }
+}

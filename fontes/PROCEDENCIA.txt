@@ -1,0 +1,354 @@
+PROCEDÊNCIA DAS FONTES · Operação Natal
+==============================================================================
+Feito em 2026-11-28. Este arquivo descreve os .woff2 desta pasta: de onde veio cada um,
+versão, licença e o que foi recortado. Todos vieram de repositório oficial (Google Fonts
+no GitHub ou repositório do autor). Nenhum veio de site de terceiros.
+
+RESUMO
+------------------------------------------------------------------------------
+  archivo-variavel.woff2                   --f-titulo      74.576 bytes
+  fraunces-gorda-italica.woff2             --f-contraste   21.564 bytes
+  natalina-cursiva.woff2                   --f-natal       15.844 bytes
+  sansita-swashed-preta.woff2              --f-natal-2     19.408 bytes
+  festa-toscana.woff2                      --f-festa       13.620 bytes
+  schibsted-grotesk-variavel.woff2         --f-texto       39.384 bytes
+  schibsted-grotesk-italico.woff2          --f-texto       21.360 bytes
+  jetbrains-mono-variavel.woff2            --f-mono        14.400 bytes
+  jetbrains-mono-italico-variavel.woff2    --f-mono        15.832 bytes
+  courier-prime-negrito.woff2              --f-carimbo     18.548 bytes
+  DSEG7Classic-Bold.woff2                  --f-digito       5.132 bytes
+  TOTAL (11 arquivos)                                     259.688 bytes  = 253.6 KiB (teto combinado: cerca de 450 KB)
+
+LICENÇAS (o texto completo de cada uma está nesta pasta)
+------------------------------------------------------------------------------
+  Archivo            SIL Open Font License 1.1   LICENCA-Archivo-OFL.txt
+  Fraunces           SIL Open Font License 1.1   LICENCA-Fraunces-OFL.txt
+  Schibsted Grotesk  SIL Open Font License 1.1   LICENCA-Schibsted-Grotesk-OFL.txt
+  JetBrains Mono     SIL Open Font License 1.1   LICENCA-JetBrains-Mono-OFL.txt
+  Courier Prime      SIL Open Font License 1.1   LICENCA-Courier-Prime-OFL.txt
+  DSEG               SIL Open Font License 1.1   LICENCA-DSEG-OFL.txt   (com nome reservado "DSEG")
+  Leckerli One       SIL Open Font License 1.1   LICENCA-Leckerli-One-OFL.txt   (com nomes reservados "Leckerli" e "Leckerli One")
+  Sansita Swashed    SIL Open Font License 1.1   LICENCA-Sansita-Swashed-OFL.txt
+  Ewert              SIL Open Font License 1.1   LICENCA-Ewert-OFL.txt   (com nome reservado "Ewert")
+
+  A OFL permite usar, embutir, modificar e redistribuir, inclusive em trabalho comercial, desde que a
+  licença e o aviso de direitos acompanhem a fonte e que a fonte não seja vendida sozinha.
+  Quando a licença reserva um nome ("Reserved Font Name"), uma versão MODIFICADA não pode continuar usando
+  esse nome. Recortar é modificar. Por isso há três caminhos nesta pasta: família sem nome reservado,
+  recortada à vontade (Archivo, Fraunces, Schibsted, JetBrains Mono, Courier Prime, Sansita Swashed);
+  família com nome reservado entregue como arquivo oficial intacto (DSEG); e família com nome reservado
+  recortada e RENOMEADA (Leckerli One virou "Natalina Cursiva"; Ewert virou "Festa Toscana"). O aviso de
+  direitos e a licença dos autores continuam dentro do arquivo; o que mudou foi o nome da fonte em todos
+  os campos que o apresentam como nome (campos "name" 1, 3, 4, 6 e 16). Na Natalina Cursiva o campo 18
+  (nome de menu no Mac) ainda dizia "Leckerli One" e foi retirado em 29/11/2026.
+  Dentro de cada .woff2 recortado continuam gravados o aviso de direitos e a licença originais, e foi
+  acrescentada uma nota no campo de descrição dizendo que é versão recortada (campo "name" 10).
+
+COMO FOI FEITO O RECORTE (vale para todos os arquivos recortados)
+------------------------------------------------------------------------------
+  Ferramenta: fontTools 4.60.1 (fontTools.subset e fontTools.varLib.instancer) com brotli 1.2.1,
+  em Python 3.13, num ambiente virtual fora do projeto. Nada foi instalado no sistema.
+
+  Caracteres mantidos:
+    U+0020 a U+007E   ASCII inteiro
+    U+00A0 a U+00FF   Latin-1 inteiro: todos os acentos do português, · ° ª º × « » ¡ ¿ etc.
+    U+2013 –  U+2014 —  U+2018 ‘  U+2019 ’  U+201C “  U+201D ”  U+2026 …
+    U+2190 ←  U+2191 ↑  U+2192 →  U+2193 ↓          (só onde a fonte tem)
+    U+2713 ✓  U+2715 ✕                               (só onde a fonte tem)
+    extras não pedidos, por serem baratos e úteis em aula (só onde a fonte tem):
+    U+2022 •  U+2032 ′  U+2033 ″  U+2212 −  U+2260 ≠  U+2264 ≤  U+2265 ≥
+  Retirado: todos os outros caracteres (grego, cirílico, vietnamita, símbolos), os nomes internos de
+  glifo, a assinatura digital (tabela DSIG) e as features OpenType que não estão na lista de cada arquivo.
+  Mantido: os contornos originais, as instruções de hinting, as métricas, o kerning, e os campos de
+  direitos, autoria, versão e licença.
+  NENHUM arquivo ficou com ligaduras: nem as de programação da mono, nem fi/fl das outras.
+  Assim, em qualquer das fontes, o que se digita é o que aparece.
+
+  Para refazer, o equivalente em linha de comando é:
+    (só nos arquivos com eixo limitado ou fixado)
+    fonttools varLib.instancer ORIGEM.ttf EIXO=VALOR ... -o TEMP.ttf
+    pyftsubset TEMP.ttf --flavor=woff2 --output-file=SAIDA.woff2 \
+      --unicodes=U+0020-007E,U+00A0-00FF,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,\
+U+2190-2193,U+2713,U+2715,U+2022,U+2032,U+2033,U+2212,U+2260,U+2264,U+2265 \
+      --layout-features=<lista do arquivo> --name-IDs='*' --name-languages='*' \
+      --notdef-outline --no-glyph-names
+    (só nas duas renomeadas) trocar os campos "name" 1, 3, 4, 6 e 16 pelo nome novo e retirar o 18,
+    se houver (no fontTools: fonte['name'].removeNames(nameID=18)), e salvar de novo em woff2.
+  A construção foi feita com SOURCE_DATE_EPOCH=1795824000 (28/11/2026, 0h UTC) e conferida: rodar duas
+  vezes dá os mesmos bytes.
+
+ARQUIVO POR ARQUIVO
+------------------------------------------------------------------------------
+
+archivo-variavel.woff2   (--f-titulo: títulos e cartelas em caixa alta)
+  Família e corte   Archivo, variável (por dentro o arquivo se apresenta como "Archivo SemiBold", sua instância padrão)
+  Autoria           Omnibus-Type (Héctor Gatti e equipe)
+  Versão            Version 2.001
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Archivo-OFL.txt. Sem "Reserved Font Name" (quem registra que Archivo é marca da Omnibus-Type é o campo "name" 7 da própria fonte).
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/archivo/Archivo[wdth,wght].ttf
+                    (o Google Fonts registra como fonte primária https://github.com/Omnibus-Type/Archivo,
+                     commit b5d63988ce19d044d3e10362de730af00526b672)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf
+  sha256 da origem  0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053
+  Tamanho           origem 658.596 bytes, 834 glifos  →  entregue 74.576 bytes, 245 glifos
+  sha256 entregue   8294c8d563d83221068a10acfc06ec243a5131fbb3bf4b1a488c95ec17a1c882
+  Eixos na origem   wght 100-900; wdth 62-125
+  Eixos no entregue wght 100-900 (padrão 600); wdth 62-125 (padrão 100)  → mantidos inteiros
+  Features mantidas case, ccmp, pnum, rvrn, tnum, zero, kern
+  Features tiradas  aalt, dnom, frac, liga, lnum, locl, mark, mkmk, numr, onum, ordn, sinf, subs, sups
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: U+2713 ✓, U+2715 ✕
+  Obs.: Os dois eixos foram mantidos inteiros. No css/fontes.css o mesmo arquivo aparece com dois nomes de família:
+        "Archivo Estreita" (largura declarada 62% a 75%, é a que --f-titulo usa) e "Archivo" (62% a 125%).
+
+fraunces-gorda-italica.woff2   (--f-contraste: uma palavra de destaque dentro do título)
+  Família e corte   Fraunces · Fraunces 72pt SuperSoft Black NonWonky Italic
+  Autoria           Undercase Type (Phaedra Charles e Flavia Zimbardi)
+  Versão            Version 1.000;[b76b70a41]
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Fraunces-OFL.txt. Sem "Reserved Font Name".
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf
+                    (o Google Fonts registra como fonte primária https://github.com/undercasetype/Fraunces,
+                     commit d6d385783609ceb11ac0f220f3abd9f1631c8a36)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/fraunces/Fraunces-Italic%5BSOFT,WONK,opsz,wght%5D.ttf
+  sha256 da origem  b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01
+  Tamanho           origem 414.904 bytes, 698 glifos  →  entregue 21.564 bytes, 233 glifos
+  sha256 entregue   4c6f248931984a64b8b96ae6cd548e3f3ee7f450c9cc84fd256401597723dd86
+  Eixos na origem   opsz 9-144; wght 100-900; SOFT 0-100; WONK 0-1
+  Eixos no entregue nenhum (arquivo estático)  → os quatro eixos foram fixados em opsz 72, SOFT 100, WONK 0, wght 900
+  Features mantidas rvrn, kern
+  Features tiradas  case, liga, ss01
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: U+2190 ←, U+2191 ↑, U+2192 →, U+2193 ↓, U+2713 ✓, U+2715 ✕
+  Obs.: É a instância que o projeto Fraunces chama de "72pt SuperSoft Black Italic", com as hastes "wonk" desligadas.
+        A feature rvrn ficou de propósito: é ela que troca b d h k l v w & pelas formas simples nesta instância.
+        Sem ela as hastes com bandeira voltam (foi conferido na tela).
+
+natalina-cursiva.woff2   (--f-natal: a palavra de Natal no título (cursiva gorda))
+  Família e corte   Leckerli One · Natalina Cursiva
+  Autoria           Gesine Todt
+  Nome trocado      de "Leckerli One" para "Natalina Cursiva" (a licença reserva o nome original)
+  Versão            Version 1.001
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Leckerli-One-OFL.txt. TEM nomes reservados ("Leckerli" e "Leckerli One"): por isso a versão recortada troca de nome.
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/leckerlione/LeckerliOne-Regular.ttf
+                    (o Google Fonts registra como fonte primária https://github.com/googlefonts/googlefontdirectory-hg,
+                     commit 52f780bc9d197280a9f430574e179a5f233c56b6)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/leckerlione/LeckerliOne-Regular.ttf
+  sha256 da origem  3f38ed99a07ab426eaa64c7d5773850a5dc8e6719b03125efce2cfbc82b083d7
+  Tamanho           origem 43.212 bytes, 217 glifos  →  entregue 15.844 bytes, 199 glifos
+  sha256 entregue   4ae2d5f825ee9bbfa122107ac6bb8563d1223e17dd347645a0dc7495c9770967
+                    (até 28/11/2026: 7e1e581b2f1c816ec89c58e8d3766961a3280b91fc516b57cfcda2e1c5bbcc02, com o
+                     campo "name" 18 ainda "Leckerli One"; de um para o outro só mudaram a tabela name e a soma
+                     de verificação do head: desenhos, métricas e kerning são os mesmos bytes)
+  Features mantidas kern
+  Features tiradas  nenhuma
+  Hinting           a origem não traz instruções por glifo (fonte estática); nada foi retirado
+  Pedidos que a fonte não tem: U+2026 …, U+2190 ←, U+2191 ↑, U+2192 →, U+2193 ↓, U+2713 ✓, U+2715 ✕
+  Extras que a fonte não tem:  U+2032 ′, U+2033 ″, U+2260 ≠, U+2264 ≤, U+2265 ≥
+  Obs.: Por dentro e no css/fontes.css a fonte se chama "Natalina Cursiva". É a Leckerli One recortada; o desenho não mudou.
+        Não tem reticências nem setas. No CSS vem com size-adjust de 111% para casar com a caixa alta da Archivo.
+
+sansita-swashed-preta.woff2   (--f-natal-2: alternativa para a palavra de Natal)
+  Família e corte   Sansita Swashed · Sansita Swashed Black
+  Autoria           Pablo Cosgaya (Omnibus-Type), desenvolvida por Aldo De Losa
+  Versão            Version 1.003
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Sansita-Swashed-OFL.txt. Sem "Reserved Font Name".
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/sansitaswashed/SansitaSwashed[wght].ttf
+                    (o Google Fonts registra como fonte primária https://github.com/Omnibus-Type/Sansita-Swashed,
+                     commit 4b18bac65511ce185c1dc687472a8c77bdc6cc4d)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/sansitaswashed/SansitaSwashed%5Bwght%5D.ttf
+  sha256 da origem  a6ff6619f22d01eb9582fb00a38052d7afba404ff5868be9bddf37e2888a1c6a
+  Tamanho           origem 234.096 bytes, 1192 glifos  →  entregue 19.408 bytes, 231 glifos
+  sha256 entregue   e3806dd00ae1f2d56a666143d6a6e4df6786ef6345b1bdada685d3f5e10e857f
+  Eixos na origem   wght 300-900
+  Eixos no entregue nenhum (arquivo estático)  → o eixo de peso foi fixado em 900
+  Features mantidas kern
+  Features tiradas  aalt, calt, case, ccmp, cpsp, cswh, dlig, dnom, frac, liga, lnum, locl, mark, mgrk, numr, onum, ordn, pnum, salt, sinf, ss01, subs, sups, swsh, tnum, zero
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: U+2190 ←, U+2191 ↑, U+2192 →, U+2193 ↓, U+2713 ✓, U+2715 ✕
+  Obs.: No css/fontes.css aparece como "Sansita Swashed Preta" (size-adjust de 104%). Ficaram de fora as ligaduras e os floreios alternativos.
+
+festa-toscana.woff2   (--f-festa: números gigantes das missões e palavra curta em caixa alta)
+  Família e corte   Ewert · Festa Toscana
+  Autoria           Johan Kallas e Mihkel Virkus
+  Nome trocado      de "Ewert" para "Festa Toscana" (a licença reserva o nome original)
+  Versão            Version 1.001
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Ewert-OFL.txt. TEM nome reservado ("Ewert"): por isso a versão recortada troca de nome.
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/ewert/Ewert-Regular.ttf
+                    (o Google Fonts registra como fonte primária https://github.com/googlefonts/ewert,
+                     commit 2923c2b66dd871ce269cccaba064c6621d1dec0e)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ewert/Ewert-Regular.ttf
+  sha256 da origem  8a7eb23adce5193b61bc1843d752f37c208c163dd6db2fc1b64791791969f4ab
+  Tamanho           origem 70.752 bytes, 222 glifos  →  entregue 13.620 bytes, 198 glifos
+  sha256 entregue   35bf53f05510c31aa2737aefa2388aa0160dda6c882f057014e9fabf9fc06eb2
+  Features mantidas nenhuma (o arquivo não tem tabela de substituição)
+  Features tiradas  nenhuma
+  Hinting           a origem não traz instruções por glifo (fonte estática); nada foi retirado
+  Pedidos que a fonte não tem: U+00A0  , U+00AD (hífen condicional, invisível), U+00B5 µ, U+2190 ←, U+2191 ↑, U+2192 →, U+2193 ↓, U+2713 ✓, U+2715 ✕
+  Extras que a fonte não tem:  U+2032 ′, U+2033 ″, U+2260 ≠, U+2264 ≤, U+2265 ≥
+  Obs.: Por dentro e no css/fontes.css a fonte se chama "Festa Toscana". É a Ewert recortada; o desenho não mudou.
+        Não tem espaço inseparável (U+00A0), micro (µ) nem setas. Só serve em caixa alta e algarismos.
+
+schibsted-grotesk-variavel.woff2   (--f-texto: texto corrido (romano))
+  Família e corte   Schibsted Grotesk, variável (por dentro o arquivo se apresenta como "Schibsted Grotesk Regular", sua instância padrão)
+  Autoria           Bakken & Bæck e Henrik Kongsvoll, para a Schibsted
+  Versão            Version 1.100;gftools[0.9.25]
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Schibsted-Grotesk-OFL.txt. Sem "Reserved Font Name".
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/schibstedgrotesk/SchibstedGrotesk[wght].ttf
+                    (o Google Fonts registra como fonte primária https://github.com/schibsted/schibsted-grotesk,
+                     commit d485f61f105e1b3935f4d21dfb4d371359798603)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/schibstedgrotesk/SchibstedGrotesk%5Bwght%5D.ttf
+  sha256 da origem  6ceeadf6be8e1fd7687011c7fa38ed0edd1abe967a0b73d97caec183552e823d
+  Tamanho           origem 176.068 bytes, 583 glifos  →  entregue 39.384 bytes, 270 glifos
+  sha256 entregue   1e2503bc20bd4cfacb6ddc43e17ea530a65775a49f53800f3b51ae178ada1eec
+  Eixos na origem   wght 400-900
+  Eixos no entregue wght 400-900 (padrão 400)  → mantidos inteiros
+  Features mantidas case, pnum, tnum, zero, kern
+  Features tiradas  aalt, calt, ccmp, dlig, dnom, frac, liga, locl, mark, mkmk, numr, ordn, sups
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: U+00AD (hífen condicional, invisível), U+2713 ✓, U+2715 ✕
+
+schibsted-grotesk-italico.woff2   (--f-texto: texto corrido (itálico))
+  Família e corte   Schibsted Grotesk · Schibsted Grotesk Italic
+  Autoria           Bakken & Bæck e Henrik Kongsvoll, para a Schibsted
+  Versão            Version 1.100;gftools[0.9.25]
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Schibsted-Grotesk-OFL.txt. Sem "Reserved Font Name".
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/schibstedgrotesk/SchibstedGrotesk-Italic[wght].ttf
+                    (o Google Fonts registra como fonte primária https://github.com/schibsted/schibsted-grotesk,
+                     commit d485f61f105e1b3935f4d21dfb4d371359798603)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/schibstedgrotesk/SchibstedGrotesk-Italic%5Bwght%5D.ttf
+  sha256 da origem  b49fedb6f3a2ff9b43e13351888641505dc8e5f300941e597eecbc3f52ba357b
+  Tamanho           origem 181.440 bytes, 583 glifos  →  entregue 21.360 bytes, 270 glifos
+  sha256 entregue   b264b708e68b7d29116fb77d2e40d4b666d0c3e7360eb6cd042b385a49ce2905
+  Eixos na origem   wght 400-900
+  Eixos no entregue nenhum (arquivo estático)  → o eixo de peso foi fixado em 400
+  Features mantidas case, pnum, tnum, zero, kern
+  Features tiradas  aalt, calt, ccmp, dlig, dnom, frac, liga, locl, mark, mkmk, numr, ordn, sups
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: U+00AD (hífen condicional, invisível), U+2713 ✓, U+2715 ✕
+  Obs.: O itálico original é variável (400 a 900). Aqui só o peso 400, para não pesar: negrito itálico, se pedido,
+        é engrossado pelo navegador. A versão variável inteira do itálico custaria cerca de 42 KB em vez de 21 KB.
+
+jetbrains-mono-variavel.woff2   (--f-mono: código Java (romano))
+  Família e corte   JetBrains Mono, variável (por dentro o arquivo se apresenta como "JetBrains Mono Regular", sua instância padrão)
+  Autoria           JetBrains (Philipp Nurullin e Konstantin Bulenkov)
+  Versão            Version 2.304
+  Licença           SIL Open Font License 1.1, texto em LICENCA-JetBrains-Mono-OFL.txt. Sem "Reserved Font Name" (a fonte só registra que JetBrains Mono é marca da JetBrains s.r.o.).
+  Origem            https://github.com/JetBrains/JetBrainsMono  (tag v2.304)
+                    commit cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9
+                    arquivo fonts/variable/JetBrainsMono[wght].ttf
+  Baixado de        https://raw.githubusercontent.com/JetBrains/JetBrainsMono/cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9/fonts/variable/JetBrainsMono%5Bwght%5D.ttf
+  sha256 da origem  662a196d58f1183bf2d77428b6d5283fe3f45161ab021bea4036bc98e5cac016
+  Tamanho           origem 303.144 bytes, 1743 glifos  →  entregue 14.400 bytes, 232 glifos
+  sha256 entregue   8cf5af58a367b103fafd1a9259482d8c803ca6231989290914641e450973756d
+  Eixos na origem   wght 100-800
+  Eixos no entregue wght 400-800 (padrão 400)  → o eixo de peso foi reduzido de 100-800 para 400-800
+  Features mantidas zero
+  Features tiradas  aalt, calt, case, ccmp, cv01, cv02, cv03, cv04, cv05, cv06, cv07, cv08, cv09, cv10, cv11, cv12, cv14, cv15, cv16, cv17, cv18, cv19, cv20, cv99, frac, locl, mark, mkmk, ordn, sinf, ss01, ss02, ss19, ss20, subs, sups
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: nenhum, está tudo
+  Obs.: ATENÇÃO, é o ponto mais importante desta pasta: a fonte original tem ligaduras de programação
+        (a feature calt troca != por um sinal de diferente, <= por menor-ou-igual, junta == e ++ etc.).
+        No recorte a feature calt foi retirada e, com ela, todos os glifos de ligadura: o arquivo entregue não
+        tem como juntar dois sinais. Só sobrou a feature zero (zero cortado, opcional).
+        A JetBrains publica uma versão oficial sem ligaduras (JetBrains Mono NL), mas só em pesos fixos; como os
+        slides pedem 500, 600 e 700, foi usada a variável oficial e as ligaduras saíram aqui.
+
+jetbrains-mono-italico-variavel.woff2   (--f-mono: código Java (itálico, comentários))
+  Família e corte   JetBrains Mono, variável itálica (por dentro o arquivo se apresenta como "JetBrains Mono Italic", sua instância padrão)
+  Autoria           JetBrains (Philipp Nurullin e Konstantin Bulenkov)
+  Versão            Version 2.304
+  Licença           SIL Open Font License 1.1, texto em LICENCA-JetBrains-Mono-OFL.txt. Sem "Reserved Font Name" (a fonte só registra que JetBrains Mono é marca da JetBrains s.r.o.).
+  Origem            https://github.com/JetBrains/JetBrainsMono  (tag v2.304)
+                    commit cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9
+                    arquivo fonts/variable/JetBrainsMono-Italic[wght].ttf
+  Baixado de        https://raw.githubusercontent.com/JetBrains/JetBrainsMono/cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9/fonts/variable/JetBrainsMono-Italic%5Bwght%5D.ttf
+  sha256 da origem  f115aaa12113718c02ce72864fe6823b87241bc23d3e44cf1220155f861063f2
+  Tamanho           origem 308.888 bytes, 1730 glifos  →  entregue 15.832 bytes, 232 glifos
+  sha256 entregue   9d5f121567df5c84352c8496262fdc258cbda35ab78c89f6e45e034ee56e52fc
+  Eixos na origem   wght 100-800
+  Eixos no entregue wght 400-800 (padrão 400)  → o eixo de peso foi reduzido de 100-800 para 400-800
+  Features mantidas zero
+  Features tiradas  aalt, calt, case, ccmp, cv01, cv02, cv03, cv04, cv05, cv06, cv07, cv08, cv09, cv10, cv11, cv12, cv14, cv15, cv16, cv17, cv18, cv19, cv20, cv99, frac, locl, mark, mkmk, ordn, sinf, ss01, ss02, ss19, ss20, subs, sups
+  Hinting           a origem não traz instruções por glifo (fonte variável); nada foi retirado
+  Pedidos que a fonte não tem: nenhum, está tudo
+  Obs.: Mesmo tratamento do romano: sem calt, sem glifos de ligadura, só a feature zero.
+
+courier-prime-negrito.woff2   (--f-carimbo: carimbo, kicker, rótulo de dossiê)
+  Família e corte   Courier Prime · Courier Prime Bold
+  Autoria           Alan Dague-Greene, para a Quote-Unquote Apps
+  Versão            Version 3.018
+  Licença           SIL Open Font License 1.1, texto em LICENCA-Courier-Prime-OFL.txt. Sem "Reserved Font Name".
+  Origem            https://github.com/google/fonts
+                    commit 5026800714d07231937d92eb4cceabf06e05d74e
+                    arquivo ofl/courierprime/CourierPrime-Bold.ttf
+                    (o Google Fonts registra como fonte primária https://github.com/quoteunquoteapps/CourierPrime,
+                     commit 7fd585a2dd4c1612c79b3308e300923d1c13df93)
+  Baixado de        https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/courierprime/CourierPrime-Bold.ttf
+  sha256 da origem  ff1f38786c849d1c41fa8e447960abdb2bd75fdfb0cfcdeb524fad65a5af3638
+  Tamanho           origem 72.856 bytes, 415 glifos  →  entregue 18.548 bytes, 215 glifos
+  sha256 entregue   d29620f60fa39d3e34221fa5705e64e792e74370a8b8596529100c3144be8e62
+  Features mantidas nenhuma (o arquivo não tem tabela de substituição)
+  Features tiradas  aalt, case, frac, locl, ordn, sups
+  Hinting           mantido
+  Pedidos que a fonte não tem: U+2190 ←, U+2191 ↑, U+2192 →, U+2193 ↓, U+2713 ✓, U+2715 ✕
+  Obs.: Só o corte Bold. No css/fontes.css ele responde por qualquer peso pedido (faixa 1 a 1000),
+        para o navegador nunca fabricar um negrito falso em cima dele.
+
+DSEG7Classic-Bold.woff2   (--f-digito: cronômetro de sete segmentos)
+  Família e corte   DSEG7 Classic · Bold
+  Autoria           keshikan
+  Versão            0.46
+  Licença           SIL Open Font License 1.1 com nome reservado "DSEG", texto em LICENCA-DSEG-OFL.txt
+  Origem            https://github.com/keshikan/DSEG  (repositório do autor, versão estável v0.46)
+  Baixado de        https://github.com/keshikan/DSEG/releases/download/v0.46/fonts-DSEG_v046.zip
+  sha256 do zip     a6c2f43520971ca8067262e78d49025e605f749bf716ec5394bad9a0ee1c238c
+                    dentro dele: fonts-DSEG_v046/DSEG7-Classic/DSEG7Classic-Bold.woff2
+  Tamanho           5.132 bytes, 72 glifos
+  sha256 entregue   ec2e7499bc8ac8f8225e1fb6a5d45ff6083c6e2b0efbaf99d37fa7b42a5767ff
+  O QUE FOI FEITO   NADA. É o woff2 oficial, byte a byte (conferido contra o zip). Por causa do nome
+                    reservado, recortar obrigaria a trocar o nome da fonte; e ela já pesa 5 KB.
+  O que tem         0 a 9, dois-pontos, hífen, ponto, grau, sublinhado, exclamação (casa apagada) e
+                    letras sem acento. Não tem acentos nem pontuação comum: é só para o cronômetro.
+
+GLIFOS PEDIDOS QUE FICARAM DE FORA (porque a fonte original não tem)
+------------------------------------------------------------------------------
+  ✓ ✕                      não têm: Leckerli/Natalina, Sansita Swashed, Ewert/Festa, Archivo, Fraunces, Schibsted, Courier Prime. Têm: JetBrains Mono
+  → ← ↑ ↓                  não têm: Leckerli/Natalina, Sansita Swashed, Ewert/Festa, Fraunces, Courier Prime. Têm: Archivo, Schibsted, JetBrains Mono
+  “ ” ‘ ’ — – · … ° ª º ×  não têm: Leckerli/Natalina. Têm: Sansita Swashed, Ewert/Festa, Archivo, Fraunces, Schibsted, JetBrains Mono, Courier Prime
+  acentos do português     todas têm
+  U+00AD                   hífen condicional (invisível): sem glifo em Ewert/Festa, Schibsted; o navegador resolve sozinho
+  extras • ′ ″ − ≠ ≤ ≥     faltam: Leckerli/Natalina sem ′ ″ ≠ ≤ ≥; Ewert/Festa sem ′ ″ ≠ ≤ ≥
+  Para não cair em fonte do sistema, o css/fontes.css declara a família "Marcas Mono", que empresta da
+  mono exatamente estes seis sinais (→ ← ↑ ↓ ✓ ✕) e entra logo depois de cada família nas variáveis.
+  As reticências que faltam na Natalina caem na fonte de reserva do sistema.
+  O DSEG7 não entra nesta conta: nunca foi para texto.
+
+O QUE FOI AVALIADO E NÃO ENTROU
+------------------------------------------------------------------------------
+  Com nome reservado na licença (recortar exigiria renomear): IBM Plex Sans e Mono ("Plex"), Source Sans 3
+  e Source Code Pro ("Source"), Intel One Mono ("Intel"), Mona Sans ("Mona"), Zalando Sans ("Zalando"),
+  Playfair Display, Stardos Stencil, Berkshire Swash, Allerta Stencil.
+  Special Elite (Apache 2.0): bonita como máquina de escrever gasta, mas pesa 50 KB, só tem um peso (os
+  rótulos pedem negrito) e nela 0 e O, 1 e l são iguais. A Courier Prime Bold resolve com 19 KB.
+  JetBrains Mono NL (a oficial sem ligaduras): só existe em pesos fixos; os slides usam 500, 600 e 700.
+
+CONFERÊNCIA
+------------------------------------------------------------------------------
+  ferramentas/fontes-teste.html (fica na cópia de trabalho do projeto; não vai para a versão publicada)
+  abre por file://, carrega css/fontes.css e diz, no próprio navegador, se
+  cada família carregou, se é ela que está na tela, e se a mono mostra == != <= >= && || ++ -- como se
+  digita (compara pixel a pixel o operador inteiro com as duas teclas desenhadas em separado).

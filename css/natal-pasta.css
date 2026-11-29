@@ -1,0 +1,148 @@
+/* Operação Natal, camada de estilo "Livro de história na neve, guardado na pasta do agente":
+   a folha como objeto. A página de livro (o .quadro) e a moldura torta; por baixo dela, a pasta do
+   agente (capa de smoking com fio dourado, duas cartolinas tortas, as abas das cinco missões e a
+   gravata-borboleta que fecha a pasta); ao pé da página, as colinas e as duas casinhas; em cima da
+   folha, só a neve (o pisca-pisca de verdade passa na frente). Vem depois de css/natal.css.
+
+   Quem cria o que fica por fora da folha é o js/natal.js: duas camadas irmãs do .quadro, com a mesma
+   caixa e a mesma escala dele. Uma vai ANTES do .quadro (.fora-da-folha--baixo: a pasta, que a
+   página cobre) e a outra DEPOIS (.fora-da-folha--cima: a neve e o fecho, que passam na frente).
+   Só enfeite: nada aqui recebe clique.
+
+   Medidas que mandam nesta folha, em px do palco: de cada lado da página sobram 106 (em qualquer
+   janela), embaixo 39 e em cima 80 (em 16:9, que é o pior caso). A pasta e a aba puxada cabem aí. */
+
+/* ================================================================== a folha: página de livro */
+.quadro {
+  background: var(--papel);
+  border-radius: 30px 46px 36px 54px / 42px 30px 52px 34px;
+  /* contorno de tinta e a sombra chapada da página em cima das cartolinas. A sombra grande, na
+     noite, passou para a capa da pasta: é ela que pousa no mundo, e ela não repinta a cada slide. */
+  box-shadow: 0 0 0 2.5px var(--tinta), 6px 8px 0 1px rgba(20, 12, 34, .36);
+}
+/* a moldura: margem de papel com o traço torto; fica por cima dos slides e por baixo das figurinhas
+   e do cabeçalho. É ela que transforma as faixas pretas em margem do papel. */
+.quadro::before { content: ""; position: absolute; inset: 0; z-index: 11; pointer-events: none; background: var(--d-moldura) center / 100% 100% no-repeat; }
+/* sobre a capa e as cartelas (imagem escura até a borda) o caracol virava uma espiral branca
+   brigando com a imagem: ali a moldura é só o traço */
+body[data-tipo="cartela"] .quadro::before { background-image: var(--d-moldura-cartela); }
+.quadro::after { opacity: .15; }
+
+/* ================================================================== o pé da página
+   Colinas recortadas em rosa, verde-lima e neve, e uma casinha torta em cada canto de baixo.
+   A caixa é só a tira de baixo, de 40 px (994 a 1034 no palco): o texto mais baixo dos 76 slides
+   acaba em 993,8 (a etiqueta de "instrucoes"), então a tira nunca passa atrás de letra. O desenho
+   tem 150 px de altura e os 110 de cima são pintados para FORA da caixa (border-image-outset), mas
+   só têm tinta nas duas faixas do lado (x < 96 e x > 1824), que são o padding do .q: ali não há
+   texto nem peça em slide nenhum (quem confere é ferramentas/provar-borda.mjs,
+   porque o medidor de leitura só enxerga a caixa). A borda de 1 px,
+   transparente, existe só porque o Chromium não pinta border-image sem borda. */
+.q::before, .q--campo::before, .q--correcao::before {
+  left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 40px; color: inherit; opacity: 1;
+  background: none; -webkit-mask-image: none; mask-image: none;
+  border: solid transparent; border-width: 0 0 1px;
+  border-image: var(--d-vila) 150 0 0 0 / 150px 0 0 0 / 110px 0 0 0 stretch;
+}
+/* na página vermelha e na verde, as mesmas colinas nos tons da própria página */
+.q--campo::before { border-image-source: var(--d-vila-campo); }
+.q--correcao::before { border-image-source: var(--d-vila-correcao); }
+/* luzes apagadas: as janelas das casinhas apagam de verdade (nas miniaturas do organizar, não) */
+body[data-luz="off"]:not(.organizando) .q:not(.q--campo):not(.q--correcao)::before { border-image-source: var(--d-vila-apagada); }
+
+/* ================================================================== o que fica por fora da folha (js/natal.js) */
+.fora-da-folha { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: translateY(var(--desce)) scale(calc(var(--escala) * var(--folha))); transform-origin: 50% 50%; pointer-events: none; }
+.fora-da-folha--cima { z-index: 1; }
+body.organizando .fora-da-folha, body:not(.pronto) .fora-da-folha, html.com-entrada .fora-da-folha__abas { visibility: hidden; }
+/* a neve do alto e o fecho chegam junto com a folha, por baixo do breu da entrada que clareia (a
+   classe t-chega de js/abertura.js); antes disso ficam escondidos. Sem :has a regra cai e os dois
+   ficam sempre visíveis, mas atrás do fundo opaco da entrada. */
+html.com-entrada:not(:has(#entrada.t-chega)) .fora-da-folha--cima { visibility: hidden; }
+
+/* ------------------------------------------------------------------ a pasta do agente, por baixo da página
+   A capa de smoking: preto de ameixa com brilho de cetim e um fio dourado perto da beira. Passa 28 px
+   da página dos lados e embaixo; em cima fica escondida atrás dela (no alto, só a neve e as luzes). */
+.fora-da-folha__capa, .fora-da-folha__breu { position: absolute; left: -28px; right: -28px; top: 14px; bottom: -28px; border-radius: 40px 58px 52px 66px / 54px 42px 64px 46px; }
+.fora-da-folha__capa {
+  background: linear-gradient(118deg, #2D2142 0%, #1A1228 34%, #251A38 58%, #140D20 100%);
+  box-shadow: inset 0 0 0 5px #1A1228, inset 0 0 0 7.5px var(--ouro), 0 0 0 2.5px #0C0716, 0 44px 90px 10px rgba(3, 4, 18, .7), 0 0 140px rgba(255, 186, 90, .12);
+}
+/* entre a capa e a página, duas cartolinas levemente tortas: a rosa e, por cima, a vermelha.
+   Começam abaixo do alto da página e giram pouco, para nenhum canto aparecer em cima. */
+.fora-da-folha__cartolina { position: absolute; box-shadow: 0 0 0 2.5px var(--tinta), 4px 5px 0 2px rgba(8, 5, 18, .38); }
+.fora-da-folha__cartolina--rosa { left: -13px; right: -15px; top: 34px; bottom: -11px; border-radius: 46px 40px 58px 44px / 40px 52px 46px 60px; background: var(--rosa); transform: rotate(.55deg); }
+.fora-da-folha__cartolina--vermelha { left: -11px; right: -8px; top: 30px; bottom: -7px; border-radius: 38px 52px 42px 58px / 50px 38px 58px 40px; background: var(--vermelho-2); transform: rotate(-.5deg); }
+/* luzes apagadas: um véu escuro do tamanho da capa cobre capa e cartolinas (a página cobre o meio dele) */
+.fora-da-folha__breu { background: #05061a; box-shadow: 0 0 0 2.5px #05061a; opacity: 0; transition: opacity .6s var(--troca); }
+body[data-luz="off"] .fora-da-folha__breu { opacity: .52; }
+
+/* ------------------------------------------------------------------ as abas das cinco missões
+   Divisórias de fichário saindo pela direita, entre a página e a capa: cada uma na cor da sua
+   missão (as mesmas variáveis de [data-m] da css/natal.css), com o número e um montinho de neve.
+   As que faltam ficam recolhidas e apagadas; as cumpridas saem um pouco mais, acesas e com o visto;
+   a da missão atual é puxada para fora, com aro dourado. Quem marca é o js/natal.js, a cada
+   deck:mudou. O lugar delas (y de 135 a 690) está reservado no js/adesivos.js: figurinha não cola ali. */
+.fora-da-folha__abas { position: absolute; left: 1882px; top: 150px; margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.fora-da-folha__aba {
+  --sai: -34px; --breu: .46;
+  position: relative; width: 124px; height: 92px; display: flex; align-items: center; justify-content: flex-end; padding-right: 13px;
+  border-radius: 0 26px 30px 0 / 0 22px 34px 0; background: var(--cm); color: var(--cm-tinta); font: 800 42px/1 var(--f-titulo-u); text-align: center;
+  box-shadow: inset -6px -7px 0 rgba(0, 0, 0, .16), inset 0 5px 0 rgba(255, 255, 255, .28), 0 0 0 3px var(--tinta), 5px 7px 0 3px rgba(8, 5, 18, .4);
+  transform: translateX(var(--sai)); transition: transform .5s var(--mola);
+}
+.fora-da-folha__aba:nth-child(2n) { border-radius: 0 30px 24px 0 / 0 34px 20px 0; }
+.fora-da-folha__aba:nth-child(5) { color: var(--cm-2); }                 /* a estrela da missão final é dourada */
+/* o número mora por cima do véu da aba. Na aba apagada ele é claro (neve sobre a cor escurecida: de 4,9
+   a 10 de contraste); na acesa, a tinta da missão sobre a cor cheia (de 4,8 a 8,6) */
+.fora-da-folha__aba b { position: relative; z-index: 2; display: block; min-width: 30px; font-weight: 800; color: var(--neve); transition: opacity .6s var(--troca); }
+.fora-da-folha__aba--feita b, .fora-da-folha__aba--atual b { color: inherit; }
+/* o montinho de neve de cada aba (por cima do véu da aba: quem o escurece é o véu dele) */
+.fora-da-folha__aba i { position: absolute; z-index: 1; left: 34px; right: -5px; top: -15px; height: 28px; background: var(--d-neve-aba) center / 100% 100% no-repeat; }
+/* o véu de cada aba: apaga as que faltam e escurece todas com as luzes apagadas */
+.fora-da-folha__aba::after, .fora-da-folha__aba i::after { content: ""; position: absolute; opacity: 0; background: #0B0A26; transition: opacity .6s var(--troca); }
+.fora-da-folha__aba::after { inset: -3px; border-radius: inherit; opacity: var(--breu); }
+.fora-da-folha__aba i::after { inset: 0; -webkit-mask: var(--d-neve-aba) center / 100% 100% no-repeat; mask: var(--d-neve-aba) center / 100% 100% no-repeat; }
+/* cumprida: acesa, um pouco mais para fora, com o visto embaixo do número (não é só a cor que diz) */
+.fora-da-folha__aba--feita { --sai: -24px; --breu: 0; font-size: 36px; }
+.fora-da-folha__aba--feita b::after { content: "\2713"; display: block; margin-top: 3px; font: 800 24px/1 var(--f-texto-u); }
+/* atual: puxada para fora, maior, com aro dourado */
+.fora-da-folha__aba--atual {
+  --sai: -4px; --breu: 0; font-size: 54px; padding-right: 18px;
+  box-shadow: inset -6px -7px 0 rgba(0, 0, 0, .16), inset 0 5px 0 rgba(255, 255, 255, .28), 0 0 0 3px var(--tinta), 0 0 0 6.5px var(--ouro-2), 0 0 0 9px var(--tinta), 5px 7px 0 9px rgba(8, 5, 18, .4);
+}
+/* durante a entrada e antes de o deck montar, as abas ficam guardadas atrás da página: saem quando a aula começa */
+html.com-entrada .fora-da-folha__aba, body:not(.pronto) .fora-da-folha__aba { --sai: -98px; }
+body[data-luz="off"] .fora-da-folha__aba { --breu: .74; }
+body[data-luz="off"] .fora-da-folha__aba--feita, body[data-luz="off"] .fora-da-folha__aba--atual { --breu: .56; }
+body[data-luz="off"] .fora-da-folha__aba i::after { opacity: .5; }
+/* no escuro todo número fica claro e fraco: apagado junto com a aba, mas ainda legível (medido: 4,9 ou mais) */
+body[data-luz="off"] .fora-da-folha__aba b { color: var(--neve); opacity: .64; }
+
+/* ------------------------------------------------------------------ em cima da folha: só a neve */
+/* neve acumulada em cima da folha (o pisca-pisca passa na frente) */
+.fora-da-folha__neve { position: absolute; left: -22px; top: -50px; width: 1976px; height: 96px; background: var(--d-neve-folha) center / 100% 100% no-repeat; }
+/* luzes apagadas: a neve escurece mais que a página, com um véu recortado no próprio desenho */
+.fora-da-folha__neve::after { content: ""; position: absolute; inset: 0; background: #14164A; -webkit-mask: var(--d-neve-folha) center / 100% 100% no-repeat; mask: var(--d-neve-folha) center / 100% 100% no-repeat; opacity: 0; transition: opacity .6s var(--troca); }
+body[data-luz="off"] .fora-da-folha__neve::after { opacity: .42; }
+
+/* ------------------------------------------------------------------ o fecho da pasta
+   Uma tira de smoking com pesponto dourado abraça a beira direita da página, abaixo das abas, e a
+   gravata-borboleta vermelha do agente fica presa nela, com um botão de pressão dourado no nó.
+   Fica na camada de cima e nunca entra no buraco da moldura (começa em x = 1898): não morde a
+   imagem das cartelas nem peça nenhuma. No alto não: lá é só a neve e o pisca-pisca. O lugar dela
+   também está reservado no js/adesivos.js. */
+.fora-da-folha__fecho { position: absolute; left: 1895px; top: 726px; width: 100px; height: 70px; transform: rotate(-4deg); background: var(--d-gravata-fecho) center / 100% 100% no-repeat; }
+.fora-da-folha__fecho::after { content: ""; position: absolute; inset: 0; background: #0B0A26; -webkit-mask: var(--d-gravata-fecho) center / 100% 100% no-repeat; mask: var(--d-gravata-fecho) center / 100% 100% no-repeat; opacity: 0; transition: opacity .6s var(--troca); }
+body[data-luz="off"] .fora-da-folha__fecho::after { opacity: .5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fora-da-folha__aba, .fora-da-folha__aba b, .fora-da-folha__aba::after, .fora-da-folha__aba i::after, .fora-da-folha__breu, .fora-da-folha__neve::after, .fora-da-folha__fecho::after { transition: none; }
+}
+
+/* ================================================================== figurinhas
+   As figurinhas são papel colado na folha: a sombra delas é a de neve, como a das peças (em
+   css/conceitos.css, de onde vem a regra de base, ela ainda é preta). As três variantes (parada,
+   na mão e no escuro) vêm juntas para a ordem entre elas continuar a mesma. O lugar de cada uma é
+   escolhido em js/adesivos.js. */
+.figurinha { filter: drop-shadow(5px 7px 0 rgba(91, 95, 166, .36)); }
+.figurinha.pega { filter: drop-shadow(12px 16px 0 rgba(91, 95, 166, .28)); }
+body[data-luz="off"] .figurinha { filter: drop-shadow(5px 7px 0 rgba(20, 20, 58, .3)) brightness(.8); }

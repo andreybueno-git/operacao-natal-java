@@ -1,0 +1,171 @@
+/* Operação Natal, camada de estilo "Livro de história na neve, guardado na pasta do agente":
+   as peças próprias da abertura e da missão 1 (as que nascem em css/missoes.css).
+   Vem depois de css/natal-janelas.css.
+
+   Cada peça é papel pousado na página, no mesmo traço dos cartões: contorno de tinta, canto torto,
+   segunda folha de cor ou sombra de neve por baixo (nunca sombra dura preta), neve onde ela senta e
+   bengala doce onde há trilho. O que é tela (a foto da linha do tempo, o console mudo) é janela de
+   noite, como o código. Nenhuma medida de peça com texto muda: só cor, fundo, raio, sombra,
+   transform pequeno e enfeite em pseudo-elemento que a peça não usava.
+   Desenhos próprios (--d-clipe, --d-tampinha, --d-planta-canto): ferramentas/desenhos/missoes.mjs.
+   Cada um é chamado com "none" de reserva: sem o desenho a peça perde o enfeite, não o fundo. */
+
+/* ================================================================== ABERTURA */
+/* capa: o subtítulo é uma etiqueta dourada colada um pouco torta sobre a imagem */
+.capa__sub { color: var(--tinta); border-radius: 10px 22px 12px 24px / 18px 10px 20px 12px; box-shadow: 0 0 0 3px #0E0C2E, 7px 9px 0 3px rgba(14, 12, 46, .5); transform: rotate(-.6deg); }
+.capa__nomes { color: var(--neve); }
+
+/* equipe: polaroides presas com clipe dourado. A foto é de gente de verdade: só moldura, nenhum
+   filtro. A segunda folha de cada uma traz a paleta do pedido, na ordem das missões. */
+.agente { background: var(--papel-2); border-color: var(--tinta); border-radius: 14px 22px 16px 24px / 22px 14px 24px 16px; box-shadow: 8px 10px 0 0 var(--c); }
+.agente:nth-child(2n) { border-radius: 22px 14px 24px 16px / 14px 22px 16px 24px; }
+.agente:nth-child(1) { --c: var(--vermelho-2); } .agente:nth-child(2) { --c: var(--ouro); } .agente:nth-child(3) { --c: var(--lima); }
+.agente:nth-child(4) { --c: var(--rosa); } .agente:nth-child(5) { --c: #5B4BC4; }
+.agente img { border-color: var(--tinta); border-radius: 8px 13px 9px 14px / 13px 8px 14px 9px; }
+/* o clipe era um anel de borda cortado ao meio; agora é o desenho do clipe inteiro, na mesma caixa */
+.agente__clipe { border-color: transparent; border-radius: 0; clip-path: none; background: var(--d-clipe, none) center / 100% 100% no-repeat; background-origin: border-box; transform: rotate(5deg); }
+.agente:nth-child(2n) .agente__clipe { transform: rotate(-4deg); }
+
+/* a história de hoje: o ponto do Duke vira bola de enfeite (aro de papel, contorno de tinta e a
+   tampinha dourada atrás do gorro). O canvas do 3D e o tamanho não mudam. */
+.duke3d::before { border-color: var(--tinta); box-shadow: inset -22px -22px 0 rgba(42, 27, 61, .13), inset 16px 16px 0 rgba(255, 255, 255, .2), 0 0 0 7px var(--papel-2), 0 0 0 10px var(--tinta), 12px 16px 0 10px var(--sombra-neve); }
+.duke3d::after { content: ""; position: absolute; z-index: -1; left: 252px; top: 6px; width: 96px; height: 70px; background: var(--d-tampinha, none) center / 100% 100% no-repeat; transform: rotate(-4deg); pointer-events: none; }
+.duke3d > img { filter: drop-shadow(12px 16px 0 rgba(42, 27, 61, .2)); }
+/* a foto do briefing: polaroide com cartolina rosa por baixo e clipe */
+.foto { background: var(--papel-2); border-color: var(--tinta); border-radius: 10px 16px 12px 18px / 16px 10px 18px 12px; box-shadow: 8px 8px 0 0 var(--rosa); }
+.foto img { border-radius: 5px 9px 6px 10px / 9px 5px 10px 6px; }
+.foto::before { content: ""; position: absolute; left: 30px; top: -34px; width: 28px; height: 66px; background: var(--d-clipe, none) center / 100% 100% no-repeat; transform: rotate(-9deg); pointer-events: none; }
+/* a credencial: de smoking, como o cronômetro (noite, aro de ouro, contorno de tinta) */
+.cracha { background: linear-gradient(180deg, #332A63, #171331 52%, #261F4F); border-color: var(--tinta); border-radius: 16px 26px 18px 28px / 24px 16px 26px 18px; box-shadow: 0 0 0 3px var(--ouro), 0 0 0 6px var(--tinta), 8px 10px 0 6px var(--sombra-neve); }
+
+/* ================================================================== MISSÃO 1 */
+/* 5: a ordem dos passos e a planta do depósito */
+/* o passo fora de ordem: tira de papel rosa com contorno vermelho (a régua de caneta sai só dele) */
+.slide.e5 .q--instrucoes .ordem li:nth-child(4) { background: #FFE1E7; border-color: transparent; border-image-source: none; border-radius: 16px 24px 18px 26px / 24px 16px 26px 18px; box-shadow: inset 0 0 0 4px var(--vermelho), 6px 8px 0 var(--sombra-neve); }
+/* a planta: folha quadriculada com neve em cima e a casinha torta do depósito impressa no canto */
+.planta {
+  background: var(--d-planta-canto, none) right 14px bottom 12px / 200px 122px no-repeat,
+    linear-gradient(rgba(90, 74, 110, .12) 2px, transparent 2px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(90, 74, 110, .12) 2px, transparent 2px) 0 0 / 40px 40px,
+    var(--papel-2);
+  border-color: var(--tinta); border-radius: 22px 32px 24px 36px / 32px 22px 34px 22px; box-shadow: 8px 10px 0 0 var(--cm);
+}
+/* neve baixa e achatada (29 px no lugar dos 42 das janelas): a planta encosta no título e uma capa
+   mais alta entrava na caixa da palavra cursiva */
+.planta::before { content: ""; position: absolute; left: -13px; right: -9px; top: -17px; height: 29px; background: var(--d-neve-baixa-2) center / 100% 100% no-repeat; pointer-events: none; }
+.planta__rot { border-radius: 7px 13px 8px 14px / 12px 7px 13px 8px; transform: rotate(-1.5deg); }
+/* o caminho possível são pegadas na neve (como a rota do trenó); o percorrido é traço de caneta */
+.planta__trilho { stroke: var(--tinta); stroke-width: 6; stroke-dasharray: .1 15; opacity: .42; }
+.planta__no circle { fill: var(--papel-2); }
+/* a letra do mapa passa a usar a cor do texto (fill: currentColor): fica igual para quem olha e o
+   medidor de leitura, que só apaga "color", consegue medir o contraste dela */
+.planta__no text { fill: currentColor; color: var(--tinta); }
+.slide.e1 .planta__no--1 circle, .slide.e2 .planta__no--2 circle, .slide.e3 .planta__no--3 circle, .slide.e4 .planta__no--4 circle { fill: var(--vermelho); }
+.slide.e1 .planta__no--1 text, .slide.e2 .planta__no--2 text, .slide.e3 .planta__no--3 text, .slide.e4 .planta__no--4 text { fill: currentColor; color: #fff; }
+/* cada legenda leva um halo de papel: a grade e o atalho tracejado deixam de riscar a palavra */
+.planta__leg { fill: currentColor; color: var(--tinta); stroke: var(--papel-2); stroke-width: 8px; stroke-linejoin: round; paint-order: stroke fill; }
+/* nas paradas 1 e 3 o Duke ficava em cima da legenda da própria parada ("prateleiras", "etiqueta"):
+   ali ele sobe 52 px e pisa na palavra, que continua inteira. As outras paradas ficam como eram. */
+.slide.e1 .planta { --ay: 338; } .slide.e2 .planta { --ay: 390; } .slide.e3 .planta { --ay: 158; } .slide.e4 .planta { --ay: 80; }
+.planta__agente { filter: drop-shadow(4px 5px 0 rgba(42, 27, 61, .24)); }
+/* o aviso de erro: etiqueta vermelha com o sinal de exclamação (errado nunca só pela cor).
+   Ela caía em cima da legenda "entrada"; desce 70 px, para a sobra de papel ao pé da planta
+   (os dois estados da peça, guardada e à mostra, repetem o giro e a escala de css/missoes.css). */
+.planta__erro { transform: translateY(70px) rotate(-2deg) scale(1.3); }
+.slide.e5 .planta__erro { transform: translateY(70px) rotate(-2deg); }
+.planta__erro { color: #fff; border-color: var(--tinta); border-radius: 12px 20px 14px 22px / 20px 12px 22px 14px; box-shadow: 6px 8px 0 rgba(42, 27, 61, .2); }
+.planta__erro::before { content: "!"; position: absolute; left: -18px; top: -20px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--vermelho); box-shadow: 0 0 0 3px var(--tinta); font: 800 26px/1 var(--f-texto-u); }
+
+/* 6: a ponte. A seta é um trilho de bengala doce com ponta de tinta. */
+.ponte__seta { border-radius: 5px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px); box-shadow: 0 0 0 3px var(--tinta); }
+/* o ícone do cartão do meio anda sempre dentro de uma bola na cor do capítulo: lê sobre o cartão
+   de cor e também sobre papel branco */
+.ponte__no--meio svg.ico { color: var(--cm-tinta); background: var(--cm); border-radius: 50%; box-shadow: 0 0 0 11px var(--cm); }
+
+/* 8: a xícara, com sombra de neve e fumaça de tinta */
+.xicara img { filter: drop-shadow(8px 10px 0 var(--sombra-neve)); }
+.xicara__f { background: linear-gradient(0deg, rgba(90, 74, 110, .55), rgba(90, 74, 110, 0)); }
+
+/* 9: onde encontramos Java. Quatro bolas de enfeite, uma de cada cor do pedido; a segunda folha de
+   cada cartão acompanha a bola. */
+.alvos .card:nth-child(1) { --cm: var(--vermelho); --cm-tinta: #fff; } .alvos .card:nth-child(2) { --cm: var(--lima); --cm-tinta: #17280B; }
+.alvos .card:nth-child(3) { --cm: var(--rosa); --cm-tinta: var(--tinta); } .alvos .card:nth-child(4) { --cm: var(--ouro); --cm-tinta: var(--tinta); }
+.alvos .card svg.ico { color: var(--cm-tinta); box-shadow: inset -6px -6px 0 rgba(0, 0, 0, .16), inset 5px 5px 0 rgba(255, 255, 255, .3), 0 0 0 3px var(--tinta); }
+
+/* 10: a linha do tempo. A foto é uma janela para a noite (caixilho na cor do capítulo, neve no
+   beiral) e o parapeito de bengala doce é a régua do tempo, por cima dos quatro marcos. */
+.tempo__img { border-color: var(--tinta); border-radius: 22px 32px 8px 8px / 30px 22px 8px 8px; box-shadow: 0 0 0 6px var(--cm), 0 0 0 9px var(--tinta), 12px 16px 0 5px var(--sombra-neve); }
+.tempo::before { content: ""; position: absolute; z-index: 2; left: -21px; right: -17px; top: -35px; height: 42px; background: var(--d-neve-baixa-2) center / 100% 100% no-repeat; pointer-events: none; }
+.tempo::after { content: ""; position: absolute; z-index: 2; left: -16px; right: -16px; top: 377px; height: 12px; border-radius: 7px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px); box-shadow: 0 0 0 3px var(--tinta), 5px 7px 0 3px var(--sombra-neve); pointer-events: none; }
+/* o que ainda não foi contado: vidro de noite com neve caindo e a interrogação em lilás */
+.tempo__capa {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .26) 0 2.4px, transparent 3px) 18px 26px / 96px 84px,
+    radial-gradient(circle, rgba(255, 255, 255, .16) 0 3.4px, transparent 4px) 60px 70px / 132px 118px,
+    linear-gradient(180deg, #201E57, #121133);
+}
+.tempo__capa::after { color: #8C8FD6; }
+.tempo__capa--3 { border-radius: 0 28px 4px 0 / 0 18px 4px 0; }
+
+/* 11: onde vamos programar. A folha do endereço, com neve em cima; o endereço sublinhado de
+   bengala doce (é o link) e o QR code colado como figurinha. */
+.navegador { background: var(--papel-2); border-color: var(--tinta); border-radius: 22px 32px 24px 36px / 32px 22px 34px 22px; box-shadow: 8px 10px 0 0 var(--cm); }
+.navegador::before { content: ""; position: absolute; left: -13px; right: -9px; top: -34px; height: 52px; background: var(--d-neve-c) center / 100% 100% no-repeat; pointer-events: none; }
+.navegador__txt { position: relative; }
+.navegador__txt::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -20px; height: 8px; border-radius: 5px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px); box-shadow: 0 0 0 2.5px var(--tinta); pointer-events: none; }
+.navegador__qr { border-color: var(--tinta); border-radius: 12px 18px 13px 20px / 18px 12px 20px 13px; box-shadow: 7px 9px 0 0 var(--ouro); transform: rotate(2deg); }
+
+/* 12: editor, execução e resultado. A captura do site é uma cópia impressa, pousada na página;
+   as três marcas são de lápis de cor (canto redondo, alça em bolinha), cada uma com o seu rótulo. */
+.tela-oc { border-color: var(--tinta); border-radius: 18px 28px 20px 30px / 26px 18px 28px 20px; box-shadow: 8px 10px 0 0 var(--cm); }
+.tela-oc img { border-radius: 14px 24px 16px 26px / 22px 14px 24px 16px; }
+.alvo { border-radius: 10px 16px 12px 18px / 16px 10px 18px 12px; }
+.alvo::before, .alvo::after { border-radius: 50%; }
+.alvo b { border-radius: 10px 12px 12px 4px / 16px 10px 12px 4px; }
+.alvo--editor { --c: var(--vermelho); --ct: #fff; } .alvo--run { --c: var(--ouro); --ct: var(--tinta); } .alvo--console { --c: var(--verde); --ct: #fff; }
+.alvo--run b { border-radius: 4px 12px 10px 12px / 4px 10px 12px 12px; }
+.partes .card:nth-child(1) { --cm: var(--vermelho); } .partes .card:nth-child(2) { --cm: var(--ouro); } .partes .card:nth-child(3) { --cm: var(--verde); }
+
+/* 13: o console mudo. Janela apagada: caixilho cinza de lâmpada queimada, vidro sem luz, neve no
+   beiral. "sem sinal" em rosa claro, para ler também com as luzes apagadas. */
+.mudo { position: relative; background: linear-gradient(180deg, #1B1A4B, #121133); border-color: var(--tinta); border-radius: 24px 30px 22px 28px / 28px 22px 30px 24px; box-shadow: 0 0 0 6px #55527E, 0 0 0 9px var(--tinta), 12px 16px 0 5px var(--sombra-neve); }
+.mudo::before { content: ""; position: absolute; left: -21px; right: -17px; top: -35px; height: 42px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
+.mudo__rot { color: #C3CFFF; }
+.mudo__tela { border-radius: 10px 15px 11px 16px / 15px 10px 16px 11px; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 6px), #08071C; box-shadow: inset 0 0 0 3px rgba(195, 207, 255, .16); }
+.mudo__tela i { border-radius: 3px; }
+.mudo__est { color: #FFB3BC; }
+
+/* 14: a casa do programa. Parede e legendas em dourado, com contorno de tinta. */
+.casa__parede { border-radius: 12px 0 0 12px / 14px 0 0 14px; }
+.casa__leg, .porta__leg { color: var(--tinta); border-radius: 6px 13px 8px 14px / 12px 7px 13px 7px; box-shadow: 0 0 0 3px var(--tinta); }
+.casa__leg::before { box-shadow: 0 3px 0 var(--tinta), 0 -3px 0 var(--tinta); }
+.mk-abre, .mk-fecha, .mk-nome { border-radius: .14em; }
+.slide.e2 .mk-abre, .slide.e2 .mk-fecha { color: var(--tinta); }
+.slide.e1 .mk-nome { color: #17280B; }
+.chave { border-radius: .22em; }
+
+/* 15: a porta de entrada. "a mensagem entra aqui" é etiqueta verde-lima cheia, com letra escura:
+   a faixa translúcida de antes ficava em 4,0 de contraste com as luzes apagadas. */
+.porta__aqui { background: var(--verde-2); color: #17280B; border-left-color: var(--verde); border-radius: 6px 13px 8px 14px / 12px 7px 13px 7px; box-shadow: 0 0 0 3px var(--tinta); }
+
+/* 16: as quatro peças do println. O trecho da vez acende no código em dourado com letra de tinta.
+   (Como a ficha da vez levanta e como as outras esperam está em css/natal-conceitos.css, uma vez só
+   para println, variável e for.) */
+.slide[data-etapa="1"] .mk-1, .slide[data-etapa="2"] .mk-2, .slide[data-etapa="3"] .mk-3, .slide[data-etapa="4"] .mk-4 { color: var(--tinta); border-radius: .1em; }
+
+/* 17: o botão Run. Botão de máquina vermelho com aro de ouro; vermelho mais fundo que o do
+   capítulo para a palavra passar de 4,5 também com as luzes apagadas. */
+.run { background: #C21F31; color: #fff; border-color: var(--tinta); border-radius: 26px 36px 28px 38px / 34px 26px 36px 26px; box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 10px 14px 0 7px var(--sombra-neve); }
+/* o aperto (já existia, em quatro quadros): o botão desce sobre a própria sombra */
+@keyframes aperta { 40% { transform: translate(7px, 10px); box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 3px 4px 0 7px var(--sombra-neve); } }
+@media (prefers-reduced-motion: reduce) { .slide.e1 .run { animation: none; } }
+/* no escuro ele é a única coisa acesa da página: um halo dourado chapado em volta, que some quando
+   a luz volta (etapa 1 de "quebrada") */
+body[data-luz="off"]:not(.organizando) .run { box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 0 0 0 15px rgba(255, 220, 115, .3), 10px 14px 0 15px rgba(14, 12, 46, .22); }
+
+/* ------------------------------------------------------------------ cartaz de procurado
+   O cartaz é o que já existia: só a sombra deixa de ser preta (neve na página, noite na cartela). */
+.procurado { filter: drop-shadow(7px 9px 0 rgba(91, 95, 166, .34)); }
+.cartela .procurado { filter: drop-shadow(7px 9px 0 rgba(14, 12, 46, .55)); }
+/* o carimbo ("Caso encerrado", no slide final) media 3,6 de contraste: vermelho mais fundo, papel mais cheio */
+.procurado__carimbo { color: #B81B2C; border-color: #B81B2C; background: rgba(251, 244, 223, .93); border-radius: 10px 14px 9px 13px; }

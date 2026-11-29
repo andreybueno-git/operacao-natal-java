@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operação Natal: introdução à programação com Java</title>
+<meta name="description" content="Minicurso FlashClip 2026.2: introdução à programação com Java, numa operação secreta para ajudar o Papai Noel a organizar a entrega dos presentes.">
+<meta name="theme-color" content="#0a0e2a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/slides.css">
+<link rel="stylesheet" href="css/missoes.css">
+<link rel="stylesheet" href="css/conceitos.css">
+<link rel="stylesheet" href="css/abertura.css">
+<link rel="stylesheet" href="css/mundo.css">
+<link rel="stylesheet" href="css/natal-desenhos.css">
+<link rel="stylesheet" href="css/natal.css">
+<link rel="stylesheet" href="css/natal-janelas.css">
+<link rel="stylesheet" href="css/natal-missoes.css">
+<link rel="stylesheet" href="css/natal-conceitos.css">
+<link rel="stylesheet" href="css/natal-pasta.css">
+<link rel="stylesheet" href="css/natal-escuro.css">
+<script>
+/* A entrada (a carta para o Papai Noel) só aparece quando a apresentação abre no começo. Se o
+   roteiro dela não carregar, a página segue sem entrada. ?entrada=0 desliga. */
+(function () {
+  var h = location.hash, r = document.documentElement;
+  if ((h === '' || h === '#' || h === '#/capa') && !/[?&]entrada=0(?:&|$)/.test(location.search)) {
+    r.classList.add('com-entrada');
+    setTimeout(function () { if (!window.ABERTURA) r.classList.remove('com-entrada'); }, 4000);
+  }
+})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="noel" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M24 4l4 16 16 4-16 4-4 16-4-16L4 24l16-4z" fill="currentColor"/>
+      <path d="M24 4l4 16-4 4-4-4z" fill="#e63329"/>
+      <circle cx="24" cy="24" r="2.6" fill="#0b0b0d"/>
+    </symbol>
+    <symbol id="duke" viewBox="0 0 100 124">
+      <path d="M50 3C62 30 85 64 89 98c1 13-9 21-19 17-8-3-11-12-20-12s-12 9-20 12c-10 4-20-4-19-17C15 64 38 30 50 3z" fill="#f5eddd"/>
+      <path d="M50 3c8 18 20 39 30 62-9-7-19-11-30-11s-21 4-30 11C30 42 42 21 50 3z" fill="#0a0f15"/>
+      <circle cx="50" cy="58" r="13.5" fill="#c8372d"/><circle cx="45.5" cy="53" r="3.6" fill="#ff8f78" opacity=".8"/>
+    </symbol>
+    <symbol id="treno" viewBox="0 0 46 26">
+      <path d="M7 5h13c7 0 9 4 11 8h5c2 0 3-2 3-4V6h3v4c0 4-3 7-7 7H9c-4 0-6-2-6-6V8c0-2 2-3 4-3z" fill="currentColor"/>
+      <path d="M2 22h30c6 0 10-3 11-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M10 17v5M26 17v5" stroke="currentColor" stroke-width="2"/>
+      <rect x="8" y="1" width="8" height="6" rx="1" fill="#c8372d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="tela">
+  <div id="mundo" class="mundo" aria-hidden="true">
+    <div class="mundo__viagem"><div class="mundo__vila"></div></div>
+    <div class="mundo__nevoa"></div>
+    <canvas id="neve-mundo" class="mundo__neve"></canvas>
+    <div class="mundo__breu"></div>
+  </div>
+  <div class="quadro" id="quadro">
+    <main id="palco" class="palco" aria-label="Apresentação"></main>
+    <canvas id="neve" aria-hidden="true"></canvas>
+    <div class="hud" aria-hidden="true">
+      <div class="hud__topo">
+        <p class="hud__marca"><svg><use href="#noel"/></svg><b>N.O.E.L.</b><span>Operação Natal</span></p>
+        <p class="hud__dir"><span id="hud-secao"></span><span id="hud-num"></span></p>
+      </div>
+      <div id="luzes" class="luzes"></div>
+      <div class="hud__base">
+        <ol id="rota" class="rota"><li></li><li></li><li></li><li></li><li></li><i class="rota__nariz"></i></ol>
+      </div>
+    </div>
+    <div id="ponto" class="ponto" aria-hidden="true"></div>
+  </div>
+  <div id="figurinhas" class="figurinhas" aria-hidden="true"></div>
+  <div id="luzes-mundo" class="pisca" data-padrao="cintila" aria-hidden="true"></div>
+</div>
+
+<nav id="barra" class="barra" aria-label="Controles da apresentação">
+  <div class="barra__grupo">
+    <button type="button" id="b-organizar" title="Organizar a ordem dos slides (O)">Organizar</button>
+    <button type="button" id="b-controle" title="Passar os slides pelo celular (C)">Celular</button>
+    <button type="button" id="b-gabarito" title="Gabarito das atividades, em outra aba (G)">Gabarito</button>
+    <button type="button" id="b-cheia" title="Tela cheia (F)">Tela cheia</button>
+    <button type="button" id="b-ajuda" title="Atalhos (?)">Atalhos</button>
+  </div>
+  <span class="barra__div" aria-hidden="true"></span>
+  <div class="barra__grupo">
+    <button type="button" id="b-voltar" aria-label="Voltar">&#9664;</button>
+    <span id="contador" class="barra__conta" aria-live="polite">1 / 1</span>
+    <button type="button" id="b-avancar" aria-label="Avançar">&#9654;</button>
+  </div>
+</nav>
+
+<section id="organizar" class="org" hidden aria-label="Organizar a ordem dos slides">
+  <header class="org__topo">
+    <div>
+      <h2>Mesa de operações: organize os slides</h2>
+      <p class="org__dica">Arraste uma miniatura, ou use as setas para escolher, <kbd>Espaço</kbd> para pegar e soltar e <kbd>Enter</kbd> para abrir. <kbd>Alt</kbd> + setas move direto. <kbd>Esc</kbd> fecha. O ponto vermelho marca o slide que saiu do lugar original.</p>
+    </div>
+    <div class="org__botoes">
+      <button type="button" id="org-desfazer">Desfazer</button>
+      <button type="button" id="org-original">Voltar à ordem original</button>
+      <button type="button" id="org-copiar">Copiar link da ordem</button>
+      <button type="button" id="org-zap" class="org__zap">Enviar ordem pelo WhatsApp</button>
+      <button type="button" id="org-fechar" class="org__fechar">Fechar</button>
+      <span id="org-estado" class="org__estado"></span>
+    </div>
+  </header>
+  <div id="org-link-caixa" class="org__link" hidden>
+    <input id="org-link" type="text" readonly aria-label="Link com a ordem dos slides">
+    <span id="org-link-ok" role="status"></span>
+    <p id="org-link-aviso" hidden>Este link aponta para este computador e só abre aqui. Quando a apresentação estiver publicada, cole o endereço público no quadro “Celular” e o link passa a abrir em qualquer aparelho.</p>
+  </div>
+  <div id="org-rolo" class="org__rolo">
+    <ol id="org-lista" class="org__lista"></ol>
+  </div>
+  <p id="org-vivo" class="so-leitor" aria-live="assertive"></p>
+</section>
+
+<div id="ajuda" class="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="ajuda-t">
+  <div class="dialogo__caixa">
+    <h2 id="ajuda-t">Atalhos</h2>
+    <dl>
+      <dt><kbd>&rarr;</kbd> <kbd>Espaço</kbd> <kbd>Page Down</kbd></dt><dd>Avançar (primeiro as etapas do slide, depois o próximo slide)</dd>
+      <dt><kbd>&larr;</kbd> <kbd>Page Up</kbd></dt><dd>Voltar</dd>
+      <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeiro e último slide</dd>
+      <dt><kbd>O</kbd></dt><dd>Organizar a ordem dos slides e mandar a ordem por link</dd>
+      <dt><kbd>C</kbd></dt><dd>Passar os slides pelo celular (QR code ou link pelo WhatsApp)</dd>
+      <dt><kbd>T</kbd> <kbd>R</kbd></dt><dd>Nas atividades: iniciar ou pausar o cronômetro, e zerar</dd>
+      <dt><kbd>G</kbd></dt><dd>Gabarito de quem apresenta, em outra aba</dd>
+      <dt><kbd>F</kbd></dt><dd>Tela cheia</dd>
+      <dt><kbd>A</kbd></dt><dd>Na capa: voltar à entrada, a praça com a carta (<kbd>Esc</kbd> pula)</dd>
+      <dt><kbd>?</kbd></dt><dd>Abrir e fechar esta ajuda</dd>
+    </dl>
+    <p class="nota-fina">A ordem que você escolher fica guardada neste navegador e também vai dentro do link.</p>
+    <div class="dialogo__botoes"><button type="button" id="ajuda-fechar">Fechar</button></div>
+  </div>
+</div>
+
+<div id="ordem-link" class="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="ordem-link-t">
+  <div class="dialogo__caixa">
+    <h2 id="ordem-link-t">Este link traz outra ordem de slides</h2>
+    <p>Neste navegador já existe uma ordem guardada, diferente da que veio no link. Qual das duas você quer usar?</p>
+    <div class="dialogo__botoes">
+      <button type="button" id="ordem-link-manter" class="secundario">Manter a minha</button>
+      <button type="button" id="ordem-link-usar">Usar a do link</button>
+    </div>
+  </div>
+</div>
+
+<div id="controle" class="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="controle-t">
+  <div class="dialogo__caixa">
+    <h2 id="controle-t">Passar os slides pelo celular</h2>
+    <p>Aponte a câmera do celular para o código, ou mande o link para você mesma pelo WhatsApp. A página que abrir passa os slides, liga o cronômetro, mostra o gabarito das atividades e deixa trocar a ordem dos slides. Pode fechar este quadro: o celular continua ligado.</p>
+    <div id="controle-qr" class="controle__qr" aria-label="QR code do controle"></div>
+    <p id="controle-url" class="controle__url"></p>
+    <p id="controle-estado" class="controle__estado" role="status">Ligando…</p>
+    <div class="dialogo__botoes" style="justify-content:center">
+      <button type="button" id="controle-zap" class="zap">Enviar o link pelo WhatsApp</button>
+      <button type="button" id="controle-copiar" class="secundario">Copiar o link</button>
+    </div>
+    <div id="controle-aviso" class="controle__aviso" hidden>
+      <p><b>O celular ainda não alcança esta página:</b> ela está aberta só neste computador. Quando a pasta estiver publicada, cole aqui o endereço público dela:</p>
+      <form id="controle-form"><input id="controle-campo" type="url" inputmode="url" placeholder="https://…" aria-label="Endereço público da pasta da apresentação"><button type="submit">Usar</button></form>
+    </div>
+    <label for="feedback-campo">Link do formulário de feedback (vira o QR code do slide “Missão concluída”)</label>
+    <form id="feedback-form" style="display:flex;gap:8px"><input id="feedback-campo" type="url" inputmode="url" placeholder="https://…"><button type="submit" class="secundario">Guardar</button></form>
+    <p id="feedback-estado" class="nota-fina" role="status"></p>
+    <div class="dialogo__botoes">
+      <button type="button" id="controle-desligar" class="secundario">Desligar o controle</button>
+      <button type="button" id="controle-fechar">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<section id="entrada" class="entrada" aria-label="Entrada: a carta para o Papai Noel"></section>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/codigos.js"></script>
+<script src="js/base.js"></script>
+<script src="js/slides-0-abertura.js"></script>
+<script src="js/slides-1-maldicao.js"></script>
+<script src="js/slides-2-deposito.js"></script>
+<script src="js/slides-3-decisoes.js"></script>
+<script src="js/slides-4-fabrica.js"></script>
+<script src="js/slides-5-nataltech.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/cena3d.js"></script>
+<script src="js/figurinhas.js"></script>
+<script src="js/adesivos.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/natal.js"></script>
+<script src="js/abertura.js"></script>
+<script src="js/controle-apresentador.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* Entrada da Operação Natal: a carta para o Papai Noel (um clique, uns 2,5 segundos; Esc pula).
+
+   A tela é um lugar: a praça da vila, à noite, com a caixa de correio do Polo Norte. A carta já
+   está escrita. Um clique na caixa (ou soltar a carta nela, ou Enter) e:
+     1. dois carimbos batem na carta: ULTRASSECRETO e N.O.E.L. (os dois estouros do começo);
+     2. a carta voa em arco e entra pela fenda;
+     3. a câmera entra atrás dela e a capa aparece do outro lado.
+
+   Medidas: dentro da cena tudo é em porcentagem da própria cena (uma caixa 16:9 que cobre a
+   janela); --u vale 1% da largura dela. Textos e botões ficam presos à janela, em vmin.
+   Com movimento reduzido a praça fica parada e o clique leva direto à capa. */
+
+html.com-entrada .barra { display: none; }
+.entrada { display: none; }
+html.com-entrada .entrada { display: block; position: fixed; inset: 0; z-index: 80; overflow: hidden; background: #0a0e2a; color: #fff7e6; }
+
+/* ------------------------------------------------------------------ a praça */
+.ent__cena {
+  --u: max(1vw, 1.7778vh);
+  position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25);
+  transform: translate(-50%, -50%); transform-origin: 68.1% 50.2%;          /* a fenda da caixa de correio */
+}
+.ent__praca { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+/* a caixa de correio: o objeto do clique (uma área transparente em cima do desenho) */
+.ent__correio {
+  position: absolute; left: 60.2%; top: 35.5%; width: 15.5%; height: 49%; margin: 0; padding: 0; border: 0;
+  appearance: none; background: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  border-radius: 46% 46% 8% 8% / 13% 13% 3% 3%;
+  transition: box-shadow .2s var(--troca, ease);
+}
+.ent__correio:hover, .ent__correio:focus-visible, .entrada.perto .ent__correio {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--u) * .28) rgba(255, 214, 110, .95), 0 0 calc(var(--u) * 4) calc(var(--u) * .8) rgba(255, 200, 61, .5), inset 0 0 calc(var(--u) * 3) rgba(255, 214, 110, .28);
+}
+/* o aro que chama o olho para a fenda */
+.ent__anel {
+  position: absolute; left: 51%; top: 30%; width: 62%; aspect-ratio: 2.7 / 1; margin: 0; border-radius: 999px;
+  border: calc(var(--u) * .24) solid #ffd66e; transform: translate(-50%, -50%); opacity: 0; pointer-events: none;
+  animation: ent-anel 2s cubic-bezier(.2, .7, .3, 1) infinite;
+}
+.ent__anel--2 { animation-delay: 1s; }
+@keyframes ent-anel { 0% { opacity: .95; transform: translate(-50%, -50%) scale(.9); } 70%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); } }
+
+/* a carta: dá para clicar nela ou arrastar até a caixa */
+.ent__carta {
+  position: absolute; left: 35%; top: 55%; width: 18%; aspect-ratio: 285 / 205;
+  transform: translate(var(--cx, 0px), var(--cy, 0px)) rotate(-8deg);
+  cursor: grab; touch-action: none; user-select: none;
+}
+.ent__carta.pega { cursor: grabbing; }
+.ent__papel { position: absolute; inset: 0; animation: ent-boia 3.2s ease-in-out infinite alternate; filter: drop-shadow(0 calc(var(--u) * 1.1) calc(var(--u) * .9) rgba(12, 10, 46, .55)); }
+.ent__papel img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+@keyframes ent-boia { from { transform: translateY(-3.5%) rotate(-1.2deg); } to { transform: translateY(3.5%) rotate(1.2deg); } }
+.ent__carta.pega .ent__papel, .entrada.rodando .ent__papel { animation: none; }
+.ent__carta.pega .ent__papel { transform: scale(1.06); }
+
+/* os dois carimbos: tinta em cima do papel */
+.ent__carimbo {
+  position: absolute; margin: 0; padding: .36em .62em .26em; white-space: nowrap; opacity: 0; pointer-events: none;
+  font: 700 calc(var(--u) * 1.62)/1 var(--f-carimbo-u, "Courier New", monospace); letter-spacing: .12em; text-transform: uppercase;
+  border: .17em solid currentColor; border-radius: .14em; mix-blend-mode: multiply;
+}
+.ent__carimbo--1 { left: 3%; top: 9%; color: #c5162c; transform: rotate(-9deg); }
+.ent__carimbo--2 { left: 40%; top: 58%; color: #1b2466; transform: rotate(7deg); }
+.entrada.t-bang1 .ent__carimbo--1, .entrada.t-bang2 .ent__carimbo--1, .entrada.t-bang2 .ent__carimbo--2 { opacity: .92; }
+.entrada.t-bang1 .ent__carimbo--1 { animation: ent-carimbo-1 .3s steps(4, end); }
+.entrada.t-bang2 .ent__carimbo--2 { animation: ent-carimbo-2 .3s steps(4, end); }
+.entrada.t-bang2 .ent__carimbo--1 { animation: none; }
+@keyframes ent-carimbo-1 { from { opacity: 0; transform: rotate(-9deg) scale(3.4); } }
+@keyframes ent-carimbo-2 { from { opacity: 0; transform: rotate(7deg) scale(3.4); } }
+/* a carta afunda um pouco a cada pancada */
+.entrada.t-bang1 .ent__papel { animation: ent-afunda .22s steps(3, end); }
+.entrada.t-bang2 .ent__papel { animation: ent-afunda-2 .22s steps(3, end); }
+@keyframes ent-afunda { 0% { transform: scale(1.07); } 40% { transform: scale(.95); } }
+@keyframes ent-afunda-2 { 0% { transform: scale(1.07); } 40% { transform: scale(.95); } }
+
+/* o clarão e o tranco de cada pancada */
+.ent__flash { position: absolute; inset: 0; background: #fff7e6; opacity: 0; pointer-events: none; }
+.entrada.flash .ent__flash { animation: ent-flash .16s steps(2, end); }
+@keyframes ent-flash { from { opacity: .85; } to { opacity: 0; } }
+.entrada.treme .ent__cena { animation: ent-treme .26s steps(5, end); }
+@keyframes ent-treme {
+  20% { transform: translate(calc(-50% - 1.2vmin), calc(-50% + .8vmin)); } 40% { transform: translate(calc(-50% + 1vmin), calc(-50% - 1vmin)); }
+  60% { transform: translate(calc(-50% - .6vmin), calc(-50% - .4vmin)); } 80% { transform: translate(calc(-50% + .5vmin), calc(-50% + .5vmin)); }
+}
+
+/* a carta voa em arco e entra de lado pela fenda */
+.entrada.t-voa .ent__carta { animation: ent-voa .5s linear forwards; }
+@keyframes ent-voa {
+  0%   { transform: translate(var(--cx, 0px), var(--cy, 0px)) rotate(-8deg) scale(1); animation-timing-function: cubic-bezier(.2, .6, .5, 1); }
+  48%  { transform: translate(calc(var(--cx, 0px) + (var(--tx, 0px) - var(--cx, 0px)) * .55), calc(var(--cy, 0px) + (var(--ty, 0px) - var(--cy, 0px)) * 1.3)) rotate(7deg) scale(.66); animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
+  100% { transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(0deg) scale(.34, .05); }
+}
+.entrada.t-cai .ent__carta { opacity: 0; animation: none; }
+
+/* caiu: a estrela da caixa acende */
+.ent__brilho {
+  position: absolute; left: 68.1%; top: 55%; width: 34%; aspect-ratio: 1; margin: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 226, 150, .95) 0, rgba(255, 196, 80, .55) 28%, rgba(255, 170, 60, 0) 68%);
+  transform: translate(-50%, -50%) scale(.2); opacity: 0; mix-blend-mode: screen;
+}
+.entrada.t-cai .ent__brilho { animation: ent-brilha .7s ease-out forwards; }
+@keyframes ent-brilha { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); } }
+
+/* a câmera entra pela fenda atrás da carta */
+.entrada.rodando .ent__cena { will-change: transform; }
+.entrada.t-entra .ent__cena { animation: ent-entra .78s cubic-bezier(.62, .02, .9, .5) forwards; }
+@keyframes ent-entra { to { transform: translate(calc(-50% - 18.1%), -50%) scale(9); } }
+.ent__breu { position: absolute; inset: 0; background: #070a1c; opacity: 0; pointer-events: none; }
+.entrada.t-entra .ent__breu { animation: ent-escurece .78s linear forwards; }
+@keyframes ent-escurece { 0%, 38% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ------------------------------------------------------------------ o texto e os botões (presos à janela) */
+.ent__sombra {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 78vmin 52vmin at 20vmin 22vmin, rgba(6, 8, 26, .82) 0, rgba(6, 8, 26, .5) 52%, rgba(6, 8, 26, 0) 78%),
+    linear-gradient(0deg, rgba(6, 8, 26, .5) 0, rgba(6, 8, 26, 0) 22%);
+}
+.ent__texto { position: absolute; left: 6vmin; top: 5.4vmin; max-width: min(66vmin, 86vw); pointer-events: none; }
+.ent__kicker { margin: 0; font: 700 2vmin/1.3 var(--f-carimbo-u, monospace); letter-spacing: .3em; text-transform: uppercase; color: #ffd66e; }
+.ent__titulo { margin: 1.4vmin 0 0; font: 800 11.4vmin/.86 var(--f-titulo-u, sans-serif); letter-spacing: -.01em; text-transform: uppercase; color: #fff7e6; text-shadow: .45vmin .45vmin 0 rgba(0, 0, 0, .6); }
+.ent__titulo em { display: block; margin: -.4vmin 0 0 -.4vmin; font: italic 800 15vmin/1 var(--f-natal-u, cursive); letter-spacing: 0; text-transform: none; color: #ff4a3d; text-shadow: none; filter: drop-shadow(0 -.045em 0 #fff) drop-shadow(.03em .045em 0 rgba(0, 0, 0, .65)); }
+.ent__linha { margin: 2.2vmin 0 0; max-width: 50vmin; font: 500 2.7vmin/1.35 var(--f-texto-u, sans-serif); color: #fff7e6; text-wrap: balance; text-shadow: 0 .2vmin .8vmin rgba(0, 0, 0, .7); }
+
+.ent__bt {
+  position: absolute; z-index: 5; appearance: none; cursor: pointer; margin: 0; white-space: nowrap;
+  font: 700 2vmin/1 var(--f-carimbo-u, monospace); letter-spacing: .16em; text-transform: uppercase;
+  padding: 1.7vmin 2.6vmin 1.5vmin; border: .35vmin solid #ffd66e; background: #0b0b0d; color: #fff7e6;
+  box-shadow: 0 1vmin 3vmin rgba(6, 8, 26, .5);
+}
+.ent__bt:hover { background: #ffd66e; color: #0b0b0d; }
+.ent__bt:active { transform: scale(.97); }
+.ent__bt:focus-visible { outline: .4vmin solid #fff7e6; outline-offset: .4vmin; }
+.ent__bt kbd { margin-left: 1vmin; font-size: .8em; border-width: .2vmin; }
+.ent__dica { left: 50%; bottom: 5vmin; transform: translateX(-50%); }
+.ent__dica:active { transform: translateX(-50%) scale(.97); }
+.ent__bt.sec { font-size: 1.6vmin; padding: 1.25vmin 1.8vmin 1.1vmin; border-color: rgba(255, 247, 230, .55); background: rgba(11, 11, 13, .78); }
+.ent__bt.sec:hover { background: #fff7e6; color: #0b0b0d; }
+.ent__som { left: 3vmin; bottom: 3vmin; }
+.ent__som[aria-pressed="true"] { border-color: #ffd66e; color: #ffd66e; }
+.ent__som[aria-pressed="true"]:hover { color: #0b0b0d; }
+.ent__pular { right: 3vmin; bottom: 3vmin; }
+
+@media (max-aspect-ratio: 13/10) { .ent__dica { bottom: 11vmin; } .ent__titulo { font-size: 9.6vmin; } .ent__titulo em { font-size: 12.6vmin; } .ent__linha { max-width: 42vmin; } }
+
+/* depois do clique o texto sai da frente; só o Pular fica */
+.ent__texto, .ent__sombra, .ent__dica, .ent__som { transition: opacity .25s var(--troca, ease); }
+.entrada.rodando .ent__texto, .entrada.rodando .ent__sombra, .entrada.rodando .ent__dica, .entrada.rodando .ent__som { opacity: 0; pointer-events: none; }
+.entrada.rodando .ent__anel { display: none; }
+.entrada.rodando .ent__correio { box-shadow: none; cursor: default; }
+
+/* ------------------------------------------------------------------ a chegada: a capa aparece do outro lado */
+html.com-entrada .entrada.t-chega { background: transparent; pointer-events: none; }
+.entrada.t-chega .ent__cena, .entrada.t-chega .ent__texto, .entrada.t-chega .ent__sombra, .entrada.t-chega .ent__bt, .entrada.t-chega .ent__flash { display: none; }
+.entrada.t-chega .ent__breu { opacity: 1; animation: ent-clareia .5s ease-out forwards; }
+@keyframes ent-clareia { to { opacity: 0; } }
+
+/* Esc: a entrada some em dois décimos (o estado já é "fora"; isto é só o desenho saindo) */
+.entrada.saindo { display: block; position: fixed; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; animation: ent-some .22s ease-out forwards; }
+@keyframes ent-some { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ent__anel, .ent__carimbo, .ent__flash, .ent__breu, .ent__brilho { display: none !important; }
+  .ent__papel, .entrada.treme .ent__cena, .entrada.saindo { animation: none !important; }
+  .entrada.saindo { display: none; }
+}

@@ -1,0 +1,369 @@
+/* Operação Natal, camada de estilo "Livro de história na neve": as peças de conceito.
+   Esta primeira parte cuida das peças gerais e das missões 2 e 3 (o que nasce em css/conceitos.css
+   até as fichas da triagem); a segunda parte, das missões 4 e 5 e do Plano B, vem colada depois.
+   Vem depois de css/natal-missoes.css.
+
+   O traço é o do resto do livro: contorno de tinta de ameixa, canto torto, sombra de neve chapada,
+   neve onde ela senta, bengala doce na esteira, na cancela e na régua. Três ideias atravessam as
+   peças, para a turma reconhecer a mesma coisa de um slide para o outro:
+     - um VALOR é uma bola de enfeite com tampinha dourada (o 3 da caixa, o 3 da comparação);
+     - o que é CÓDIGO é vidro de noite (var(--janela)); o que o programa RESPONDE é papel claro;
+     - certo e errado têm sinal além da cor (visto e xis nas lâmpadas, a palavra nas etiquetas).
+   Nenhuma medida muda e não há animação nem transição nova: as etapas são as de css/conceitos.css,
+   aqui só reescritas onde a regra de etapa trazia cor escrita à mão.
+   Desenhos próprios (--d-laco, --d-neve-miuda): ferramentas/desenhos/conceitos-23.mjs. */
+
+/* ================================================================== peças gerais */
+/* As fichas por etapa (.peca) são um mecanismo só, usado no println (missão 1), na variável
+   (missão 2) e no for (missão 4): por isso as duas regras moram aqui, uma vez, para as seis etapas.
+   A ficha da etapa levanta, ganha aro de ouro e a sombra vai mais longe. */
+.slide[data-etapa="1"] .peca--1, .slide[data-etapa="2"] .peca--2, .slide[data-etapa="3"] .peca--3,
+.slide[data-etapa="4"] .peca--4, .slide[data-etapa="5"] .peca--5, .slide[data-etapa="6"] .peca--6 { box-shadow: 0 0 0 5px var(--ouro-2), 0 0 0 8px var(--tinta), 14px 18px 0 8px var(--sombra-neve); }
+/* As outras fichas esperam a vez. Antes apagavam a 30% e a letra caía para 1,6 de contraste: quem
+   estava no fundo da sala perdia o que já tinha sido explicado. Agora viram recorte fantasma: sem
+   fundo, sem sombra, contorno tracejado e letra de tinta fraca (7,5 sobre o papel). */
+.slide[data-etapa="1"] .peca:not(.peca--1), .slide[data-etapa="2"] .peca:not(.peca--2), .slide[data-etapa="3"] .peca:not(.peca--3),
+.slide[data-etapa="4"] .peca:not(.peca--4), .slide[data-etapa="5"] .peca:not(.peca--5), .slide[data-etapa="6"] .peca:not(.peca--6) {
+  opacity: 1; background: transparent; box-shadow: none; border-style: dashed; border-color: color-mix(in srgb, var(--tinta) 44%, transparent); color: var(--tinta-2);
+}
+.slide[data-etapa="5"] .mk-5, .slide[data-etapa="6"] .mk-6 { color: var(--tinta); }
+
+/* tarja de "confidencial": por baixo, papel claro (é o que o programa responde); por cima, a faixa
+   de smoking com fio dourado, igual à da pergunta para a turma */
+.tarja { background: var(--papel-2); border-radius: 9px 14px 10px 15px / 13px 9px 14px 10px; }
+.tarja::after { border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--tinta) 0 10px, var(--preto-3) 10px 20px); box-shadow: inset 0 0 0 2px var(--tinta), inset 0 0 0 4px rgba(255, 220, 115, .6); }
+.tarja--vf, .tarja--vf::after { border-radius: 9px; }
+
+/* bolas de enfeite que contam coisas: as que entram na conta são verde-lima (era dourado, que some
+   no cartão dourado do meio) */
+.bolas i { box-shadow: inset -7px -7px 0 rgba(0, 0, 0, .18), inset 6px 6px 0 rgba(255, 255, 255, .3), 3px 5px 0 var(--sombra-neve); }
+.bolas i::before { border-radius: 5px 5px 2px 2px; }
+.bolas--mais i, .bolas--5 i:nth-child(n+4) { --c: var(--lima); }
+
+/* ================================================================== 21. algoritmo: a esteira com quatro paradas */
+/* cada parada é um cartão do livro, um pouco torto, com neve em cima e o número numa bola pendurada */
+.esteira__paradas li { border-radius: 22px 34px 26px 38px / 34px 24px 36px 22px; box-shadow: 8px 10px 0 0 var(--cm); transform: rotate(-.7deg); }
+.esteira__paradas li:nth-child(2n) { border-radius: 34px 22px 38px 24px / 24px 36px 22px 34px; transform: rotate(.6deg); }
+.esteira__paradas li::before { content: ""; position: absolute; left: -13px; right: -13px; top: -34px; height: 52px; background: var(--d-neve-a) center / 100% 100% no-repeat; pointer-events: none; }
+.esteira__paradas li:nth-child(2)::before { background-image: var(--d-neve-b); }
+.esteira__paradas li:nth-child(3)::before { background-image: var(--d-neve-c); }
+.esteira__paradas li:nth-child(4)::before { background-image: var(--d-neve-b); transform: scaleX(-1); }
+.esteira__paradas b { position: relative; box-shadow: inset -6px -6px 0 rgba(0, 0, 0, .18), inset 5px 5px 0 rgba(255, 255, 255, .3), 0 0 0 3px var(--tinta); }
+.esteira__paradas b::before { content: ""; position: absolute; left: 50%; top: -14px; width: 22px; height: 13px; margin-left: -11px; background: var(--ouro-2); border: 3px solid var(--tinta); border-radius: 6px 6px 2px 2px; }
+/* a esteira é uma bengala doce deitada. O ladrilho de 30 px casa com o passo da animação que já
+   existe (esteira-anda leva o fundo 30 px para o lado), então a listra anda sem emenda. */
+.esteira__faixa { background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 10.607px, #fff 10.607px 21.213px) 0 0 / 30px 30px; box-shadow: 0 7px 0 var(--sombra-neve); }
+/* os dois rolos das pontas */
+.esteira__faixa::before, .esteira__faixa::after { content: ""; position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: radial-gradient(circle, var(--tinta) 0 4px, var(--ouro-2) 4.6px 100%); border: 4px solid var(--tinta); }
+.esteira__faixa::before { left: -12px; } .esteira__faixa::after { right: -12px; }
+
+/* ================================================================== 22. entrada, processamento e saída */
+.eps__saida { background: var(--papel-2); border-radius: 9px 14px 10px 15px / 13px 9px 14px 10px; }
+
+/* ================================================================== 23. variável: a caixa de presente com etiqueta */
+/* corpo num vermelho mais fundo que a tampa: a legenda branca de dentro passa de 4,5 de contraste */
+.caixa__corpo { background: var(--vermelho); border-radius: 8px 10px 20px 24px / 8px 10px 22px 18px; box-shadow: 10px 12px 0 var(--sombra-neve); }
+.caixa__tampa { background: var(--vermelho-2); border-radius: 18px 24px 8px 10px / 20px 16px 8px 8px; box-shadow: 6px 8px 0 var(--sombra-neve); }
+/* o laço mora na tampa e sobe com ela quando a caixa abre */
+.caixa__tampa::after { content: ""; position: absolute; left: 50%; bottom: calc(100% - 22px); width: 170px; height: 96px; margin-left: -85px; background: var(--d-laco) center / 100% 100% no-repeat; pointer-events: none; }
+/* o valor é uma bola de enfeite guardada na caixa */
+.caixa__valor { box-shadow: inset -9px -9px 0 rgba(42, 27, 61, .12); }
+.caixa__valor::before, .mini-caixa b::before, .igual__resp > span::before { content: ""; position: absolute; left: 50%; top: -15px; width: 26px; height: 14px; margin-left: -13px; background: var(--ouro-2); border: 4px solid var(--tinta); border-radius: 7px 7px 2px 2px; }
+.slide[data-etapa="4"] .caixa__valor { box-shadow: inset -9px -9px 0 rgba(42, 27, 61, .12), 0 0 0 10px var(--ouro-2), 0 0 0 13px var(--tinta); }
+/* o carimbo do tipo, de smoking, e a etiqueta de bagagem amarrada com barbante */
+.caixa__tipo { border-radius: 8px 12px 9px 13px / 12px 8px 13px 9px; box-shadow: 0 0 0 2.5px var(--ouro-2); }
+.caixa__etq { border-radius: 28px 12px 14px 28px / 26px 12px 14px 30px; box-shadow: 5px 7px 0 var(--sombra-neve); }
+.caixa__etq::after { content: ""; position: absolute; left: -50px; top: 50%; width: 70px; height: 34px; margin-top: -30px; border: 3px solid var(--tinta); border-color: var(--tinta) transparent transparent; border-radius: 50%; transform: rotate(-14deg); pointer-events: none; }
+/* a legenda de dentro cruza a fita dourada: ganha uma plaquinha de tinta para não ficar branco sobre dourado */
+.caixa__leg--dentro { color: #fff; background: var(--tinta); border-radius: 3px; box-shadow: 0 0 0 5px var(--tinta); }
+
+/* ================================================================== 24. tipos: cada tipo é uma bola de uma cor */
+.tab--tipos td:first-child code::before { box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .18), inset 3px 3px 0 rgba(255, 255, 255, .35); }
+.tab--tipos td:first-child code::after { content: ""; position: absolute; left: 9px; top: 50%; width: 12px; height: 8px; margin-top: -22px; background: var(--ouro-2); border: 2.5px solid var(--tinta); border-radius: 3px 3px 1px 1px; }
+.tab--tipos tr:nth-child(3) { --c: var(--lima); } .tab--tipos tr:nth-child(4) { --c: var(--rosa); } .tab--tipos tr:nth-child(5) { --c: var(--gelo); }
+
+/* ================================================================== 25. aspas: a legenda e a caixa que recusa texto */
+/* as três cores do pedido: dourado para o texto, rosa para o caractere, verde-lima para o número */
+.legenda code { color: var(--tinta); border-radius: 12px 18px 13px 19px / 17px 12px 19px 13px; box-shadow: 4px 6px 0 var(--sombra-neve); }
+.legenda li:nth-child(2n) code { border-radius: 18px 12px 19px 13px / 12px 17px 13px 19px; }
+.legenda--b { --c: var(--rosa); } .legenda--c { --c: var(--verde-2); }
+.q--aspas .mk { border-radius: .14em; }
+.q--aspas .mk-a { background: var(--ouro-2); color: var(--tinta); } .q--aspas .mk-b { background: var(--rosa); color: var(--tinta); } .q--aspas .mk-c { background: var(--verde-2); color: var(--tinta); }
+/* a caixa int está tampada: por isso a ficha de texto bate e volta */
+.recusa__caixa { background: var(--vermelho); color: #fff; border-radius: 6px 8px 16px 18px / 6px 8px 18px 14px; box-shadow: 7px 9px 0 var(--sombra-neve); }
+.recusa__caixa::before { content: ""; position: absolute; left: -14px; right: -14px; top: -5px; height: 26px; background: var(--vermelho-2); border: 5px solid var(--tinta); border-radius: 12px 16px 6px 6px / 14px 12px 6px 6px; }
+.recusa__ficha { color: var(--tinta); border-radius: 10px 15px 11px 16px / 14px 10px 15px 11px; box-shadow: 4px 6px 0 var(--sombra-neve); }
+
+/* ================================================================== 28. concatenação: duas peças viram uma */
+/* a de texto é redonda à esquerda e a da variável à direita: quando encostam, fecham uma peça só */
+.junta__p { box-shadow: 7px 9px 0 var(--sombra-neve); }
+.junta__p--txt { color: var(--tinta); border-radius: 22px 7px 8px 26px / 24px 7px 8px 22px; }
+.junta__p--var { background: var(--janela); color: var(--neve); border-radius: 7px 24px 22px 8px / 7px 22px 26px 8px; }
+.junta__p--var em { background: var(--vermelho); color: #fff; border-radius: inherit; }
+.junta__p--res { background: var(--papel-2); border-radius: 18px 26px 20px 28px / 26px 18px 28px 20px; box-shadow: 7px 9px 0 0 var(--cm); }
+
+/* ================================================================== 29. o + soma ou junta */
+.aval code { background: var(--janela); color: var(--neve); border-radius: 9px 13px 10px 14px / 13px 9px 14px 10px; }
+.aval code:last-child { background: var(--papel-2); color: var(--tinta); }
+
+/* ================================================================== MISSÃO 3 */
+/* true e false: a palavra já diz; a cor só confirma */
+.sim, .nao { border-radius: 9px; color: #fff; }
+/* na página vermelha o dourado claro não dava 4,5 contra o fundo */
+.q--campo .rotulo-campo { color: #FFF4DC; }
+
+/* 34. comentários: riscados quando o programa roda, mas ainda dá para ler do fundo da sala */
+.slide.e1 .q--comentarios .j-c { opacity: .76; }
+
+/* 35. condição: a pergunta em vidro de noite e o semáforo de smoking */
+.pergunta-cond__c { background: linear-gradient(180deg, #201E57 0, #17163F 62%, #121133 100%); color: var(--neve); border-radius: 18px 28px 20px 30px / 26px 18px 28px 20px; box-shadow: 0 0 0 3px var(--tinta), 8px 10px 0 3px var(--cm); }
+.semaforo { background: linear-gradient(180deg, #332A63, #171331 52%, #261F4F); border-radius: 54px 50px 56px 48px / 50px 56px 48px 54px; box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 8px 11px 0 6px var(--sombra-neve); }
+/* cada lâmpada traz o sinal desenhado: visto na de true, xis na de false. Apagada, o sinal fica
+   só marcado; acesa, ele aparece em tinta (ou em branco, na vermelha). */
+.semaforo i { position: relative; background: var(--preto-3); box-shadow: inset 0 0 0 5px var(--tinta); }
+.semaforo i::after { content: "\2713"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 46px/1 var(--f-texto-u); font-style: normal; color: rgba(255, 255, 255, .2); }
+.semaforo .semaforo__f::after { content: "\2715"; }
+.slide.e1 .semaforo--cond .semaforo__v { background: var(--verde-2); box-shadow: inset 0 0 0 5px var(--tinta), 0 0 0 5px rgba(185, 232, 107, .32), 0 0 24px var(--verde-2); }
+.slide.e1 .semaforo--cond .semaforo__v::after { color: var(--tinta); }
+.slide.e2 .semaforo--cond .semaforo__v { background: var(--preto-3); box-shadow: inset 0 0 0 5px var(--tinta); }
+.slide.e2 .semaforo--cond .semaforo__v::after { color: rgba(255, 255, 255, .2); }
+.slide.e2 .semaforo--cond .semaforo__f { background: var(--vermelho-2); box-shadow: inset 0 0 0 5px var(--tinta), 0 0 0 5px rgba(229, 52, 63, .32), 0 0 24px var(--vermelho-2); }
+.slide.e2 .semaforo--cond .semaforo__f::after { color: #fff; }
+
+/* 38. = guarda, == compara: cada ficha com o seu papel e a sua segunda folha. Dourado para
+   guardar (a cor da caixa e da missão 2), verde-lima para comparar (a cor das decisões). */
+.card.igual--1 { background: #FFE9A6; box-shadow: 8px 10px 0 0 var(--ouro); }
+.card.igual--2 { background: #E2F5C4; box-shadow: 8px 10px 0 0 var(--lima); }
+.igual__c { background: var(--janela); color: var(--neve); border-radius: 14px 22px 16px 24px / 22px 14px 24px 16px; box-shadow: 0 0 0 3px var(--tinta); }
+.mini-caixa span { background: var(--vermelho); border-radius: 6px 8px 14px 16px / 6px 8px 16px 12px; box-shadow: 6px 8px 0 rgba(42, 27, 61, .2); }
+.mini-caixa b { box-shadow: inset -5px -5px 0 rgba(42, 27, 61, .12); }
+.mini-caixa b::before, .igual__resp > span::before { top: -12px; width: 20px; height: 11px; margin-left: -10px; border-width: 3px; border-radius: 5px 5px 2px 2px; }
+.igual__resp > span { position: relative; box-shadow: inset -5px -5px 0 rgba(42, 27, 61, .12); }
+
+/* 39 e 49. a cancela: braço de bengala doce, chão de neve, luzes de pisca-pisca */
+.teste code { background: var(--janela); color: var(--neve); border-radius: 9px 13px 10px 14px / 13px 9px 14px 10px; }
+.q--if .mk { border-radius: .14em; }
+.q--if .mk-a, .pil--if-a { background: var(--vermelho-3); color: var(--tinta); }
+.q--if .mk-b, .pil--if-b { background: var(--ouro-2); color: var(--tinta); }
+.q--if .mk-c, .pil--if-c { background: var(--verde-2); color: var(--tinta); }
+.cancela__chao { border-radius: 14px 18px 12px 16px / 16px 12px 16px 12px; background: linear-gradient(180deg, #fff 0 44%, #DDE3FA 44% 100%); box-shadow: 0 6px 0 var(--sombra-neve); }
+.cancela__poste { border-radius: 8px 10px 0 0; background: linear-gradient(90deg, #4A3A63 0 9px, var(--tinta) 9px); }
+.cancela__braco { border-radius: 14px 5px 5px 14px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 18px, #fff 18px 36px); box-shadow: 4px 6px 0 var(--sombra-neve); }
+/* o pino dourado em que o braço gira */
+.cancela__braco::after { content: ""; position: absolute; right: -17px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: radial-gradient(circle, var(--tinta) 0 3.5px, var(--ouro-2) 4px 100%); border: 4px solid var(--tinta); }
+.cancela__luzes { border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px; background: linear-gradient(180deg, #332A63, #171331); box-shadow: 0 0 0 3px var(--ouro), 0 0 0 5.5px var(--tinta), 6px 8px 0 5px var(--sombra-neve); }
+.cancela__luzes::before { content: ""; position: absolute; left: -9px; right: -9px; top: -24px; height: 36px; background: var(--d-neve-miuda) center / 100% 100% no-repeat; pointer-events: none; }
+/* a lâmpada tem soquete, brilho e sinal: xis enquanto barra, visto quando libera */
+.cancela__luz i { position: relative; box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 0 16px var(--vermelho-2); }
+.cancela__luz i::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 8px; margin-left: -7px; background: var(--ouro-2); border-radius: 3px 3px 0 0; }
+.cancela__luz i::after { content: "\2715"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 21px/1 var(--f-texto-u); font-style: normal; color: #fff; }
+.cancela__luz small { color: var(--neve); }
+.slide.e1 .cancela--if .cancela__luz i, .slide.e1 .cancela--duas .cancela__luz i { background: var(--verde-2); box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 0 18px var(--verde-2); }
+.slide.e1 .cancela--if .cancela__luz i::after, .slide.e1 .cancela--duas .cancela__luz i::after { content: "\2713"; color: var(--tinta); }
+.slide.e2 .cancela--duas .cancela__luz--2 i { background: var(--vermelho-2); box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 0 18px var(--vermelho-2); }
+.slide.e2 .cancela--duas .cancela__luz--2 i::after { content: "\2715"; color: #fff; }
+/* o grifo das duas condições é o de css/natal-janelas.css (lima cheia com letra escura); aqui só o canto */
+.q--duas .mk { border-radius: .14em; }
+.slide.e2 .q--duas .mk-b { background: var(--vermelho-3); color: var(--tinta); }
+/* aqui o bilhete da resposta é a última peça da coluna e fica colado na casinha do canto de baixo
+   (ela vai até x = 91 no palco, e o bilhete começa em 100): o sinal de alerta dele, que mora fora
+   da caixa, à esquerda, encolhe e sobe para a quina, sem sair para a esquerda. (Para a direita não
+   pode: o conferidor de encaixe conta o que passa da largura do bilhete.) */
+.q--duas .perg__r::before { left: -6px; top: -22px; width: 36px; height: 36px; }
+
+/* 42. else: a bifurcação. Trilho de caneta com curva, pergunta em vidro de noite com neve em
+   cima, e os dois caminhos em papel (sem neve: é onde a ficha chega). */
+.bifurca__q { position: relative; background: linear-gradient(180deg, #201E57 0, #17163F 62%, #121133 100%); color: var(--neve); border-radius: 16px 24px 18px 26px / 22px 16px 24px 18px; box-shadow: 0 0 0 3px var(--tinta), 7px 9px 0 3px var(--cm); }
+.bifurca__q::before { content: ""; position: absolute; left: -9px; right: -9px; top: -25px; height: 32px; background: var(--d-neve-miuda-2) center / 100% 100% no-repeat; pointer-events: none; }
+.bifurca__trilho { border-radius: 30px 36px 0 0 / 34px 28px 0 0; }
+.bifurca__lado { border-radius: 20px 30px 22px 32px / 30px 20px 32px 22px; box-shadow: 7px 9px 0 var(--sombra-neve); }
+.bifurca__lado--f { border-radius: 30px 20px 32px 22px / 20px 30px 22px 32px; }
+.bifurca__lado p { background: var(--papel); border-radius: 8px 12px 9px 12px; }
+.bifurca__ficha { box-shadow: inset -5px -5px 0 rgba(0, 0, 0, .2), inset 4px 4px 0 rgba(255, 255, 255, .3); }
+/* o caminho que NÃO foi seguido não se apaga mais por opacidade (a letra caía para 1,6 de contraste):
+   vira um cartão fantasma, tracejado, sem papel e sem sombra, com a etiqueta de true ou false
+   desbotada. O texto continua inteiro; o caminho seguido é o que tem papel, cor e a folha do capítulo. */
+.slide[data-etapa="1"] .bifurca__lado--f, .slide[data-etapa="2"] .bifurca__lado--v { opacity: 1; background: transparent; border-style: dashed; border-color: color-mix(in srgb, var(--tinta) 42%, transparent); box-shadow: none; }
+.slide[data-etapa="1"] .bifurca__lado--f .nao, .slide[data-etapa="2"] .bifurca__lado--v .sim { background: var(--tinta-2); }
+.slide[data-etapa="1"] .bifurca__lado--f p, .slide[data-etapa="2"] .bifurca__lado--v p { border-style: dashed; }
+
+/* 45 e 46. a régua das três faixas: um risquinho por unidade (o marcador cai no meio do 3) e uma
+   bengala doce de calço, colada embaixo (longe do cabeçalho da tabela, que já tem a sua) */
+.regua { border-radius: 16px 22px 18px 24px / 22px 16px 24px 18px; box-shadow: 6px 7px 0 var(--sombra-neve); }
+.regua__z:first-child { border-radius: 12px 0 0 20px / 18px 0 0 14px; }
+.regua__z--2 { border-radius: 0 18px 14px 0 / 0 12px 20px 0; }
+.regua__z--1, .regua__z--2 { background-image: linear-gradient(90deg, var(--tinta) 0 3px, transparent 3px); background-size: 25% 8px; background-repeat: repeat-x; }
+.regua::after { content: ""; position: absolute; left: 22px; right: 22px; top: calc(100% + 3px); height: 9px; border-radius: 6px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px); box-shadow: 0 0 0 2.5px var(--tinta); pointer-events: none; }
+.regua__m { border-radius: 9px 13px 10px 14px / 13px 9px 14px 10px; }
+
+/* 48. E, OU, NÃO: três cartõezinhos tortos (slide apertado: sem neve) */
+.circuito { border-radius: 16px 24px 18px 26px / 24px 16px 26px 18px; box-shadow: 6px 8px 0 0 var(--cm); }
+.circuito:nth-child(2n) { border-radius: 24px 16px 26px 18px / 16px 24px 18px 26px; }
+.circuito b { border-radius: 11px; }
+
+/* 52 e 53. as fichas da triagem: etiqueta de despacho, com a fita de bengala no alto */
+.fichas li { border-radius: 14px 22px 16px 24px / 22px 14px 24px 16px; background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px) left top / 100% 6px no-repeat, var(--papel-2); box-shadow: 6px 8px 0 var(--sombra-neve); }
+.fichas li:nth-child(2n) { border-radius: 22px 14px 24px 16px / 14px 22px 16px 24px; }
+.fichas code { background: var(--janela); color: var(--neve); border-radius: 8px 12px 9px 12px; }
+.fichas .tarja { background: var(--papel); }
+/* na página vermelha e na verde a sombra de neve some: sombra do tom da página */
+.q--campo .fichas li { box-shadow: 6px 8px 0 rgba(60, 4, 14, .35); }
+.q--correcao .fichas li { box-shadow: 6px 8px 0 rgba(0, 0, 0, .3); }
+
+/* ================================================================== "veio da missão N": as cores novas das missões */
+.vem--1 { --c: var(--vermelho-2); } .vem--2 { --c: var(--ouro); } .vem--3 { --c: var(--lima); } .vem--4 { --c: var(--rosa); }
+
+/* ==================================================================== MISSÕES 4 e 5 e PLANO B */
+/* ==================================================================== MISSÃO 4 */
+
+/* ------------------------------------------------------------------ 55. a mesma linha, cem vezes */
+/* a pilha: três janelas de código iguais, uma atrás da outra, meio tortas. A da frente (.cod) tinha
+   perdido o caixilho porque a regra de origem zera a sombra; ele volta aqui, sem a sombra de neve,
+   que fica só na última folha (é ela que pousa no papel). */
+.pilha-papel .cod { box-shadow: 0 0 0 6px var(--caixilho, var(--cm)), 0 0 0 9px var(--tinta); }
+.pilha-papel::before, .pilha-papel::after {
+  opacity: 1; border-radius: 30px 22px 34px 24px / 24px 34px 22px 32px;
+  background: linear-gradient(180deg, #2B2970 0, #201E57 62%, #1A1848 100%);
+  box-shadow: 0 0 0 6px var(--cm), 0 0 0 9px var(--tinta);
+}
+.pilha-papel::before { transform: translate(17px, 19px) rotate(.3deg); }
+/* a de trás vai para baixo da do meio (as duas são irmãs sem z-index: a última pintaria por cima) */
+.pilha-papel::after { z-index: -1; transform: translate(31px, 36px) rotate(-.35deg); box-shadow: 0 0 0 6px var(--cm), 0 0 0 9px var(--tinta), 4px 12px 0 9px var(--sombra-neve); }
+
+/* o placar das cem linhas: aparelho de espião, parente do cronômetro (vidro de noite, aro dourado
+   e os quatro parafusos nos cantos). O número acende na cor clara do capítulo, no lugar do vermelho
+   de relógio antigo. */
+.col > p.conta100 b {
+  background:
+    radial-gradient(circle at 9px 9px, var(--ouro) 2.6px, transparent 3.2px), radial-gradient(circle at calc(100% - 9px) 9px, var(--ouro) 2.6px, transparent 3.2px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--ouro) 2.6px, transparent 3.2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--ouro) 2.6px, transparent 3.2px),
+    linear-gradient(180deg, #201E57, #121133);
+  border-radius: 18px 28px 20px 30px / 28px 18px 30px 20px;
+  box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 8px 10px 0 7px var(--sombra-neve);
+  color: var(--cm-2); text-shadow: 0 0 14px color-mix(in srgb, var(--cm) 80%, transparent);
+}
+
+/* ------------------------------------------------------------------ 56. o for: três partes e a volta */
+/* a volta é uma bengala doce fechada em anel: as listras vão na borda (que já tinha 8 px) e mais
+   um pouco para dentro; o miolo é o papel da página, com o traço de tinta por dentro e por fora */
+.orbita__trilho {
+  border-style: solid; border-color: transparent;
+  background:
+    radial-gradient(closest-side, var(--papel) calc(100% - 11px), var(--tinta) calc(100% - 10px) calc(100% - 7px), transparent calc(100% - 6.5px)) padding-box,
+    repeating-conic-gradient(var(--vermelho-2) 0 9deg, #fff 9deg 18deg) border-box;
+  box-shadow: 0 0 0 3px var(--tinta), 7px 9px 0 3px var(--sombra-neve);
+}
+/* quem dá a volta é uma bola de enfeite verde-lima (sobre o vermelho e branco, é a cor que mais se
+   destaca), com a tampinha dourada, que gira junto */
+.orbita__bola { background: var(--lima); box-shadow: inset -6px -6px 0 rgba(0, 0, 0, .16), inset 5px 5px 0 rgba(255, 255, 255, .32); }
+.orbita__bola::before { content: ""; position: absolute; left: 50%; top: -13px; width: 18px; height: 11px; margin-left: -9px; background: var(--ouro-2); border: 3px solid var(--tinta); border-radius: 5px 5px 2px 2px; }
+/* as três paradas: etiquetas de smoking (a letra é pequena, 17 px: fica branca sobre a tinta, que
+   é o contraste mais alto), com a segunda folha na cor do capítulo. A de cima sobe 30 px: parada,
+   a bola ficava por cima da palavra. */
+.orbita__p { background: var(--tinta); color: #fff; border-radius: 8px 14px 9px 15px / 13px 8px 14px 9px; box-shadow: 4px 5px 0 var(--cm); }
+.orbita__p--1 { transform: translate(-50%, -30px) rotate(-2deg); }
+.orbita__p--2 { transform: rotate(3deg); } .orbita__p--3 { transform: rotate(-3deg); }
+
+/* ------------------------------------------------------------------ 57. i++: o contador que anda de um em um */
+/* os dois trechos de código são janelinhas de noite, com a segunda folha na cor do capítulo (ela
+   desce só 7 px: o contador fica logo abaixo) */
+.mesmo__c { background: linear-gradient(180deg, #201E57 0, #17163F 62%, #121133 100%); color: var(--neve); border-radius: 14px 22px 16px 24px / 22px 14px 24px 16px; box-shadow: 0 0 0 3px var(--tinta), 8px 7px 0 3px var(--cm); }
+.mesmo__c:nth-of-type(2n) { border-radius: 22px 14px 24px 16px / 14px 22px 16px 24px; }
+
+/* o contador: janela de vidro de noite com aro dourado, parente do placar e do cronômetro. A fita
+   que passa por trás tem duas beiradas de bengala doce: quando o i++ acontece, é ela que anda (a
+   animação é a mesma de antes) e as listras mostram o movimento. O número acende na cor clara do
+   capítulo; nada passa por trás dele. */
+.odo__janela {
+  background: linear-gradient(180deg, #201E57, #121133);
+  border-radius: 26px 36px 28px 38px / 36px 26px 38px 28px;
+  box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 7px 9px 0 7px var(--sombra-neve);
+}
+.odo--mesa .odo__janela { border-radius: 22px 30px 24px 32px / 30px 22px 32px 24px; }
+/* no while a janela é a menor e tem o console logo abaixo: a sombra de neve desce só 4 px */
+.restam .odo__janela { border-radius: 18px 26px 20px 28px / 26px 18px 28px 20px; box-shadow: 0 0 0 4px var(--ouro), 0 0 0 7px var(--tinta), 6px 4px 0 7px var(--sombra-neve); }
+/* slides apertados: logo abaixo do contador vem uma peça com neve em cima (o cartão no i++, o console
+   no while), e a neve dela pegava o aro novo. O contador sobe uns pixels: 5 no i++, que tem os
+   trechos de código 28 px acima, e 14 no while, que tem folga. */
+.q--incremento .odo { transform: translateY(-5px); }
+.restam { transform: translateY(-14px); }
+.odo__fita {
+  background:
+    linear-gradient(var(--tinta), var(--tinta)) 9px 0 / 2.5px 100% no-repeat,
+    linear-gradient(var(--tinta), var(--tinta)) calc(100% - 9px) 0 / 2.5px 100% no-repeat,
+    repeating-linear-gradient(-45deg, var(--vermelho-2) 0 7px, #fff 7px 14px) 0 0 / 9px 100% no-repeat,
+    repeating-linear-gradient(45deg, var(--vermelho-2) 0 7px, #fff 7px 14px) 100% 0 / 9px 100% no-repeat;
+}
+.odo__fita b { color: var(--cm-2); text-shadow: 0 0 14px color-mix(in srgb, var(--cm) 80%, transparent); }
+
+/* os passos: bilhetes de papel e, entre eles, a etiqueta do i++ na cor do capítulo */
+.passos-i__v { border-radius: 14px 22px 16px 24px / 22px 14px 24px 16px; box-shadow: 5px 7px 0 var(--sombra-neve); }
+.passos-i__v:nth-child(4n+3) { border-radius: 22px 14px 24px 16px / 14px 22px 16px 24px; }
+.passos-i__op { border-radius: 30px 20px 28px 22px / 24px 30px 22px 30px; box-shadow: 0 0 0 3px var(--tinta), 4px 6px 0 2px var(--sombra-neve); }
+
+/* ------------------------------------------------------------------ 59 e 64. o console que rola */
+/* o 5 riscado continua da área das janelas; o 100 que entra no lugar é um adesivo vermelho de
+   borda branca (ele fica sobre o vidro escuro do código, onde contorno de tinta não aparece) */
+.q--forfun .mk-lim { border-radius: .16em; }
+.slide.e1 .q--forfun .mk-lim::after { background: var(--vermelho); color: #fff; border-radius: 10px 16px 11px 17px / 15px 10px 16px 11px; box-shadow: 0 0 0 3px #fff, 3px 5px 0 3px rgba(3, 4, 18, .5); }
+/* a sirene do loop infinito: bolinha de enfeite vermelha (o piscar é o de antes) */
+.sirene { box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .22), 0 0 0 2.5px var(--tinta); }
+
+/* ==================================================================== MISSÃO FINAL e PLANO B */
+
+/* ------------------------------------------------------------------ 69. de qual missão veio cada peça */
+/* uma bola de enfeite por missão, com a tampinha, nas cores fixas dos capítulos (a 1 e a 2 já
+   vinham certas da origem; a 3 era verde-pinheiro e a 4, o azul antigo) */
+.vem { position: relative; }
+.vem::before { box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .16), inset 3px 3px 0 rgba(255, 255, 255, .3); }
+.vem::after { content: ""; position: absolute; left: 7px; top: -6px; width: 12px; height: 8px; background: var(--ouro-2); border: 2.5px solid var(--tinta); border-radius: 4px 4px 1px 1px; }
+
+/* ------------------------------------------------------------------ 70 a 72. as três etapas da montagem */
+/* uma tira de papel com a mesma lógica da rota do rodapé: o caminho já feito é bengala doce, o que
+   falta são pegadas de tinta. A etapa pronta ganha o visto (não fica só na cor); a etapa da vez é
+   a faixa violeta com a bola dourada. A tira sobe 6 px: a neve da janela de código, logo abaixo,
+   chegava na beirada dela. */
+.etapas3 { border-radius: 18px 28px 20px 30px / 26px 18px 28px 20px; overflow: hidden; box-shadow: 8px 10px 0 var(--sombra-neve); transform: translateY(-6px); }
+.etapas3 li { background: radial-gradient(circle, rgba(42, 27, 61, .5) 0 2px, transparent 2.5px) 4px 100% / 15px 8px repeat-x, var(--papel-2); }
+.etapas3 .feita { background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px) left bottom / 100% 6px no-repeat, #E2F5C4; color: var(--tinta); }
+.etapas3 .atual { background: repeating-linear-gradient(-45deg, var(--vermelho-2) 0 9px, #fff 9px 18px) left bottom / 100% 6px no-repeat, var(--cm); color: var(--cm-tinta); }
+.etapas3 b { position: relative; box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .14), 0 0 0 2.5px var(--tinta); }
+.etapas3 b::before { content: ""; position: absolute; left: 50%; top: -9px; width: 14px; height: 8px; margin-left: -7px; background: var(--ouro-2); border: 2.5px solid var(--tinta); border-radius: 4px 4px 1px 1px; }
+.etapas3 .feita b { background: var(--verde-3); color: #fff; }
+.etapas3 .feita b::after { content: "\2713"; position: absolute; right: -11px; top: -4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--verde-3); font: 800 15px/20px var(--f-texto-u); text-align: center; box-shadow: 0 0 0 2.5px var(--tinta); }
+.etapas3 .atual b { background: var(--ouro-2); color: var(--tinta); }
+
+/* ------------------------------------------------------------------ 76. missão concluída: o dourado do final */
+/* o QR code é o prêmio: cartão branco com aro de ouro e neve em cima, sobre a noite da cartela */
+.feedback__qr { position: relative; background: #fff; border-color: #0E0C2E; border-radius: 14px 22px 16px 24px / 22px 14px 24px 16px; box-shadow: 0 0 0 5px var(--ouro), 0 0 0 8px #0E0C2E, 9px 11px 0 8px rgba(3, 4, 18, .5); color: var(--tinta-2); }
+/* a neve é a dos cartões (montes largos; a das janelas, espremida em 190 px, virava serrilha) e
+   sobe só 30 px acima do cartão, que é o espaço até a última linha do texto */
+.feedback__qr::before { content: ""; position: absolute; left: -22px; right: -16px; top: -34px; height: 44px; background: var(--d-neve-b) center / 100% 100% no-repeat; pointer-events: none; }
+.feedback p { color: #fff; }
+
+/* ------------------------------------------------------------------ 78 a 80. Scanner e a aba STDIN */
+/* quatro cartões em duas fileiras com 22 px entre elas: a neve do cartão sobe 34 px e cobria a borda
+   do cartão de cima. Na fileira de baixo o cartão fica sem neve. */
+.scanner-cartas .card:nth-child(n+3)::before { content: none; }
+
+/* a tela do site como papel pousado na página: folha branca meio torta, segunda folha na cor do
+   capítulo, neve em cima e linhas de caderno (uma por linha digitada: "na 1ª linha", "na 2ª linha").
+   As partes de clicar ficam com cara de clicar: a aba da vez é cheia e de canto redondo. */
+.stdin { position: relative; background: var(--papel-2); border-radius: 20px 30px 22px 32px / 28px 20px 30px 22px; box-shadow: 8px 10px 0 0 var(--cm); transform: rotate(.5deg); }
+/* no último slide o console vem 26 px abaixo e a neve dele cobria a borda de baixo: a folha sobe 8 px */
+.stdin--p { transform: translateY(-8px) rotate(-.4deg); }
+/* a neve é mais baixa que a das janelas (36 px) e desce só 10 px: o texto das abas começa aos 12 */
+.stdin::before { content: ""; position: absolute; left: -11px; right: -8px; top: -26px; height: 36px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
+.stdin figcaption { background: var(--papel-3); border-radius: 16px 26px 0 0 / 24px 16px 0 0; }
+.stdin figcaption b { background: var(--cm); color: var(--cm-tinta); border-radius: 0 14px 0 0; box-shadow: 4px 0 0 var(--tinta); }
+/* antes do clique (etapa 1) a aba STDIN é igual à do console: sem o traço do lado */
+.slide:not(.e1) .stdin--passos figcaption b { box-shadow: none; }
+.stdin pre { background: repeating-linear-gradient(180deg, transparent 0 calc(1.5em - 3px), rgba(42, 27, 61, .16) calc(1.5em - 3px) 1.5em) 0 18px / 100% calc(100% - 18px) no-repeat; }
+.stdin--p pre { background-position: 0 12px; background-size: 100% calc(100% - 12px); }
+
+/* o botão Run do site: aro dourado de botão de apertar, traço de tinta e sombra de neve (era
+   sombra dura preta). O vermelho é o mais fundo, com letra branca: o claro dava 4,0 de contraste. */
+.run--p { background: var(--vermelho); color: #fff; border-radius: 22px 30px 24px 32px / 30px 22px 32px 24px; box-shadow: 0 0 0 3px var(--ouro-2), 0 0 0 6px var(--tinta), 8px 10px 0 6px var(--sombra-neve); }
+/* o Run do site (stdin) só aperta quando acende, na etapa 4: a regra do Run da missão 1
+   (.slide.e1 .run, css/missoes.css) ligava o aperto já na etapa 1, com o botão ainda apagado */
+.slide.e1:not(.e4) .run--p { animation: none; }

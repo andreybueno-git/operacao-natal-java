@@ -1,0 +1,2 @@
+/* Medidas das figurinhas (gerado por ferramentas/figurinhas.py). */
+window.FIGURINHAS = {"maleta":[420,408],"binoculo":[420,289],"radio":[230,420],"oculos":[420,174],"dossie":[420,361],"relogio":[290,420],"bola":[334,420],"bengala":[235,420],"guirlanda":[399,420],"biscoito":[314,420],"gorro":[420,342],"meia":[282,420],"treno":[420,304],"rena":[324,420],"xicara":[374,420],"presente":[417,420],"globo":[399,420],"telefone":[420,329],"radar":[412,420],"lupa":[355,420],"envelope":[420,317],"gravata":[420,245],"estrela":[420,401],"pinheiro":[372,420]};

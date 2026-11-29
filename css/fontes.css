@@ -1,0 +1,241 @@
+/* ============================================================================
+   OPERAÇÃO NATAL · fontes
+
+   Nove famílias em woff2, todas dentro de ../fontes/ (recorte latino, com os
+   acentos do português). Abre sem internet e direto do arquivo (file://).
+   De onde veio cada arquivo, versão, licença e o que foi recortado:
+   fontes/PROCEDENCIA.txt. Para ver tudo renderizado: ferramentas/fontes-teste.html.
+
+   VARIÁVEL        FAMÍLIA                        PESOS                  PARA QUÊ
+   --f-titulo      Archivo, corte estreito        100 a 900 (variável)   títulos e cartelas em caixa alta
+   --f-contraste   Fraunces preta itálica         um só (900 itálico)    UMA palavra de destaque no título
+   --f-texto       Schibsted Grotesk              400 a 900 + itálico    texto corrido e tabelas
+   --f-mono        JetBrains Mono sem ligaduras   400 a 800 + itálico    código Java
+   --f-carimbo     Courier Prime Bold             um só (700)            carimbo, kicker, rótulo de dossiê
+   --f-digito      DSEG7 Classic Bold             um só (700)            cronômetro: 0-9, dois-pontos, hífen
+   --f-natal       Natalina Cursiva (Leckerli)    um só                  UMA palavra de Natal no título
+   --f-natal-2     Sansita Swashed preta          um só (900)            a alternativa para --f-natal
+   --f-festa       Festa Toscana (Ewert)          um só                  números gigantes e palavra curta em caixa alta
+
+   Nenhuma destas fontes tem ligadura: == != <= >= && || ++ -- aparecem como
+   se digita, em qualquer uma delas. A mono foi conferida pixel a pixel.
+
+   Este arquivo só declara as fontes e as variáveis. Não estiliza elemento nenhum.
+   ============================================================================ */
+
+
+/* ---------------------------------------------------------------- 1. título
+   Archivo 2.001, de Omnibus-Type (Héctor Gatti). SIL OFL 1.1.
+   Um arquivo só, dois eixos: peso (100 a 900) e largura (62% a 125%).
+   Ele aparece com DOIS nomes de família:
+
+   "Archivo Estreita"  largura declarada de 62% a 75%. Como os títulos usam o
+                       atalho `font:` e não pedem largura, o navegador entrega o
+                       topo da faixa: 75%, o corte Condensed. Em peso 800 ele
+                       ocupa quase o mesmo espaço da Arial Narrow Bold (medido:
+                       2% a menos), então não estoura o que cabia com ela.
+                       Para o corte mais estreito de cartaz, escreva DEPOIS do
+                       atalho `font:` →  font-stretch: 62%;   (ou extra-condensed)
+
+   "Archivo"           a faixa inteira. Só para quem quiser largura normal ou
+                       cartela larga:  font-family: "Archivo", var(--f-titulo);
+                                       font-stretch: 125%;
+   A largura anima: transition em font-stretch funciona. */
+@font-face {
+  font-family: "Archivo Estreita";
+  src: url("../fontes/archivo-variavel.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 75%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../fontes/archivo-variavel.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ------------------------------------------------------------- 2. contraste
+   Fraunces 1.000, de Undercase Type (Phaedra Charles e Flavia Zimbardi). SIL OFL 1.1.
+   Instância fixa "72pt SuperSoft Black Italic": a serifa gorda e macia da linha
+   Cooper / Windsor, em itálico desenhado (não inclinado pelo navegador).
+   É um peso só. A faixa 1 a 1000 serve para o navegador não engrossar por conta
+   própria quando o título pedir 800. Pedir `font-style: italic` ou `normal` dá
+   no mesmo: o desenho já é itálico. */
+@font-face {
+  font-family: "Fraunces Gorda Italica";
+  src: url("../fontes/fraunces-gorda-italica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ----------------------------------------------------------------- 3. texto
+   Schibsted Grotesk 1.100, de Bakken & Bæck e Henrik Kongsvoll. SIL OFL 1.1.
+   Romano variável de 400 a 900. Itálico só em 400 (negrito itálico, se alguém
+   pedir, sai engrossado pelo navegador).
+   Aberta, de altura-x alta, e com I, l e 1 diferentes entre si.
+   Tem números tabulares (font-variant-numeric: tabular-nums), mas com eles a
+   vírgula e o ponto também ganham a largura de um dígito: use só em coluna de
+   números inteiros, não em preço dentro de frase. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fontes/schibsted-grotesk-variavel.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fontes/schibsted-grotesk-italico.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ------------------------------------------------------------------ 4. mono
+   JetBrains Mono 2.304, de JetBrains (Philipp Nurullin, Konstantin Bulenkov). SIL OFL 1.1.
+   É a variável oficial com as ligaduras de programação RETIRADAS do arquivo
+   (a feature `calt` e todos os glifos de ligadura saíram no recorte). Por isso
+   o nome diferente: não é a JetBrains Mono que troca != por ≠.
+   Romano e itálico variáveis de 400 a 800 (500 e 600 existem de verdade).
+   Zero com ponto por padrão. Zero cortado, se preferir de longe:
+       font-feature-settings: "zero" 1;
+   Cada caractere ocupa 0,6em. */
+@font-face {
+  font-family: "JetBrains Mono Sem Ligaduras";
+  src: url("../fontes/jetbrains-mono-variavel.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono Sem Ligaduras";
+  src: url("../fontes/jetbrains-mono-italico-variavel.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* --------------------------------------------------------------- 5. carimbo
+   Courier Prime 3.018 Bold, de Alan Dague-Greene para Quote-Unquote Apps. SIL OFL 1.1.
+   A Courier dos roteiros de cinema, em negrito de verdade. É um peso só: a
+   faixa 1 a 1000 faz 600, 700 ou 400 caírem todos neste mesmo desenho, sem
+   negrito falso. Cada caractere ocupa 0,6em, igual à Courier New.
+   Não tem setas nem ✓ ✕: esses vêm de "Marcas Mono", logo abaixo. */
+@font-face {
+  font-family: "Courier Prime Bold";
+  src: url("../fontes/courier-prime-negrito.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------------------------------------------------------------- 6. dígito
+   DSEG7 Classic 0.46 Bold, de keshikan. SIL OFL 1.1, com nome reservado "DSEG":
+   por isso é o woff2 oficial, sem recorte nem alteração.
+   Tem 0-9, dois-pontos, hífen, ponto, grau, sublinhado e letras sem acento.
+   Cada dígito ocupa 0,816em e os dois-pontos 0,2em: "00:00" mede 3,46em
+   (numa mono mediria 3,0em). A altura do dígito é 1em inteiro.
+   "!" é uma casa apagada. Para os segmentos apagados ao fundo, repita o
+   texto trocando os dígitos por 8 ("88:88") com opacidade baixa. */
+@font-face {
+  font-family: "DSEG7 Classic";
+  src: url("../fontes/DSEG7Classic-Bold.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ----------------------------------------------------------------- 7. natal
+   A voz de Natal: UMA palavra em cursiva gorda dentro do título em caixa alta.
+   Duas candidatas prontas; --f-natal aponta para a primeira, --f-natal-2 para a outra.
+
+   "Natalina Cursiva"       é a Leckerli One 1.001, de Gesine Todt (SIL OFL 1.1),
+                            recortada. O nome foi trocado porque a licença reserva
+                            o nome original para a fonte sem modificação. Cursiva
+                            gorda de pincel, redonda, com laçadas. Não tem
+                            reticências (…): elas caem na fonte de reserva.
+   "Sansita Swashed Preta"  é a Sansita Swashed 1.003 no peso 900, de Pablo Cosgaya
+                            para a Omnibus-Type (SIL OFL 1.1). Maiúsculas com
+                            floreio, mais cartão antigo; minúsculas não se ligam.
+
+   As duas trazem size-adjust: no MESMO font-size que a regra do título já usa
+   para a palavra de destaque (.9em), ficam do tamanho certo ao lado da caixa
+   alta da Archivo. Trocar var(--f-contraste) por var(--f-natal) não pede outro
+   número. São declaradas como itálico de peso 1 a 1000 para o navegador não
+   inclinar nem engrossar por conta própria quando a regra pedir `italic 800`.
+   Cursiva pede letter-spacing: 0 e nunca caixa alta. */
+@font-face {
+  font-family: "Natalina Cursiva";
+  src: url("../fontes/natalina-cursiva.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 111%;
+}
+@font-face {
+  font-family: "Sansita Swashed Preta";
+  src: url("../fontes/sansita-swashed-preta.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 104%;
+}
+
+
+/* ----------------------------------------------------------------- 8. festa
+   "Festa Toscana" é a Ewert 1.001, de Johan Kallas e Mihkel Virkus (SIL OFL 1.1),
+   recortada e com o nome trocado pelo mesmo motivo da Natalina. Tipo de madeira
+   de serifa grossa, com o enfeite no meio da haste ("ornamental leg", na
+   descrição oficial) e sombra: cara de cartaz e de cartão antigos. Só para
+   caixa alta e algarismos, e só em palavra curta ou número grande: abaixo de
+   uns 60 px o enfeite vira ruído.
+   A altura da maiúscula (0,70em) é quase a da Archivo (0,69em). Peso único. */
+@font-face {
+  font-family: "Festa Toscana";
+  src: url("../fontes/festa-toscana.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ----------------------------------------------------- setas e marcas avulsas
+   Só a mono tem ✓ e ✕, e a Fraunces e a Courier Prime não têm → ← ↑ ↓.
+   Esta família empresta esses seis sinais da mono, e só eles (unicode-range),
+   para que saiam iguais em qualquer máquina em vez de cair numa fonte do sistema.
+   Onde a fonte da vez já tem a seta (Archivo, Schibsted), vale a dela. */
+@font-face {
+  font-family: "Marcas Mono";
+  src: url("../fontes/jetbrains-mono-variavel.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2190-2193, U+2713, U+2715;
+}
+
+
+/* ----------------------------------------------------------------- variáveis
+   Depois de cada família vem a reserva do sistema, escolhida para ocupar um
+   espaço parecido caso o arquivo não carregue. */
+:root {
+  --f-titulo: "Archivo Estreita", "Marcas Mono", "Arial Narrow", "Liberation Sans Narrow", Bahnschrift, "Helvetica Neue", Arial, sans-serif;
+  --f-contraste: "Fraunces Gorda Italica", "Marcas Mono", "Cooper Black", "Bookman Old Style", Georgia, "Times New Roman", serif;
+  --f-texto: "Schibsted Grotesk", "Marcas Mono", "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+  --f-mono: "JetBrains Mono Sem Ligaduras", ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --f-carimbo: "Courier Prime Bold", "Marcas Mono", "Courier New", Courier, monospace;
+  --f-digito: "DSEG7 Classic", "JetBrains Mono Sem Ligaduras", ui-monospace, Menlo, Consolas, monospace;
+  --f-natal: "Natalina Cursiva", "Marcas Mono", "Brush Script MT", "Segoe Script", cursive;
+  --f-natal-2: "Sansita Swashed Preta", "Marcas Mono", "Brush Script MT", "Segoe Script", cursive;
+  --f-festa: "Festa Toscana", "Marcas Mono", Rockwell, Georgia, "Times New Roman", serif;
+}
