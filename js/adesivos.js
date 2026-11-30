@@ -8,7 +8,7 @@
    A borda direita não recebe figurinha: é das abas das cinco missões e do fecho da pasta
    (css/natal-pasta.css). Esses lugares, as duas casinhas e as colinas do pé da página e a neve do
    alto estão em RESERVA: mesmo que um dia alguém acrescente um lugar novo, a figurinha não cola em
-   cima deles. Quem prova é ferramentas/provar-borda.mjs: 76 slides,
+   cima deles. Quem prova é ferramentas/provar-borda.mjs: todos os slides,
    todas as etapas, cinco tamanhos de janela, zero batidas. */
 (function () {
   'use strict';

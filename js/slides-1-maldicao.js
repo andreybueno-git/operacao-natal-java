@@ -1,4 +1,4 @@
-/* Missão 1: a maldição do console (páginas 4 a 19 do PDF). */
+/* Missão 1: a maldição do console (páginas 4 a 19 do PDF de 28/11; 4 a 25 do de 29/11). */
 (function () {
   'use strict';
   var K = 'Missão 1 · ';
@@ -35,13 +35,15 @@
       '<g class="planta__no planta__no--2"><circle cx="260" cy="390" r="28"/><text x="260" y="402">2</text></g>' +
       '<g class="planta__no planta__no--3"><circle cx="260" cy="210" r="28"/><text x="260" y="222">3</text></g>' +
       '<g class="planta__no planta__no--4"><circle cx="440" cy="80" r="28"/><text x="440" y="92">4</text></g>' +
-      '<text class="planta__leg" x="96" y="342">prateleiras</text><text class="planta__leg" x="260" y="448">presente</text>' +
-      '<text class="planta__leg" x="260" y="162">etiqueta</text><text class="planta__leg" x="340" y="52">bancada</text>' +
+      /* o nome de cada lugar entra na etapa do passo dele: na etapa 0 a planta não entrega a ordem */
+      '<text class="planta__leg" data-passo="1" x="96" y="342">prateleiras</text><text class="planta__leg" data-passo="2" x="260" y="448">presente</text>' +
+      '<text class="planta__leg" data-passo="3" x="260" y="162">etiqueta</text><text class="planta__leg" data-passo="4" x="340" y="52">bancada</text>' +
       '<text class="planta__leg" x="150" y="530">entrada</text>' +
       '</svg>' +
       '<img class="planta__agente" src="img/duke.webp" width="420" height="548" alt="">' +
       '<p class="planta__erro">Chegou à bancada de mãos vazias.</p>' +
-      '</div>'
+      '</div>',
+    notas: 'Os quatro lugares começam em branco: antes de cada etapa, peça para a turma ditar o próximo passo. Depois mostre a ordem certa.'
   });
 
   /* 6 ---------------------------------------------------------------- */
@@ -78,20 +80,8 @@
       '<p>Com Java transformamos ideias em programas: organizamos informações, automatizamos tarefas e resolvemos problemas do dia a dia.</p></article>' +
       '</div>' +
       '<div class="col c4">' +
-      card('Por que “Java”?', 'Java é uma ilha da Indonésia famosa pelo café. Por isso o símbolo da linguagem é uma xícara fumegante.', { classe: 'card--ouro' }) +
+      perg('Por que se chama <b>Java</b>?', 'Java é uma ilha da Indonésia famosa pelo café. Por isso o símbolo da linguagem é uma xícara fumegante.', 1, { tom: 'ok', classe: 'perg--pilha' }) +
       '<div class="xicara" aria-hidden="true"><i class="xicara__f" style="--n:0"></i><i class="xicara__f" style="--n:1"></i><i class="xicara__f" style="--n:2"></i><img src="img/fig-xicara.webp" alt=""></div>' +
-      '</div>'
-  });
-
-  /* 9 ---------------------------------------------------------------- */
-  ficha(9, 'onde-java', {
-    m: 1, kicker: K + 'Conhecendo o Java', titulo: 'Onde encontramos <em>Java?</em>',
-    classe: 'q--onde',
-    corpo: '<div class="g2 alvos">' +
-      card('Bancos', 'Sistemas e aplicativos de bancos, como Caixa e Itaú', { icone: ico('M12 22h24v18H12zM17 22v-6a7 7 0 0 1 14 0v6M24 29v5') }) +
-      card('Jogos', 'O Minecraft: Java Edition, o Minecraft original de computador', { icone: ico('M16 10l22 14-22 14z') }) +
-      card('Celulares Android', 'Muitos aplicativos Android foram escritos em Java', { icone: ico('M15 6h18a3 3 0 0 1 3 3v30a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM21 36h6') }) +
-      card('Empresas', 'Sistemas de lojas, hospitais e órgãos do governo', { icone: ico('M10 14c0-3 6-5 14-5s14 2 14 5-6 5-14 5-14-2-14-5zM10 14v20c0 3 6 5 14 5s14-2 14-5V14M10 24c0 3 6 5 14 5s14-2 14-5') }) +
       '</div>'
   });
 
@@ -111,6 +101,18 @@
       '</ol>' +
       '</div>' +
       '<p class="lead lead--p">Em 1991, na Sun Microsystems, <b>James Gosling</b> e sua equipe queriam uma tecnologia para aparelhos eletrônicos. A linguagem nasceu como <b>Oak</b>, virou <b>Java</b> e foi apresentada ao público em 1995.</p>'
+  });
+
+  /* 9 (no PDF de 29/11 vem depois da história do Java) -------------- */
+  ficha(9, 'onde-java', {
+    m: 1, kicker: K + 'Conhecendo o Java', titulo: 'Onde encontramos <em>Java?</em>',
+    classe: 'q--onde',
+    corpo: '<div class="g2 alvos">' +
+      card('Bancos', 'Sistemas e aplicativos de bancos, como Caixa e Itaú', { icone: ico('M12 22h24v18H12zM17 22v-6a7 7 0 0 1 14 0v6M24 29v5') }) +
+      card('Jogos', 'O Minecraft: Java Edition, o Minecraft original de computador', { icone: ico('M16 10l22 14-22 14z') }) +
+      card('Celulares Android', 'Muitos aplicativos Android foram escritos em Java', { icone: ico('M15 6h18a3 3 0 0 1 3 3v30a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM21 36h6') }) +
+      card('Empresas', 'Sistemas de lojas, hospitais e órgãos do governo', { icone: ico('M10 14c0-3 6-5 14-5s14 2 14 5-6 5-14 5-14-2-14-5zM10 14v20c0 3 6 5 14 5s14-2 14-5V14M10 24c0 3 6 5 14 5s14-2 14-5') }) +
+      '</div>'
   });
 
   /* 11 --------------------------------------------------------------- */
@@ -192,21 +194,26 @@
   });
 
   /* 16 --------------------------------------------------------------- */
+  /* Pedido da professora (29/11): a turma escreve a linha que quebra a maldição. A linha começa em
+     branco no código; as quatro peças são a dica, uma por etapa; na etapa 5 a linha é digitada no
+     código para conferir e as quatro peças acendem juntas (por isso todas são também peca--5). */
   ficha(16, 'println', {
     m: 1, luz: 'apagada', kicker: 'Quebrando a maldição · Passo 3 de 3', titulo: 'O feitiço: ' + jv('System.out.println'),
     nome: 'O feitiço: System.out.println',
-    etapas: 4, classe: 'q--println',
+    etapas: 5, classe: 'q--println',
     corpo:
       cod('hello', {
-        classe: 'cod--m', digita: [3], marca: [3],
+        classe: 'cod--m', digita: [3], marca: [3], passos: { 3: 5 },
         realce: [{ re: /System\.out/, cl: 'mk-1' }, { re: /println/, cl: 'mk-2' }, { re: /"Hello, World!"/, cl: 'mk-3' }, { re: /\)(;)/, cl: 'mk-4' }]
       }) +
+      pil('Escrevam vocês no OneCompiler: a linha vai no lugar em branco, dentro do main.', 'calma') +
       '<div class="g4 pecas">' +
-      card('System.out', 'A saída: o console', { classe: 'card--mono peca peca--1' }) +
-      card('println', '“Imprima uma linha”', { classe: 'card--mono peca peca--2' }) +
-      card('"Hello, World!"', 'O texto, entre aspas', { classe: 'card--mono peca peca--3' }) +
-      card(';', 'Fim da instrução', { classe: 'card--mono peca peca--4' }) +
-      '</div>'
+      card('System.out', 'A saída: o console', { classe: 'card--mono peca peca--1 peca--5' }) +
+      card('println', '“Imprima uma linha”', { classe: 'card--mono peca peca--2 peca--5' }) +
+      card('"Hello, World!"', 'O texto, entre aspas, dentro de <b>( )</b>', { classe: 'card--mono peca peca--3 peca--5' }) +
+      card(';', 'Fim da instrução', { classe: 'card--mono peca peca--4 peca--5' }) +
+      '</div>',
+    notas: 'Não mostre a linha pronta: a turma escreve no OneCompiler, dentro do main, juntando as quatro peças na ordem em que estão. Um ponto liga System.out a println (está no título); o texto, entre aspas, vai dentro dos parênteses, logo depois de println. Cada etapa acende uma peça: antes de avançar, pergunte qual vem em seguida. Na última, a linha aparece no código, para conferir. Depois, Run no próximo slide.'
   });
 
   /* 17 --------------------------------------------------------------- */
@@ -241,6 +248,7 @@
   });
 
   /* 19 --------------------------------------------------------------- */
+  /* c7 + c3: com o código a 31 px (29/11) a linha 3 pede 1152 px, e a c7 ao lado de uma c4 dava 1065 */
   correcao(19, 'c1', {
     m: 1, at: 1, kicker: 'Correção · Missão 1', titulo: 'O cartão de Natal do <em>Duke</em>',
     arranjo: 'lado', classe: 'q--c1',
@@ -249,7 +257,7 @@
       cod('a1', { classe: 'cod--p sincro', marca: [4] }) +
       con({ id: 'a1' }, { classe: 'sincro con--p' }) +
       '</div>' +
-      '<div class="col c4 meio">' +
+      '<div class="col c3 meio">' +
       '<div class="pils pils--col">' + pil('4 linhas no console = 4 println', 'ok') + pil('A linha em branco é um println com <b>""</b>') + '</div>' +
       '<p class="lead lead--p">A classe e o main continuam iguais: só mudou o que está dentro.</p>' +
       '</div>'

@@ -1,0 +1,87 @@
+/* Modo de edição dos textos (js/editar.js): o aviso fixo no alto da janela e o contorno do que dá
+   para editar. Nada aqui muda medida das peças dos slides: o contorno é outline (fica por fora da
+   caixa, não empurra nada) e só existe com body.editando. Vem depois de css/natal-escuro.css.
+
+   O contorno é tracejado na cor do próprio texto (currentColor): o texto já contrasta com o fundo
+   em que está, então o tracejado também aparece, no papel, na faixa de smoking e no cartão escuro.
+   As outras regras desfazem o que o navegador põe sozinho num texto editável (quebra de linha
+   depois de espaço e no espaço fixo, quebra no meio da palavra): sem elas o texto podia mudar de
+   linha só por entrar na edição. */
+
+/* fora dos textos editáveis, a seta normal do mouse: o código e o console não parecem digitáveis */
+body.editando .palco .slide.ativa { cursor: default; }
+body.editando .palco [contenteditable="true"] {
+  cursor: text;
+  overflow-wrap: inherit; line-break: inherit; -webkit-line-break: inherit; -webkit-nbsp-mode: inherit;
+}
+body.editando .palco [contenteditable="true"]:hover { outline: 2px dashed currentColor; outline-offset: 4px; }
+body.editando .palco [contenteditable="true"]:focus { outline: 3px dashed currentColor; outline-offset: 4px; }
+body.editando .palco [contenteditable="false"] { cursor: default; }
+
+/* Enfeites que ficam por cima de um texto e pegariam o clique: o lacre invisível no meio das dicas
+   (e a aba do envelope), o número gigante da cartela por cima do kicker. E o cartaz de procurado
+   deixa os cliques passarem (pointer-events: none na legenda), mas os textos dele são editáveis.
+   Só no modo de edição; pointer-events não muda medida nem desenho. */
+body.editando .palco .dica::before, body.editando .palco .dica::after, body.editando .palco .cartela__n { pointer-events: none; }
+body.editando .palco .procurado figcaption > * { pointer-events: auto; }
+
+/* ================================================================== o aviso: plaquinha de noite, como a barra */
+.edicao {
+  position: fixed; top: 8px; left: 50%; z-index: 45; transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 10px 7px;
+  background: linear-gradient(180deg, #221F58, #15143C); color: #FFF1C4;
+  border: 2px solid var(--tinta, #0b0b0d); border-radius: 16px 22px 18px 24px / 22px 16px 24px 18px;
+  box-shadow: 0 0 0 3px var(--ouro, #d4a62a), 0 0 0 5px var(--tinta, #0b0b0d), 6px 8px 0 5px rgba(3, 4, 18, .5);
+  font: 700 12px/1.2 var(--f-carimbo-u, monospace); letter-spacing: .08em;
+}
+.edicao[hidden], .edicao [hidden] { display: none; }
+.edicao__linha, .edicao__confirma { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; }
+.edicao__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.edicao__titulo { display: flex; align-items: center; gap: 8px; margin: 0 6px 0 4px; color: var(--ouro-2, #f2d675); text-transform: uppercase; white-space: nowrap; }
+.edicao__titulo i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--vermelho-2, #e63329); box-shadow: 0 0 0 3px rgba(230, 51, 41, .3); animation: edicao-pisca 1.8s ease-in-out infinite; }
+@keyframes edicao-pisca { 50% { opacity: .35; } }
+.edicao button {
+  appearance: none; cursor: pointer; margin: 0; border: 0; background: transparent; color: #FFF1C4;
+  padding: 7px 10px; font: inherit; letter-spacing: inherit; text-transform: uppercase; white-space: nowrap;
+  border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px;
+}
+.edicao button:hover:not(:disabled) { background: var(--ouro-2, #f2d675); color: var(--tinta, #0b0b0d); }
+.edicao button:active:not(:disabled) { transform: scale(.97); }
+.edicao button:focus-visible { outline: 3px solid var(--ouro-2, #f2d675); outline-offset: 2px; box-shadow: 0 0 0 7px var(--tinta, #0b0b0d); }
+.edicao button:disabled { opacity: .35; cursor: default; }
+.edicao .edicao__pronto { background: var(--ouro-2, #f2d675); color: var(--tinta, #0b0b0d); }
+.edicao .edicao__pronto:hover { background: #fff1c4; }
+.edicao .edicao__perigo:hover:not(:disabled) { background: var(--vermelho-2, #e63329); color: #fff; }
+.edicao__confirma .edicao__perigo { background: var(--vermelho, #c8202f); color: #fff; }
+.edicao__pergunta { margin: 0 6px; max-width: 640px; font: 600 14px/1.35 var(--f-texto-u, sans-serif); letter-spacing: 0; text-transform: none; color: #fff; text-align: center; }
+.edicao__estado { margin: 0; max-width: min(1000px, calc(100vw - 48px)); font: 500 13px/1.35 var(--f-texto-u, sans-serif); letter-spacing: 0; text-transform: none; color: #D9D7F0; text-align: center; }
+.edicao__estado:empty { display: none; }
+/* o número do slide (o aviso cobre o do cabeçalho da folha) e o que pede atenção */
+.edicao__onde { font-weight: 700; color: #FFF1C4; }
+.edicao__alerta { font-weight: 700; color: #FFD27A; }
+.edicao__arquivo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
+
+/* Janela menor (notebook, projetor de 1280 × 720, zoom do navegador): o aviso encolhe para os botões
+   caberem numa linha só e ele não descer até o kicker do slide, que também é editável. */
+@media (max-width: 1500px) {
+  .edicao { font-size: 11px; letter-spacing: .06em; padding: 5px 8px 6px; gap: 3px; }
+  .edicao button { padding: 6px 8px; }
+  .edicao__titulo { gap: 7px; margin: 0 4px 0 2px; }
+  .edicao__estado { font-size: 12px; line-height: 1.3; }
+  .edicao__pergunta { font-size: 13px; }
+}
+@media (max-width: 1100px) {
+  .edicao { top: 6px; font-size: 10px; letter-spacing: .03em; padding: 4px 6px 5px; }
+  .edicao__linha, .edicao__botoes { gap: 2px; }
+  .edicao button { padding: 5px 6px; }
+  .edicao__titulo { gap: 6px; margin: 0 2px 0 2px; }
+  .edicao__titulo i { width: 7px; height: 7px; }
+  .edicao__estado { font-size: 11px; line-height: 1.25; }
+  .edicao__pergunta { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edicao__titulo i { animation: none; }
+}

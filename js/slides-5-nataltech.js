@@ -41,7 +41,7 @@
       etapas3(1) +
       '<div class="fila" style="align-items:center">' +
       '<div class="c7">' + cod('etapa1', { classe: 'cod--m', rotulo: 'Terminal · dentro do main', digita: true }) + '</div>' +
-      con({ id: 'etapa1' }, { classe: 'con--g c4' }) +
+      con({ id: 'etapa1' }, { classe: 'con--g c3' }) +
       '</div>' +
       perg('De qual missão veio cada linha? Qual tipo guarda o nome? E a quantidade?', '', 0),
     notas: 'As duas primeiras linhas vieram da Missão 2 (variáveis: String guarda o nome, int guarda a quantidade). A terceira junta a Missão 1 (println) com a concatenação da Missão 2.'
@@ -67,7 +67,7 @@
       etapas3(3) +
       '<div class="fila" style="align-items:center">' +
       '<div class="c7">' + cod('etapa3', { classe: 'cod--p', rotulo: 'Terminal · dentro do main', realce: [{ re: /i <= (quantidade)/, cl: 'mk-lim mk-fixo' }] }) + '</div>' +
-      '<div class="c4">' + con({ id: 'etapa3' }, { classe: 'con--p' }) + '</div>' +
+      '<div class="c3">' + con({ id: 'etapa3' }, { classe: 'con--p' }) + '</div>' +
       '</div>' +
       pil('Novidade: o limite do for é a variável <b>quantidade</b>, não um número fixo')
   });

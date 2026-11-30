@@ -5,7 +5,7 @@
 /* capa */
 .cartela--capa .cartela__texto { top: 150px; width: 1000px; }
 .cartela--capa .titulo--cartela { font-size: 222px; line-height: .8; letter-spacing: -.02em; }
-.cartela--capa .titulo--cartela em { display: block; font-size: 1.02em; line-height: 1; margin: -.04em 0 0 -.02em; color: var(--vermelho-2); }
+.cartela--capa .titulo--cartela em { display: block; font-size: 1.02em; line-height: 1; margin: -.04em 0 0 -.32em; color: var(--vermelho-2); }   /* -.32em = -.02em + a folga de .3em do css/slides.css */
 .cartela--capa .cartela__veu { background: linear-gradient(90deg, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .62) 30%, rgba(0, 0, 0, .1) 55%, rgba(0, 0, 0, 0) 70%), linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, 0) 30%); }
 .capa__sub { display: inline-block; padding: 12px 20px 10px; background: var(--ouro-2); color: #1c1503; font: 800 46px/1 var(--f-titulo-u); text-transform: uppercase; letter-spacing: .01em; }
 .cartela--capa .cartela__sub { margin-top: 30px; }
@@ -45,6 +45,11 @@
 /* ================================================================== MISSÃO 1 */
 /* 5: a planta do depósito e a ordem dos passos */
 .q--instrucoes .ordem li { background: var(--papel); transition: transform .7s var(--troca), background .4s, box-shadow .4s; }
+/* PDF de 29/11, p. 5: os quatro lugares começam em branco, para a turma ditar os passos antes de
+   eles aparecerem. Só o texto espera a etapa; o número e a caixa ficam desde o começo. */
+.q--instrucoes .ordem li[data-passo]:not(.visto) { opacity: 1; transform: none; filter: none; }
+.q--instrucoes .ordem li[data-passo] > span { transition: opacity .45s var(--troca), filter .45s var(--troca); }
+.q--instrucoes .ordem li[data-passo]:not(.visto) > span { opacity: 0; filter: blur(6px); }
 .slide.e5 .q--instrucoes .ordem li:nth-child(-n+3) { transform: translateY(100%); }
 .slide.e5 .q--instrucoes .ordem li:nth-child(4) { transform: translateY(-300%); background: #ffd9d2; box-shadow: inset 0 0 0 5px var(--vermelho); z-index: 2; }
 .planta { position: relative; align-self: stretch; padding: 18px 22px; background: #fffdf4; border: 4px solid var(--tinta); box-shadow: 10px 10px 0 var(--cm); background-image: linear-gradient(rgba(11, 11, 13, .07) 2px, transparent 2px), linear-gradient(90deg, rgba(11, 11, 13, .07) 2px, transparent 2px); background-size: 40px 40px; background-color: #fffdf4; }
@@ -62,6 +67,9 @@
 .slide.e1 .planta__no--1 circle, .slide.e2 .planta__no--2 circle, .slide.e3 .planta__no--3 circle, .slide.e4 .planta__no--4 circle { fill: var(--vermelho-2); }
 .slide.e1 .planta__no--1 text, .slide.e2 .planta__no--2 text, .slide.e3 .planta__no--3 text, .slide.e4 .planta__no--4 text { fill: #fff7e6; }
 .planta__leg { fill: var(--tinta); font: 700 21px/1 var(--f-carimbo-u); letter-spacing: .06em; text-transform: uppercase; text-anchor: middle; }
+/* os nomes dos quatro lugares têm data-passo (1 a 4): na etapa 0 a planta não entrega a ordem que a
+   turma vai ditar. No SVG só a opacidade muda; deslocar e borrar texto de SVG fica de fora. */
+.planta__leg[data-passo]:not(.visto) { transform: none; filter: none; }
 .planta { --ax: 80; --ay: 500; }
 .slide.e1 .planta { --ax: 80; --ay: 390; } .slide.e2 .planta { --ax: 260; --ay: 390; }
 .slide.e3 .planta { --ax: 260; --ay: 210; } .slide.e4 .planta { --ax: 440; --ay: 80; }
@@ -88,7 +96,9 @@
 /* 8: a xícara fumegante */
 .card--texto p + p { margin-top: 20px; }
 .card--texto p { font-size: 35px; color: var(--tinta); }
-.xicara { position: relative; width: 320px; height: 300px; margin: 0 auto; }
+/* a caixa tem a altura da imagem (374 x 420 a 320 de largura = 359): com 300, o vapor passava 59 px
+   acima dela e subia por cima do que vem antes na coluna (desde 29/11, a resposta da pergunta) */
+.xicara { position: relative; width: 320px; height: 360px; margin: 0 auto; }
 .xicara img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; filter: drop-shadow(8px 10px 0 rgba(11, 11, 13, .25)); }
 .xicara__f { position: absolute; left: calc(92px + var(--n) * 44px); bottom: 190px; width: 18px; height: 110px; border-radius: 50%; background: linear-gradient(0deg, rgba(11, 11, 13, .5), rgba(11, 11, 13, 0)); filter: blur(7px); opacity: .5; transform-origin: 50% 100%; }
 .slide.ativa .xicara__f { animation: fumaca 3.2s var(--troca) 4 both; animation-delay: calc(var(--n) * 520ms + 400ms); }
@@ -165,12 +175,15 @@
 .slide.e1 .mk-nome { background: var(--verde-2); color: #06241f; }
 .chave { font-family: var(--f-mono-u); background: var(--tinta) !important; color: var(--ouro-2); padding: 0 .3em !important; }
 
-/* 15: a porta de entrada */
+/* 15: a porta de entrada. As duas etiquetas acompanham as linhas do código (.cod--m): "o Java começa a
+   ler por aqui" no meio da linha 2 (o main) e "a mensagem entra aqui" no meio da linha 3, em branco.
+   As posições são em px, para a letra de 34 px (linha de 51 px); com a de 31, até 29/11, eram 104 e
+   152. Se a letra do .cod--m mudar, refazer as duas. */
 .porta { position: relative; }
-.porta__leg { position: absolute; right: 44px; top: 104px; margin: 0; display: flex; align-items: center; gap: 12px; padding: 6px 12px 5px; background: var(--ouro-2); color: #1c1503; font: 700 21px/1 var(--f-carimbo-u); letter-spacing: .06em; text-transform: uppercase; }
+.porta__leg { position: absolute; right: 44px; top: 118px; margin: 0; display: flex; align-items: center; gap: 12px; padding: 6px 12px 5px; background: var(--ouro-2); color: #1c1503; font: 700 21px/1 var(--f-carimbo-u); letter-spacing: .06em; text-transform: uppercase; }
 .porta__leg svg { width: 26px; height: 36px; }
 .slide.entrando .porta__leg { animation: carimba .4s steps(4, end) 2.3s backwards; }
-.porta__aqui { position: absolute; left: 300px; top: 152px; margin: 0; padding: 6px 12px 5px 14px; border-left: 8px solid var(--verde-2); background: rgba(102, 209, 158, .16); font: 700 22px/1.4 var(--f-carimbo-u); letter-spacing: .06em; text-transform: uppercase; color: var(--verde-2); }
+.porta__aqui { position: absolute; left: 300px; top: 172px; margin: 0; padding: 6px 12px 5px 14px; border-left: 8px solid var(--verde-2); background: rgba(102, 209, 158, .16); font: 700 22px/1.4 var(--f-carimbo-u); letter-spacing: .06em; text-transform: uppercase; color: var(--verde-2); }
 
 /* 16: as quatro peças do println */
 .pecas .card { transition: opacity .3s var(--troca), transform .45s var(--sai), box-shadow .3s; }

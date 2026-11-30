@@ -20,11 +20,11 @@
     nome: 'Comentários: recados para quem lê o código',
     arranjo: 'lado', classe: 'q--comentarios',
     corpo:
-      '<div class="col c7">' +
+      '<div class="col c6">' +
       cod('comentarios', { classe: 'cod--p' }) +
       pil(jv('//') + ' para uma linha · ' + jv('/* */') + ' para várias', 'calma') +
       '</div>' +
-      '<div class="col c4">' +
+      '<div class="col c3">' +
       '<p class="lead lead--p">O programa <b>ignora os comentários</b>: eles servem para explicar o código para pessoas.</p>' +
       con({ id: 'comentarios' }, { classe: 'con--g', passos: [1] }) +
       '</div>'
@@ -147,7 +147,7 @@
       cod('a3', { classe: 'cod--p', marca: [6] }) +
       '<p class="lead lead--p" data-passo="2">E se a gente quiser avisar quando <b>NÃO</b> tiver presente? Próximo slide!</p>' +
       '</div>' +
-      '<div class="col c5">' +
+      '<div class="col c4">' +
       con({ id: 'a3' }, { rotulo: 'Com quantidade = 2', classe: 'con--p' }) +
       con({ id: 'a3', v: '0' }, { rotulo: 'Com quantidade = 0', classe: 'con--p', passo: 1 }) +
       pil('A linha de fora das chaves aparece nos dois casos', 'ok', 1) +
@@ -167,7 +167,7 @@
       '<div class="bifurca__lado bifurca__lado--f">' + vf('false') + '<small>(else)</small><p>' + esc(saida('else', '0')) + '</p></div>' +
       '</figure>' +
       '</div>' +
-      '<div class="col c6">' +
+      '<div class="col c7">' +
       cod('else', { classe: 'cod--m', rotulo: 'Terminal · dentro do main', foco: { 1: [1, 2], 2: [3, 4] } }) +
       '<div class="pils">' + pil('<b>else</b> = “senão”') + pil('Roda quando a condição do if é <b>false</b>', 'alerta') + pil('else não tem condição própria', 'calma') + '</div>' +
       '</div>'
@@ -196,7 +196,7 @@
     m: 3, at: 4, kicker: 'Correção · Depósito vazio', titulo: 'Um caminho para cada <em>resposta</em>',
     arranjo: 'lado', classe: 'q--c4',
     corpo:
-      '<div class="col c6">' +
+      '<div class="col c7">' +
       cod('a4', { classe: 'cod--p', marca: [5, 6, 7] }) +
       pil('else depois da última linha: o Java responde <b>' + esc((C['a4-else-fora-do-lugar'] || {}).erro || '') + '</b>', 'alerta', 3) +
       '</div>' +
@@ -219,7 +219,7 @@
     m: 3, kicker: K + 'Decisões', titulo: 'else if: mais de <em>dois caminhos</em>',
     arranjo: 'lado', classe: 'q--elseif',
     corpo:
-      '<div class="col c6">' + cod('elseif', { classe: 'cod--p', rotulo: 'Terminal · dentro do main', foco: { 1: [2, 3], 2: [4, 5] } }) + '</div>' +
+      '<div class="col c7">' + cod('elseif', { classe: 'cod--p', rotulo: 'Terminal · dentro do main', foco: { 1: [2, 3], 2: [4, 5] } }) + '</div>' +
       '<div class="col c5">' +
       con({ id: 'elseif' }, { passos: [2] }) +
       card('else if = “senão, se”', 'Testa uma nova condição quando a anterior deu <b>false</b>. Pode ter quantos else if precisar.', { classe: 'card--verde' }) +
@@ -267,6 +267,9 @@
   });
 
   /* 49 e 50 ---------------------------------------------------------- */
+  /* O console fica embaixo do código e a pergunta embaixo da cancela. Com o código a 31 px (29/11),
+     código e pergunta na mesma coluna passavam da altura do corpo, e a janela subia por cima da perna
+     do g de "entrega", no título. Assim as duas colunas cabem e a janela fica abaixo do título. */
   ficha(49, 'duas-condicoes', {
     m: 3, kicker: K + 'Decisões', titulo: 'Duas condições para liberar a <em>entrega</em>',
     arranjo: 'lado', etapas: 2, classe: 'q--duas',
@@ -276,14 +279,14 @@
         classe: 'cod--p', rotulo: 'Terminal · dentro do main',
         realce: [{ re: /if \((quantidade > 0)/, cl: 'mk-a' }, { re: /&& (comprado)\)/, cl: 'mk-b' }]
       }) +
-      perg('E se ' + jv('comprado') + ' fosse false?', '<b>' + esc(saida('duas-condicoes', 'comprado false')) + '</b> Com &amp;&amp;, basta uma ser false.', 2, { tom: 'alerta', classe: 'perg--pilha' }) +
-      '</div>' +
-      '<div class="col c5">' +
-      cancela('cancela--duas', ['quantidade &gt; 0', 'comprado']) +
       '<div class="troca-con">' +
       con({ id: 'duas-condicoes' }, { passos: [1], classe: 'troca-con__a' }) +
       con({ id: 'duas-condicoes', v: 'comprado false' }, { passo: 2, classe: 'con--alerta troca-con__b', rotulo: 'Com comprado = false' }) +
-      '</div></div>'
+      '</div></div>' +
+      '<div class="col c5">' +
+      cancela('cancela--duas', ['quantidade &gt; 0', 'comprado']) +
+      perg('E se ' + jv('comprado') + ' fosse false?', '<b>' + esc(saida('duas-condicoes', 'comprado false')) + '</b><br>Com &amp;&amp;, basta uma ser false.', 2, { tom: 'alerta', classe: 'perg--pilha' }) +
+      '</div>'
   });
 
   /* 51 --------------------------------------------------------------- */
@@ -335,7 +338,7 @@
     m: 3, at: 5, kicker: 'Correção · Missão 3', titulo: 'A triagem do <em>trenó</em>',
     arranjo: 'lado', classe: 'q--c5',
     corpo:
-      '<div class="col c6">' + cod('a5', { classe: 'cod--pp', marca: [9, 10] }) + '</div>' +
+      '<div class="col c7">' + cod('a5', { classe: 'cod--pp', marca: [9, 10] }) + '</div>' +
       '<div class="col c5">' +
       con({ id: 'a5' }, { classe: 'con--pp' }) +
       '<p class="rotulo-campo">Teste trocando os valores</p>' +

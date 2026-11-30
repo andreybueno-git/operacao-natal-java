@@ -18,6 +18,11 @@
   var SL = window.SLIDES || [], ORIGINAL = SL.map(function (s) { return s.id; });
   var porId = {}, porPag = {}, posOrig = {};
   SL.forEach(function (s, i) { porId[s.id] = s; porPag[s.pag] = s; posOrig[s.id] = i; });
+  /* As faixas do link da ordem andam pelos números (pag) em ordem crescente, como em js/deck.js
+     (lá está o porquê). */
+  var PORNUM = ORIGINAL.slice().sort(function (a, b) { return porId[a].pag - porId[b].pag; });
+  var posNum = {};
+  PORNUM.forEach(function (id, i) { posNum[id] = i; });
   var NOME_M = ['Abertura', 'Missão 1', 'Missão 2', 'Missão 3', 'Missão 4', 'Missão final', 'Plano B'];
   var ordem = ORIGINAL.slice(), sujo = false;
   function igual(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
@@ -26,7 +31,7 @@
     var partes = [], i = 0;
     while (i < lista.length) {
       var j = i;
-      while (j + 1 < lista.length && posOrig[lista[j + 1]] === posOrig[lista[j]] + 1) j++;
+      while (j + 1 < lista.length && posNum[lista[j + 1]] === posNum[lista[j]] + 1) j++;
       partes.push(j > i ? porId[lista[i]].pag + '-' + porId[lista[j]].pag : String(porId[lista[i]].pag));
       i = j + 1;
     }
@@ -41,9 +46,14 @@
       if (!m) return;
       var a = porPag[+m[1]], b = m[2] ? porPag[+m[2]] : a;
       if (!a || !b) return;
-      for (var k = posOrig[a.id]; k <= posOrig[b.id]; k++) if (!visto[ORIGINAL[k]]) { visto[ORIGINAL[k]] = 1; lista.push(ORIGINAL[k]); }
+      for (var k = posNum[a.id]; k <= posNum[b.id]; k++) if (!visto[PORNUM[k]]) { visto[PORNUM[k]] = 1; lista.push(PORNUM[k]); }
     });
-    ORIGINAL.forEach(function (id) { if (!visto[id]) lista.push(id); });
+    /* slide que faltar entra depois do vizinho que ele tinha na ordem original, como no deck */
+    ORIGINAL.forEach(function (id, i) {
+      if (visto[id]) return;
+      var ant = ORIGINAL[i - 1], k = ant ? lista.indexOf(ant) + 1 : 0;
+      lista.splice(k, 0, id); visto[id] = 1;
+    });
     return lista;
   }
 
@@ -118,6 +128,10 @@
   }
   setInterval(function () { if (P && P.cr && crBase && crBase.on && aba === 'slides') { $('ctl-tempo').textContent = tempo(resta()); $('ctl-crono').classList.toggle('c-crono--fim', resta() <= 0); } }, 250);
 
+  /* A página do PDF de 29/11 ("p. 37", "p. 23 e 24"). O pag do slide é a página do PDF de 28/11, e
+     não dá para mostrar essa na mesma tela em que o gabarito mostra a outra. */
+  function paginaPdf(id) { return window.GABARITO && window.GABARITO.paginas ? window.GABARITO.paginas(id) : ''; }
+
   /* ---------- aba Ordem ---------- */
   function desenharOrdem() {
     var lista = $('ord-lista'), atual = P ? P.id : '';
@@ -125,7 +139,7 @@
       var s = porId[id], fora = posOrig[id] !== i;
       return '<li data-id="' + id + '" class="' + (id === atual ? 'atual ' : '') + (fora ? 'fora' : '') + '">' +
         '<button type="button" class="c-ordem__n" data-acao="ir" aria-label="Ir para o slide ' + (i + 1) + '">' + (i + 1) + '</button>' +
-        '<span class="c-ordem__t">' + window.esc(s.nome) + '<small>pág. ' + s.pag + ' · ' + (NOME_M[s.m] || '') + (id === atual ? ' · no telão' : '') + '</small></span>' +
+        '<span class="c-ordem__t">' + window.esc(s.nome) + '<small>' + [paginaPdf(id), NOME_M[s.m] || '', id === atual ? 'no telão' : ''].filter(Boolean).join(' · ') + '</small></span>' +
         '<button type="button" data-acao="sobe" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
         '<button type="button" data-acao="desce" aria-label="Descer"' + (i === ordem.length - 1 ? ' disabled' : '') + '>&#9660;</button></li>';
     }).join('');

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/natal-conceitos.css">
 <link rel="stylesheet" href="css/natal-pasta.css">
 <link rel="stylesheet" href="css/natal-escuro.css">
+<link rel="stylesheet" href="css/editar.css">
 <script>
 /* A entrada (a carta para o Papai Noel) só aparece quando a apresentação abre no começo. Se o
    roteiro dela não carregar, a página segue sem entrada. ?entrada=0 desliga. */
@@ -87,6 +88,7 @@
 <nav id="barra" class="barra" aria-label="Controles da apresentação">
   <div class="barra__grupo">
     <button type="button" id="b-organizar" title="Organizar a ordem dos slides (O)">Organizar</button>
+    <button type="button" id="b-editar" title="Editar os textos dos slides (E)" aria-pressed="false">Editar</button>
     <button type="button" id="b-controle" title="Passar os slides pelo celular (C)">Celular</button>
     <button type="button" id="b-gabarito" title="Gabarito das atividades, em outra aba (G)">Gabarito</button>
     <button type="button" id="b-cheia" title="Tela cheia (F)">Tela cheia</button>
@@ -127,6 +129,7 @@
 </section>
 
 <div id="ajuda" class="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="ajuda-t">
+  <i class="dialogo__neve" aria-hidden="true"></i>
   <div class="dialogo__caixa">
     <h2 id="ajuda-t">Atalhos</h2>
     <dl>
@@ -134,6 +137,7 @@
       <dt><kbd>&larr;</kbd> <kbd>Page Up</kbd></dt><dd>Voltar</dd>
       <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeiro e último slide</dd>
       <dt><kbd>O</kbd></dt><dd>Organizar a ordem dos slides e mandar a ordem por link</dd>
+      <dt><kbd>E</kbd></dt><dd>Editar os textos dos slides</dd>
       <dt><kbd>C</kbd></dt><dd>Passar os slides pelo celular (QR code ou link pelo WhatsApp)</dd>
       <dt><kbd>T</kbd> <kbd>R</kbd></dt><dd>Nas atividades: iniciar ou pausar o cronômetro, e zerar</dd>
       <dt><kbd>G</kbd></dt><dd>Gabarito de quem apresenta, em outra aba</dd>
@@ -147,6 +151,7 @@
 </div>
 
 <div id="ordem-link" class="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="ordem-link-t">
+  <i class="dialogo__neve" aria-hidden="true"></i>
   <div class="dialogo__caixa">
     <h2 id="ordem-link-t">Este link traz outra ordem de slides</h2>
     <p>Neste navegador já existe uma ordem guardada, diferente da que veio no link. Qual das duas você quer usar?</p>
@@ -158,6 +163,7 @@
 </div>
 
 <div id="controle" class="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="controle-t">
+  <i class="dialogo__neve" aria-hidden="true"></i>
   <div class="dialogo__caixa">
     <h2 id="controle-t">Passar os slides pelo celular</h2>
     <p>Aponte a câmera do celular para o código, ou mande o link para você mesma pelo WhatsApp. A página que abrir passa os slides, liga o cronômetro, mostra o gabarito das atividades e deixa trocar a ordem dos slides. Pode fechar este quadro: o celular continua ligado.</p>
@@ -195,6 +201,8 @@
 <script src="js/slides-4-fabrica.js"></script>
 <script src="js/slides-5-nataltech.js"></script>
 <script src="js/deck.js"></script>
+<script src="js/edicoes.js"></script>
+<script src="js/editar.js"></script>
 <script src="js/efeitos.js"></script>
 <script src="js/cena3d.js"></script>
 <script src="js/figurinhas.js"></script>

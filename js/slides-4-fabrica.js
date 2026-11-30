@@ -141,8 +141,9 @@
   ficha(62, 'while', {
     m: 4, kicker: K + 'O while', titulo: 'while: repita <em>enquanto</em> for verdade',
     arranjo: 'lado', classe: 'q--while',
+    /* 8:4 (desde a letra maior de 29/11): a linha mais longa do código cabe em cod--p */
     corpo:
-      '<div class="col c7">' +
+      '<div class="col" style="flex:8">' +
       '<p class="lead lead--p">Testa a condição antes de cada volta. Útil quando <b>não sabemos de antemão</b> quantas voltas serão.</p>' +
       cod('while', { classe: 'cod--p', rotulo: 'Terminal · dentro do main', foco: { 1: [2, 3, 4], 2: [2, 3, 4], 3: [2, 3, 4], 4: [2, 6] } }) +
       '</div>' +
@@ -175,12 +176,14 @@
   ficha(64, 'loop-infinito', {
     m: 4, kicker: K + 'O while', titulo: 'Cuidado com o <em>loop infinito</em>',
     arranjo: 'lado', classe: 'q--infinito',
+    /* 14:5 (desde a letra maior de 29/11): a linha mais longa do código cabe em cod--p, e o rótulo
+       do console quebra em “No console aparece, / sem parar”, com a sirene junto */
     corpo:
-      '<div class="col c7">' +
+      '<div class="col" style="flex:14">' +
       cod('loop-infinito', { classe: 'cod--p', rotulo: 'Terminal · dentro do main', marca: [4] }) +
       card('Condição + atualização', 'Se ' + jv('restantes') + ' nunca diminuir, ' + jv('restantes > 0') + ' continua <b>true para sempre</b>.', { classe: 'card--rosa' }) +
       '</div>' +
-      '<div class="col c4">' +
+      '<div class="col" style="flex:5">' +
       '<figure class="con con--alerta rolo rolo--infinito"><figcaption class="con__rot">No console aparece, sem parar <i class="sirene" aria-hidden="true"></i></figcaption>' +
       '<div class="rolo__janela"><pre class="rolo__fita">' + Array.from({ length: 9 }, function () { return '<span class="cl">' + esc(INF) + '</span>'; }).join('') + '</pre></div></figure>' +
       pil('Travou? Recarregue a página do OneCompiler', 'alerta') +
@@ -202,14 +205,18 @@
   /* 66 --------------------------------------------------------------- Atividade 7 */
   campo(66, 'at7', {
     m: 4, at: 7, kicker: K + 'Desafio · 6 minutos', titulo: 'Contagem regressiva para o <em>Natal</em>', min: 6,
-    pedido: '“O trenó só sai depois da contagem regressiva! Programe a fábrica para contar de 10 até 2, de 2 em 2, e soltar o Feliz Natal.”',
+    /* o pedido do Duke vem dentro da coluna (e não no alto, como nas outras atividades): o título
+       ocupa duas linhas e, com o console embaixo do pedido, as dicas saíam da folha depois da letra
+       maior de 29/11. Em 6:2 o pedido cabe em duas linhas e o rótulo do console em uma. */
     corpo:
       '<div class="fila">' +
-      con({ id: 'a7' }, { rotulo: 'O console tem que mostrar', classe: 'c5 con--pp', imprime: false }) +
-      '<div class="col c6 meio">' +
+      '<div class="col c6">' +
+      tx('O Duke pede', '“O trenó só sai depois da contagem regressiva! Programe a fábrica para contar de 10 até 2, de 2 em 2, e soltar o Feliz Natal.”') +
       perg('E se a condição fosse ' + jv('i >= 0') + '? Apareceria alguma linha a mais?', '', 0, { rotulo: 'Pense antes de rodar' }) +
       pil('+ Bônus: faça a mesma contagem usando <b>while</b>', 'calma') +
-      '</div></div>',
+      '</div>' +
+      con({ id: 'a7' }, { rotulo: 'O console tem que mostrar', classe: 'c2 con--pp', imprime: false }) +
+      '</div>',
     dicas: [
       'Começa em 10 e continua enquanto ' + jv('i >= 2') + '.',
       'Para descer de 2 em 2: ' + jv('i = i - 2') + ', no lugar do i--.',

@@ -65,9 +65,13 @@ body[data-luz="off"]:not(.organizando) .hud::before { opacity: 1; }
 }
 /* A neve não pode ser filha da caixa: a caixa rola por dentro (overflow: auto) e cortaria o que
    passa da borda. Fica no véu do diálogo, presa à caixa por âncora de posição. Onde o navegador
-   não tiver âncora, o quadro só fica sem neve. */
+   não tiver âncora, o quadro só fica sem neve.
+   É um elemento de verdade (<i class="dialogo__neve"> no index.html), não um ::before do véu: no
+   Safari 26 o ::before ancorado passava a medida dele para o próprio véu, que encolhia, subia para
+   o topo e cortava a caixa (o QR code do quadro do celular saía pela metade). */
+.dialogo__neve { display: none; }
 @supports (anchor-name: --a) {
-  .dialogo::before { content: ""; position: absolute; position-anchor: --caixa-do-dialogo; left: calc(anchor(left) - 15px); right: calc(anchor(right) - 11px); bottom: calc(anchor(top) - 20px); height: 42px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
+  .dialogo__neve { display: block; position: absolute; position-anchor: --caixa-do-dialogo; left: calc(anchor(left) - 15px); right: calc(anchor(right) - 11px); bottom: calc(anchor(top) - 20px); height: 42px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
 }
 .dialogo button { border-color: var(--tinta); background: var(--tinta); color: #fff; border-radius: 12px 16px 12px 16px / 14px 12px 16px 12px; box-shadow: 3px 4px 0 var(--sombra-neve); }
 .dialogo button:hover { background: var(--preto-3); }

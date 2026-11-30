@@ -31,7 +31,8 @@
    menor vão entre duas peças (22 px), para nunca cobrir a linha de cima */
 .cod::before { content: ""; position: absolute; z-index: 2; left: -19px; right: -15px; top: -25px; height: 30px; background: var(--d-neve-baixa) center / 100% 100% no-repeat; pointer-events: none; }
 .col > .cod:nth-child(2n)::before, .fila > .cod:nth-child(2n)::before { background-image: var(--d-neve-baixa-2); }
-/* sem folga: em duas-condicoes a perna da palavra cursiva do título desce até 5 px da janela */
+/* sem folga: em duas-condicoes a perna da palavra cursiva do título desce até uns 15 px da janela,
+   menos que os 25 px que a neve sobe */
 .q--duas .cod::before { content: none; }
 
 /* a aba: rótulo claro e três lâmpadas de pisca-pisca (vermelha, dourada, verde-lima), com brilho */

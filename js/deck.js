@@ -13,6 +13,11 @@
     if (porPag[s.pag]) console.error('número de slide repetido: ' + s.pag);
     porId[s.id] = s; porPag[s.pag] = s; posOrig[s.id] = i;
   });
+  /* Os slides em ordem crescente de número (pag): é nela que as faixas do link da ordem são
+     lidas e escritas (ver codificar). O mesmo vale em js/controle-celular.js. */
+  var PORNUM = ORIGINAL.slice().sort(function (a, b) { return porId[a].pag - porId[b].pag; });
+  var posNum = {};
+  PORNUM.forEach(function (id, i) { posNum[id] = i; });
 
   var $ = function (q, r) { return (r || document).querySelector(q); };
   var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
@@ -55,14 +60,18 @@
     } catch (e) { return false; }
   }
 
-  /* A ordem vira texto curto: os números dos slides, com os trechos que seguem a ordem original
-     escritos como faixa. Ex.: "1-12.15.13-14.16-80". Ordem original = texto vazio. */
+  /* A ordem vira texto curto: os números dos slides (pag), com os trechos de números seguidos
+     escritos como faixa. Ex.: "1-12.15.13-14.16-80". Ordem original = texto vazio.
+     A faixa anda pelos números em ordem crescente, e não pela ordem original. Até 29/11 as duas
+     eram iguais; depois a ordem original mudou ("A história do Java", 10, veio para antes do 9, e o
+     slide 81 entrou depois do 29). Lendo pelos números, um link feito antes continua dando a mesma
+     ordem de antes, e o slide que ele não conhecia entra no lugar dele (sanear). */
   function codificar(lista) {
     if (igual(lista, ORIGINAL)) return '';
     var partes = [], i = 0;
     while (i < lista.length) {
       var j = i;
-      while (j + 1 < lista.length && posOrig[lista[j + 1]] === posOrig[lista[j]] + 1) j++;
+      while (j + 1 < lista.length && posNum[lista[j + 1]] === posNum[lista[j]] + 1) j++;
       partes.push(j > i ? porId[lista[i]].pag + '-' + porId[lista[j]].pag : String(porId[lista[i]].pag));
       i = j + 1;
     }
@@ -76,9 +85,9 @@
       if (!m) return;
       var a = porPag[+m[1]], b = m[2] ? porPag[+m[2]] : a;
       if (!a || !b) return;
-      var ia = posOrig[a.id], ib = posOrig[b.id];
+      var ia = posNum[a.id], ib = posNum[b.id];
       if (ib < ia) return;
-      for (var k = ia; k <= ib; k++) lista.push(ORIGINAL[k]);
+      for (var k = ia; k <= ib; k++) lista.push(PORNUM[k]);
     });
     return lista.length ? sanear(lista) : null;
   }

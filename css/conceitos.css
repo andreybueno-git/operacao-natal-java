@@ -5,8 +5,8 @@
 
 /* ------------------------------------------------------------------ peças gerais */
 .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
-.cod--pp pre { font-size: 23px; padding: 16px 24px 18px 0; }
-.con--pp pre { font-size: 24px; }
+.cod--pp pre { font-size: 27px; padding: 16px 12px 18px 0; }   /* 23 até 29/11 */
+.con--pp pre { font-size: 27px; }   /* 24 até 29/11 */
 .con--pp { padding: 16px 50px 18px; }
 .lst--p li { font-size: 28px; padding: 9px 8px; gap: 18px; }
 .lst--p li > b { width: 46px; height: 46px; font-size: 28px; }
@@ -119,6 +119,20 @@
 /* ------------------------------------------------------------------ 29. o + soma ou junta: a conta, da esquerda para a direita */
 .tab--soma td { padding-top: 11px; padding-bottom: 11px; font-size: 29px; }
 .tab--soma .jv { font-size: 26px; }
+/* operadores aritméticos (slide 81, página 37 do PDF de 29/11) */
+.tab--ar td { padding-top: 12px; padding-bottom: 12px; font-size: 32px; }
+.tab--ar td:first-child { width: 160px; text-align: center; }
+.tab--ar .jv { font-size: 34px; }
+.q--aritmeticos .pils { margin-top: 26px; }
+/* a turma diz o que cada operador faz antes de ver: a linha (data-passo 1 a 5) fica à vista com o
+   símbolo, e só o que está dentro das células "O que faz" e "Exemplo" espera a etapa dela, como os
+   passos em branco do slide 5. A célula fica (o papel branco é dela): o texto some pela cor e o
+   código pela opacidade, para a tabela não ficar furada */
+.tab--ar tr[data-passo]:not(.visto) { opacity: 1; filter: none; }
+.tab--ar tr[data-passo] td + td { transition: color .45s var(--troca); }
+.tab--ar tr[data-passo] td + td > * { transition: opacity .45s var(--troca), filter .45s var(--troca); }
+.tab--ar tr[data-passo]:not(.visto) td + td { color: transparent; }
+.tab--ar tr[data-passo]:not(.visto) td + td > * { opacity: 0; filter: blur(6px); }
 .aval-pilha { display: grid; min-height: 62px; }
 .aval-pilha > * { grid-area: 1 / 1; }
 .aval { display: flex; align-items: center; gap: 16px; margin: 0; font: 700 28px/1 var(--f-mono-u); }

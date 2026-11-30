@@ -1,4 +1,5 @@
-/* Missão 2: organizando o depósito (páginas 20 a 32 do PDF).
+/* Missão 2: organizando o depósito (páginas 20 a 32 do PDF de 28/11; 26 a 43 do de 29/11, que
+   acrescentou os operadores aritméticos, slide 81).
    As páginas 25 e 26 viraram um slide só: a 26 é a 25 com a resposta, que aqui aparece numa etapa. */
 (function () {
   'use strict';
@@ -173,6 +174,24 @@
       pils([pil('O Java lê da esquerda para a direita'), pil('Para multiplicar, use <b>*</b>: ' + jv('(quantidade * valor)'), 'calma')])
   });
 
+  /* 81 (novo: página 37 do PDF de 29/11) ------------------------------ */
+  /* Os exemplos vêm linha a linha do caso 'aritmeticos', conferido em ferramentas/conferir_java.py
+     (17 / 5 dá 3 e 17 % 5 dá 2). Os cinco símbolos ficam desde a etapa 0; o que cada um faz e o
+     exemplo entram um por etapa (1 a 5), depois que a turma responde, e as dicas na 6
+     (css/conceitos.css, .tab--ar). */
+  var AR = ((C.aritmeticos || {}).c || '').split('\n');
+  function opAr(simbolo, nome, i) { return ['<code class="op">' + esc(simbolo) + '</code>', nome, jv(AR[i] || '')]; }
+  ficha(81, 'aritmeticos', {
+    m: 2, kicker: K + 'Operadores aritméticos', titulo: 'Os operadores <em>aritméticos</em>',
+    classe: 'q--aritmeticos',
+    corpo:
+      tab(['Operador', 'O que faz', 'Exemplo em Java'], [
+        opAr('+', 'Soma', 0), opAr('-', 'Subtração', 1), opAr('*', 'Multiplicação', 2), opAr('/', 'Divisão', 3), opAr('%', 'Resto da divisão', 4)
+      ], { passo: 1, classe: 'tab--ar' }) +
+      pils([pil('Divisão entre inteiros descarta o resto: <b>17 / 5</b> vale <b>3</b>', '', 6), pil('Use <b>%</b> para obter o resto da divisão', 'calma', 6)]),
+    notas: 'Os cinco símbolos já estão na tela; o que cada um faz e o exemplo entram um por etapa. Antes de cada avanço, pergunte o que faz o próximo: +, -, *, / e %. Antes da divisão, peça o chute de 17 / 5 (dá 3: a divisão entre inteiros descarta o resto) e, antes do %, o do resto (2). As duas dicas entram na última etapa.'
+  });
+
   /* 30 --------------------------------------------------------------- */
   ficha(30, 'inventario', {
     m: 2, kicker: K + 'Juntando tudo', titulo: 'Nosso primeiro <em>inventário</em>',
@@ -204,12 +223,17 @@
   });
 
   /* 32 --------------------------------------------------------------- */
+  /* Com o código a 27 px (29/11), a linha mais longa (67 caracteres) pede 1173 px e o console
+     (28 caracteres) 562: lado a lado não cabem nos 1720 do corpo, e empilhados passam da altura.
+     A coluna do código fica na largura do próprio código, as duas colunas entram 30 px nas margens
+     da folha, o vão cai para 36 e a fileira fica a 30 px do alto do corpo, em vez de centrada:
+     assim o canto de baixo do código passa acima da casinha do pé da página. */
   correcao(32, 'c2', {
     m: 2, at: 2, kicker: 'Correção · Missão 2', titulo: 'A etiqueta do <em>carrinho</em>',
-    arranjo: 'lado', classe: 'q--c2',
+    arranjo: 'lado lado--topo', classe: 'q--c2',
     corpo:
-      '<div class="col c7">' + cod('a2', { classe: 'cod--pp sincro', marca: [9, 10] }) + '</div>' +
-      '<div class="col c4">' +
+      '<div class="col" style="flex:none;margin:30px 0 0 -30px">' + cod('a2', { classe: 'cod--pp sincro', marca: [9, 10] }) + '</div>' +
+      '<div class="col c1" style="margin:30px -30px 0 -10px">' +
       con({ id: 'a2' }, { classe: 'con--pp sincro' }) +
       pil('Sem os parênteses, a reserva sai <b>' + esc(((C['a2-armadilha'] || {}).s || '').replace('Com a reserva: ', '')) + '</b>: depois de um texto, o + junta', 'alerta', 1) +
       pil('Com os parênteses, a conta vem primeiro: <b>6</b>', 'ok', 1) +

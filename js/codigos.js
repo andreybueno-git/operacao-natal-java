@@ -1,4 +1,4 @@
-/* GERADO por ferramentas/conferir_java.py em 29/11/2026 00:45 (javac 25.0.1). Não edite à mão: todo código e toda
+/* GERADO por ferramentas/conferir_java.py em 29/11/2026 20:47 (javac 25.0.1). Não edite à mão: todo código e toda
    saída aqui foram compilados e rodados. c = código do slide, s = saída do console,
    v = saída de cada variante (um valor trocado), erro = mensagem real do Java. */
 window.CODIGOS = {
@@ -64,6 +64,10 @@ window.CODIGOS = {
  "soma4": {
   "c": "System.out.println(\"Total: \" + (2 + 3));",
   "s": "Total: 5"
+ },
+ "aritmeticos": {
+  "c": "int soma = 3 + 5;\nint subtracao = 10 - 4;\nint multiplicacao = 4 * 6;\nint divisao = 17 / 5;  // 3\nint resto = 17 % 5;  // 2",
+  "s": "8\n6\n24\n3\n2"
  },
  "inventario": {
   "c": "// dentro do main\nString nome = \"Bola\";\nint quantidade = 3;\ndouble valor = 29.90;\nchar setor = 'A';\nboolean embrulhado = true;\nSystem.out.println(nome + \" | \" + quantidade);\nSystem.out.println(\"Valor: R$ \" + valor);\nSystem.out.println(\"Setor \" + setor);\nSystem.out.println(\"Embrulhado? \" + embrulhado);",

@@ -9,7 +9,7 @@
    solucao: id do código da resposta.   previsoes: [texto, id, variante]   erros: [texto, id] */
 window.ATIVIDADES = [
   {
-    n: 1, slide: 'at1', correcao: 'c1', paginas: '18 e 19', min: 4, missao: 1,
+    n: 1, slide: 'at1', correcao: 'c1', paginas: '23 a 25', min: 4, missao: 1,
     titulo: 'O cartão de Natal do Duke',
     objetivo: 'Usar println para mostrar várias linhas.',
     pdf: 'Um cartão de 3 linhas: título, saudação e assinatura.',
@@ -21,7 +21,7 @@ window.ATIVIDADES = [
     notas: 'Pergunte antes: “quantos println esse cartão precisa?”. A resposta é 4. Se alguém escrever println() sem nada entre os parênteses, também funciona, mas isso o material não ensinou.'
   },
   {
-    n: 2, slide: 'at2', correcao: 'c2', paginas: '31 e 32', min: 6, missao: 2,
+    n: 2, slide: 'at2', correcao: 'c2', paginas: '40 a 43', min: 6, missao: 2,
     titulo: 'A etiqueta do presente',
     objetivo: 'Criar variáveis de cinco tipos e juntar texto com valores.',
     pdf: 'Etiqueta de 4 linhas: presente, quantidade, total e embrulhado.',
@@ -34,7 +34,7 @@ window.ATIVIDADES = [
     notas: 'A pergunta do slide (“6 ou 42?”) é o coração da atividade: junta o slide “o + soma ou junta?” com a etiqueta. Aceite respostas com outro nome de variável.'
   },
   {
-    n: 3, slide: 'at3', correcao: 'c3', paginas: '40 e 41', min: 4, missao: 3,
+    n: 3, slide: 'at3', correcao: 'c3', paginas: '51 e 52', min: 4, missao: 3,
     titulo: 'Estoque disponível?',
     objetivo: 'Escrever um if e prever o que acontece quando a condição é false.',
     pdf: 'if que mostra “Tem presentes!”; depois trocar a quantidade para 0 e prever (nada aparece).',
@@ -46,7 +46,7 @@ window.ATIVIDADES = [
     notas: 'O erro mais comum é colocar a última linha dentro das chaves. Aí, com 0, não aparece nada.'
   },
   {
-    n: 4, slide: 'at4', correcao: 'c4', paginas: '43 e 44', min: 4, missao: 3,
+    n: 4, slide: 'at4', correcao: 'c4', paginas: '54 e 55', min: 4, missao: 3,
     titulo: 'Depósito vazio',
     objetivo: 'Acrescentar um else e prever o caminho com valores diferentes.',
     pdf: 'Acrescentar um else que mostra “Sem presentes!” e, como extra, prever com -2.',
@@ -62,7 +62,7 @@ window.ATIVIDADES = [
     notas: '-2 não é maior que 0, então vai para o else, igual ao 0.'
   },
   {
-    n: 5, slide: 'at5', correcao: 'c5', paginas: '52 e 53', min: 7, missao: 3,
+    n: 5, slide: 'at5', correcao: 'c5', paginas: '63 e 64', min: 7, missao: 3,
     titulo: 'A triagem do trenó',
     objetivo: 'Encadear if, else if e else, usando o operador !.',
     pdf: 'Escrever a triagem de 4 regras com os valores dados (3, true, false).',
@@ -77,7 +77,7 @@ window.ATIVIDADES = [
     notas: 'Na ficha C o embrulho nem é olhado: a regra do pagamento vem antes e já responde.'
   },
   {
-    n: 6, slide: 'at6', correcao: 'c6', paginas: '60 e 61', min: 4, missao: 4,
+    n: 6, slide: 'at6', correcao: 'c6', paginas: '71 e 72', min: 4, missao: 4,
     titulo: 'Oito presentes',
     objetivo: 'Mudar o limite de um for e prever a primeira e a última volta.',
     pdf: 'Trocar o 5 por 8 e prever a primeira e a última linha do console.',
@@ -89,7 +89,7 @@ window.ATIVIDADES = [
     notas: 'É o teste de mesa da última volta, só que com o operador trocado.'
   },
   {
-    n: 7, slide: 'at7', correcao: 'c7', paginas: '66 e 67', min: 6, missao: 4,
+    n: 7, slide: 'at7', correcao: 'c7', paginas: '77 e 78', min: 6, missao: 4,
     titulo: 'Contagem regressiva para o Natal',
     objetivo: 'Escrever um for que diminui o contador e uma linha depois do laço.',
     pdf: 'Contar de 5 até 1 com i-- e mostrar “Feliz Natal!”. Bônus: a mesma contagem com while.',
@@ -103,7 +103,7 @@ window.ATIVIDADES = [
     notas: 'Quem usar i-- vai ver 10, 9, 8... Peça para compararem com o console pedido.'
   },
   {
-    n: 8, slide: 'at8', correcao: 'c8', paginas: '73 a 75', min: 8, missao: 5,
+    n: 8, slide: 'at8', correcao: 'c8', paginas: '84 a 86', min: 8, missao: 5,
     titulo: 'O NatalTech completo',
     objetivo: 'Juntar variáveis, condições e laço num programa só.',
     pdf: 'Juntar as 3 etapas e acrescentar as regras finais (quantidade negativa, zero, estoque e “Feliz Natal!”).',
