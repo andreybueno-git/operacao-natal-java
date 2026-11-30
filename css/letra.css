@@ -1,0 +1,28 @@
+/* O tamanho da letra dos textos que não são título (pedido de 29/11): --lt para os textos e --lr para
+   os rótulos miúdos. Título, código e console ficam como estão. Cada slide leva o maior fator em que
+   nada corta nem encavala, medido etapa por etapa no Chromium e no WebKit. O padrão é o mais comum. */
+[data-id] { --lt: 1.22; --lr: 1.3; }
+[data-id="classe"], [data-id="inventario"], [data-id="scanner-muda"] { --lt: 1.22; --lr: 1.2; }
+[data-id="if"], [data-id="loop-infinito"] { --lt: 1.22; --lr: 1.1; }
+[data-id="variavel"], [data-id="for"], [data-id="while"] { --lt: 1.22; --lr: 1.05; }
+[data-id="at1"], [data-id="duas-condicoes"] { --lt: 1.16; --lr: 1.1; }
+[data-id="editor"] { --lt: 1.14; --lr: 1.2; }
+[data-id="capa"], [data-id="prazer-java"], [data-id="c5"], [data-id="concluida"], [data-id="plano-b"] { --lt: 1.12; --lr: 1.3; }
+[data-id="at2"] { --lt: 1.12; --lr: 1.1; }
+[data-id="at7"] { --lt: 1.12; --lr: 1.05; }
+[data-id="historia"] { --lt: 1.12; --lr: 1; }
+[data-id="instrucoes"] { --lt: 1.1; --lr: 1; }
+[data-id="at5"] { --lt: 1.08; --lr: 1.1; }
+[data-id="historia-java"] { --lt: 1.06; --lr: 1.1; }
+[data-id="m4"], [data-id="final"] { --lt: 1.06; --lr: 1.05; }
+[data-id="maldicao"] { --lt: 1.05; --lr: 1.3; }
+[data-id="m1"], [data-id="m2"], [data-id="m3"] { --lt: 1; --lr: 1; }
+/* folga para a letra maior: menos vão entre as peças nos slides mais cheios */
+[data-id="at1"] .q__corpo, [data-id="at2"] .q__corpo { gap: 13px; }
+[data-id="at5"] .q__corpo { gap: 9px; }
+[data-id="at1"] .q__cab, [data-id="at2"] .q__cab, [data-id="at5"] .q__cab { margin-bottom: 16px; }
+[data-id="at5"] .dica, [data-id="at1"] .dica { padding-top: 10px; padding-bottom: 8px; }
+[data-id="maldicao"] .q__corpo { gap: 16px; padding-top: 34px; }
+[data-id="else"] .bifurca { --lt: 1; }
+[data-id="historia"] .q__corpo > .col:last-child { padding-left: 34px; }
+[data-id="instrucoes"] .q__corpo { gap: 16px; } [data-id="instrucoes"] .pil { --lt: 1; padding-top: 7px; padding-bottom: 7px; }

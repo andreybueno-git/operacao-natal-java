@@ -8,8 +8,8 @@
 .cod--pp pre { font-size: 27px; padding: 16px 12px 18px 0; }   /* 23 até 29/11 */
 .con--pp pre { font-size: 27px; }   /* 24 até 29/11 */
 .con--pp { padding: 16px 50px 18px; }
-.lst--p li { font-size: 28px; padding: 9px 8px; gap: 18px; }
-.lst--p li > b { width: 46px; height: 46px; font-size: 28px; }
+.lst--p li { font-size: calc(28px * var(--lt, 1)); padding: 9px 8px; gap: 18px; }
+.lst--p li > b { width: 46px; height: 46px; font-size: calc(28px * var(--lt, 1)); }
 .tab code { font: 700 .94em/1.2 var(--f-mono-u); font-variant-ligatures: none; }
 .slide.entrando .tab--entra tbody tr { animation: linha-tab .42s var(--sai) backwards; animation-delay: calc(var(--n) * 90ms + 420ms); }
 @keyframes linha-tab { from { opacity: 0; transform: translateX(-28px); } }
@@ -19,7 +19,7 @@
 .slide[data-etapa="5"] .peca--5, .slide[data-etapa="6"] .peca--6 { transform: translate(-6px, -10px); box-shadow: 16px 20px 0 var(--ouro); }
 .slide[data-etapa="5"] .mk-5, .slide[data-etapa="6"] .mk-6 { background: var(--ouro-2); color: #1c1503; box-shadow: 0 0 0 5px var(--ouro-2); }
 .g5.pecas .card { padding: 20px 22px 22px; }
-.g5.pecas .card h3 { font-size: 34px; } .g5.pecas .card p { font-size: 25px; }
+.g5.pecas .card h3 { font-size: 34px; } .g5.pecas .card p { font-size: calc(25px * var(--lt, 1)); }
 
 /* tarja de "confidencial": o que está embaixo só aparece na etapa */
 .tarja { position: relative; display: inline-block; padding: 3px 14px 4px; background: #fffdf4; border: 3px solid var(--tinta); font-weight: 700; white-space: pre; }
@@ -55,7 +55,7 @@
 /* ------------------------------------------------------------------ 22. entrada, processamento e saída */
 .eps .card { min-height: 290px; }
 .eps .card h3 { font-size: 48px; }
-.eps .card p { font-size: 32px; }
+.eps .card p { font-size: calc(32px * var(--lt, 1)); }
 .eps__saida { display: inline-block; padding: 4px 14px 5px; background: #fffdf4; border: 3px solid var(--tinta); font: 700 28px/1.3 var(--f-mono-u) !important; color: var(--tinta) !important; }
 
 /* ------------------------------------------------------------------ 23. variável: a caixa com etiqueta */
@@ -68,7 +68,7 @@
 .caixa__tipo { position: absolute; z-index: 4; left: 58px; bottom: 22px; padding: 7px 12px 5px; background: var(--tinta); color: var(--ouro-2); font: 700 30px/1 var(--f-mono-u); transition: transform .3s var(--mola), opacity .2s; }
 .caixa__etq { position: absolute; z-index: 5; left: 300px; bottom: 150px; padding: 12px 20px 11px 50px; background: var(--papel-2); border: 4px solid var(--tinta); font: 700 30px/1 var(--f-mono-u); color: var(--tinta); transform: rotate(9deg); transform-origin: 20px 50%; transition: transform .7s var(--mola), opacity .2s; }
 .caixa__etq::before { content: ""; position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--tinta); }
-.caixa__leg { position: absolute; font: 700 19px/1 var(--f-carimbo-u); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); transition: opacity .3s; }
+.caixa__leg { position: absolute; font: 700 calc(19px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); transition: opacity .3s; }
 .caixa__leg--etq { left: 392px; bottom: 96px; } .caixa__leg--dentro { left: 162px; bottom: 26px; z-index: 4; color: #fff7e6; }
 /* antes de cada etapa: sem carimbo de tipo, sem etiqueta, valor no ar e tampa aberta */
 .slide:not(.e1) .caixa__tipo { opacity: 0; transform: scale(1.8) rotate(-8deg); }
@@ -82,11 +82,11 @@
 .tab--tipos td:first-child code::before { content: ""; position: absolute; left: 0; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: var(--c); border: 3px solid var(--tinta); box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .2); }
 .tab--tipos tr:nth-child(1) { --c: var(--vermelho-2); } .tab--tipos tr:nth-child(2) { --c: var(--ouro); } .tab--tipos tr:nth-child(3) { --c: var(--verde); }
 .tab--tipos tr:nth-child(4) { --c: #2f6fd6; } .tab--tipos tr:nth-child(5) { --c: var(--papel-2); }
-.tab--tipos td { font-size: 33px; }
+.tab--tipos td { font-size: calc(33px * var(--lt, 1)); }
 
 /* ------------------------------------------------------------------ 25. aspas: legenda colorida e a caixa que recusa texto */
 .legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-.legenda li { display: flex; align-items: center; gap: 20px; font-size: 32px; line-height: 1.24; }
+.legenda li { display: flex; align-items: center; gap: 20px; font-size: calc(32px * var(--lt, 1)); line-height: 1.24; }
 .legenda code { flex: none; min-width: 84px; padding: 8px 12px 7px; text-align: center; background: var(--c); color: var(--ct, #1c1503); border: 4px solid var(--tinta); font: 700 34px/1 var(--f-mono-u); white-space: pre; }
 .legenda--a { --c: var(--ouro-2); } .legenda--b { --c: var(--verde-2); } .legenda--c { --c: #ffab66; }
 .legenda b { font-weight: 800; }
@@ -117,12 +117,12 @@
 .junta__p--res { background: #fffdf4; }
 
 /* ------------------------------------------------------------------ 29. o + soma ou junta: a conta, da esquerda para a direita */
-.tab--soma td { padding-top: 11px; padding-bottom: 11px; font-size: 29px; }
-.tab--soma .jv { font-size: 26px; }
+.tab--soma td { padding-top: 11px; padding-bottom: 11px; font-size: calc(29px * var(--lt, 1)); }
+.tab--soma .jv { font-size: calc(26px * var(--lt, 1)); }
 /* operadores aritméticos (slide 81, página 37 do PDF de 29/11) */
-.tab--ar td { padding-top: 12px; padding-bottom: 12px; font-size: 32px; }
+.tab--ar td { padding-top: 12px; padding-bottom: 12px; font-size: calc(32px * var(--lt, 1)); }
 .tab--ar td:first-child { width: 160px; text-align: center; }
-.tab--ar .jv { font-size: 34px; }
+.tab--ar .jv { font-size: calc(34px * var(--lt, 1)); }
 .q--aritmeticos .pils { margin-top: 26px; }
 /* a turma diz o que cada operador faz antes de ver: a linha (data-passo 1 a 5) fica à vista com o
    símbolo, e só o que está dentro das células "O que faz" e "Exemplo" espera a etapa dela, como os
@@ -147,8 +147,8 @@
 .sim { background: var(--verde); color: #f4fff9; } .nao { background: var(--vermelho); color: #fff7e6; }
 .tarja--vf { padding: 0; border: 0; background: none; } .tarja--vf::after { inset: 0; }
 .tab .seta, .teste i, .circuito i { font: 800 1.1em/1 var(--f-titulo-u); font-style: normal; color: var(--cm-t); }
-.rotulo-campo { margin: 0 0 -8px; font: 700 20px/1 var(--f-carimbo-u); letter-spacing: .16em; text-transform: uppercase; color: var(--cm-2, var(--ouro-2)); }
-.lst--pp li { font-size: 26px; padding: 6px 8px; } .lst--pp li > b { width: 40px; height: 40px; font-size: 24px; }
+.rotulo-campo { margin: 0 0 -8px; font: 700 calc(20px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .16em; text-transform: uppercase; color: var(--cm-2, var(--ouro-2)); }
+.lst--pp li { font-size: calc(26px * var(--lt, 1)); padding: 6px 8px; } .lst--pp li > b { width: 40px; height: 40px; font-size: calc(24px * var(--lt, 1)); }
 
 /* 34. comentários: quando o programa roda, os recados ficam de fora */
 .q--comentarios .j-c { transition: opacity .4s var(--troca); }
@@ -166,15 +166,15 @@
 .slide.e2 .semaforo--cond .semaforo__f { background: var(--vermelho-2); box-shadow: inset 0 0 0 5px #000, 0 0 34px var(--vermelho-2); }
 
 /* 37. relacionais */
-.tab--rel td { padding-top: 9px; padding-bottom: 9px; font-size: 32px; }
+.tab--rel td { padding-top: 9px; padding-bottom: 9px; font-size: calc(32px * var(--lt, 1)); }
 .tab--rel td.op { width: 190px; font-size: 44px; font-weight: 800; }
-.tab--rel td.mono { font-size: 32px; white-space: pre; }
+.tab--rel td.mono { font-size: calc(32px * var(--lt, 1)); white-space: pre; }
 
 /* 38. = guarda, == compara */
 .iguais { gap: 46px; }
 .igual { text-align: center; padding: 30px 30px 26px; }
 .igual__c { display: inline-block; margin-bottom: 18px; padding: 14px 26px 12px; background: var(--tinta); color: var(--papel-2); font: 700 50px/1 var(--f-mono-u); white-space: pre; }
-.igual h3 { font-size: 50px; } .igual p { font-size: 31px; }
+.igual h3 { font-size: 50px; } .igual p { font-size: calc(31px * var(--lt, 1)); }
 .igual--1 { box-shadow: 10px 10px 0 var(--ouro); } .igual--2 { box-shadow: 10px 10px 0 var(--verde); }
 .mini-caixa { position: relative; width: 170px; height: 150px; margin: 18px auto 0; }
 .mini-caixa span { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: var(--vermelho-2); border: 5px solid var(--tinta); box-shadow: 8px 8px 0 var(--tinta); }
@@ -189,7 +189,7 @@
 /* 39 e 49. a cancela: só passa quando a condição é true */
 .teste { display: flex; align-items: center; gap: 14px; margin: 0; font: 700 30px/1 var(--f-mono-u); }
 .teste code { padding: 9px 14px 8px; background: var(--tinta); color: var(--papel-2); white-space: pre; }
-.teste small { font: 400 24px/1.2 var(--f-texto-u); color: var(--tinta-2); }
+.teste small { font: 400 calc(24px * var(--lt, 1))/1.2 var(--f-texto-u); color: var(--tinta-2); }
 .teste--p { font-size: 28px; }
 .q--if .mk { padding: 0 .1em; margin: 0 -.1em; }
 .q--if .mk-a { background: var(--vermelho-3); color: #2a0707; } .q--if .mk-b { background: var(--ouro-2); color: #1c1503; } .q--if .mk-c { background: var(--verde-2); color: #06241f; }
@@ -201,7 +201,7 @@
 .cancela__luzes { position: absolute; z-index: 2; left: 60%; bottom: 196px; display: flex; gap: 10px; padding: 9px 10px; margin-left: -10px; background: var(--tinta); }
 .cancela__luz { display: grid; justify-items: center; gap: 5px; }
 .cancela__luz i { width: 34px; height: 34px; border-radius: 50%; background: var(--vermelho-2); box-shadow: 0 0 18px var(--vermelho-2); transition: background .16s steps(2, end), box-shadow .2s; }
-.cancela__luz small { font: 700 13px/1 var(--f-carimbo-u); letter-spacing: .08em; text-transform: uppercase; color: var(--papel); white-space: nowrap; }
+.cancela__luz small { font: 700 calc(13px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .08em; text-transform: uppercase; color: var(--papel); white-space: nowrap; }
 .cancela__carga { position: absolute; left: 2%; bottom: 24px; width: 104px; height: auto; transition: transform .9s var(--troca) .15s; }
 .cancela__treno { position: absolute; right: 0; bottom: 30px; width: 150px; color: var(--vermelho); }
 .cancela__treno svg { display: block; width: 100%; height: auto; }
@@ -229,8 +229,8 @@
 .bifurca__trilho::before { content: ""; position: absolute; left: 50%; top: -42px; width: 6px; height: 42px; margin-left: -3px; background: var(--tinta); }
 .bifurca__lado { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 18px 12px 20px; background: var(--papel-2); border: 4px solid var(--tinta); box-shadow: 8px 8px 0 var(--tinta); transition: opacity .3s var(--troca), transform .4s var(--sai); }
 .bifurca__lado .sim, .bifurca__lado .nao { font-size: 34px; }
-.bifurca__lado small { font: 700 24px/1 var(--f-mono-u); color: var(--tinta-2); }
-.bifurca__lado p { margin: 6px 0 0; padding: 6px 14px; background: #fffdf4; border: 3px solid var(--tinta); font: 700 28px/1.2 var(--f-mono-u); white-space: pre; }
+.bifurca__lado small { font: 700 calc(24px * var(--lt, 1))/1 var(--f-mono-u); color: var(--tinta-2); }
+.bifurca__lado p { margin: 6px 0 0; padding: 6px 14px; background: #fffdf4; border: 3px solid var(--tinta); font: 700 calc(28px * var(--lt, 1))/1.2 var(--f-mono-u); white-space: pre; }
 .bifurca__ficha { position: absolute; z-index: 3; left: 50%; top: 70px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: var(--vermelho-2); border: 4px solid var(--tinta); box-shadow: inset -5px -5px 0 rgba(0, 0, 0, .22); }
 .slide[data-etapa="1"] .bifurca__lado--f, .slide[data-etapa="2"] .bifurca__lado--v { opacity: .32; }
 .slide[data-etapa="1"] .bifurca__lado--v, .slide[data-etapa="2"] .bifurca__lado--f { transform: translateY(-6px); box-shadow: 12px 14px 0 var(--cm); }
@@ -247,9 +247,9 @@
 .regua { position: relative; display: grid; grid-template-columns: 1fr 4fr 4fr; margin-top: 44px; border: 4px solid var(--tinta); box-shadow: 8px 8px 0 var(--tinta); }
 .regua__z { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 10px 10px 9px; border-left: 4px solid var(--tinta); }
 .regua__z:first-child { border-left: 0; }
-.regua__z b { font: 800 34px/1 var(--f-titulo-u); } .regua__z small { font: 700 20px/1 var(--f-carimbo-u); letter-spacing: .12em; text-transform: uppercase; }
+.regua__z b { font: 800 34px/1 var(--f-titulo-u); } .regua__z small { font: 700 calc(20px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .12em; text-transform: uppercase; }
 .regua__z--0 { background: var(--vermelho-3); } .regua__z--1 { background: var(--ouro-2); } .regua__z--2 { background: var(--verde-2); }
-.regua__m { position: absolute; left: 38.9%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 7px 14px 6px; background: var(--tinta); color: var(--papel-2); font: 700 20px/1 var(--f-carimbo-u); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.regua__m { position: absolute; left: 38.9%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 7px 14px 6px; background: var(--tinta); color: var(--papel-2); font: 700 calc(20px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .regua__m::after { content: ""; position: absolute; left: 50%; top: 100%; width: 18px; height: 12px; margin-left: -9px; background: var(--tinta); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .slide.entrando .regua__m { animation: marca-desce .5s var(--mola) .9s backwards; }
 @keyframes marca-desce { from { opacity: 0; transform: translate(-50%, -40px); } }
@@ -264,16 +264,16 @@
 .circuito b { box-shadow: 0 0 0 4px var(--tinta); }
 
 /* 51. resumo */
-.tab--resumo td { padding-top: 20px; padding-bottom: 20px; font-size: 34px; }
+.tab--resumo td { padding-top: 20px; padding-bottom: 20px; font-size: calc(34px * var(--lt, 1)); }
 .tab--resumo td:first-child { white-space: nowrap; }
 
 /* 52 e 53. as fichas da triagem */
 .fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .fichas li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px 12px; background: var(--papel-2); color: var(--tinta); border: 4px solid var(--tinta); box-shadow: 6px 6px 0 rgba(11, 11, 13, .9); }
-.fichas b { flex-basis: 100%; font: 800 26px/1 var(--f-titulo-u); text-transform: uppercase; letter-spacing: .04em; }
-.fichas code { padding: 4px 8px 3px; background: var(--tinta); color: var(--papel-2); font: 600 19px/1.2 var(--f-mono-u); white-space: pre; }
+.fichas b { flex-basis: 100%; font: 800 calc(26px * var(--lt, 1))/1 var(--f-titulo-u); text-transform: uppercase; letter-spacing: .04em; }
+.fichas code { padding: 4px 8px 3px; background: var(--tinta); color: var(--papel-2); font: 600 calc(19px * var(--lt, 1))/1.2 var(--f-mono-u); white-space: pre; }
 .fichas__q { margin-left: auto; font: 800 34px/1 var(--f-titulo-u); color: var(--vermelho); }
-.fichas .tarja { flex-basis: auto; margin-top: 4px; font: 700 21px/1.2 var(--f-mono-u); }
+.fichas .tarja { flex-basis: auto; margin-top: 4px; font: 700 calc(21px * var(--lt, 1))/1.2 var(--f-mono-u); }
 .q--c5 .fichas { grid-template-columns: 1fr; gap: 14px; }
 .q--c5 .fichas b { flex-basis: auto; margin-right: 8px; }
 .q--c5 .fichas .tarja { margin-left: 0; }
@@ -301,18 +301,18 @@
 @keyframes conta-sobe { from { --num: 3; } }
 
 /* 56. o for: três partes e a volta */
-.q--for .g3.pecas .card h3 { font-size: 30px; } .q--for .g3.pecas .card p { font-size: 25px; }
+.q--for .g3.pecas .card h3 { font-size: 30px; } .q--for .g3.pecas .card p { font-size: calc(25px * var(--lt, 1)); }
 .q--for .g3.pecas .card { padding: 18px 20px 20px; }
 .orbita { position: relative; width: 300px; height: 300px; margin: 0 auto; }
 .orbita__trilho { position: absolute; inset: 22px; border: 8px dashed var(--tinta); border-radius: 50%; }
 .orbita__bola { position: absolute; z-index: 2; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: var(--vermelho-2); border: 4px solid var(--tinta); box-shadow: inset -6px -6px 0 rgba(0, 0, 0, .22); transform: translateY(-128px); }
 .slide.e4 .orbita__bola { animation: orbita-gira 4.5s linear .3s backwards; }
 @keyframes orbita-gira { from { transform: rotate(0) translateY(-128px); } to { transform: rotate(1800deg) translateY(-128px); } }
-.orbita__p { position: absolute; padding: 5px 10px 4px; background: var(--tinta); color: var(--papel-2); font: 700 17px/1 var(--f-carimbo-u); letter-spacing: .12em; text-transform: uppercase; }
+.orbita__p { position: absolute; padding: 5px 10px 4px; background: var(--tinta); color: var(--papel-2); font: 700 calc(17px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .12em; text-transform: uppercase; }
 .orbita__p--1 { left: 50%; top: -12px; transform: translateX(-50%); } .orbita__p--2 { right: -22px; bottom: 44px; } .orbita__p--3 { left: -22px; bottom: 44px; }
 @property --volta { syntax: "<integer>"; initial-value: 5; inherits: false; }
 .orbita__meio { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 2px; transition: opacity .3s; }
-.orbita__meio small { font: 700 19px/1 var(--f-carimbo-u); letter-spacing: .16em; text-transform: uppercase; }
+.orbita__meio small { font: 700 calc(19px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .16em; text-transform: uppercase; }
 .orbita__meio b { --volta: 5; counter-reset: v var(--volta); font: 800 110px/.9 var(--f-titulo-u); color: var(--cm-t); }
 .orbita__meio b::after { content: counter(v); }
 .slide:not(.e4) .orbita__meio { opacity: 0; }
@@ -324,7 +324,7 @@
 .mesmo { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; gap: 12px 26px; }
 .mesmo__c { padding: 14px 24px 12px; background: var(--tinta); color: var(--papel-2); font: 700 50px/1 var(--f-mono-u); white-space: pre; box-shadow: 8px 8px 0 var(--cm); }
 .mesmo span { font: italic 400 34px/1 var(--f-texto-u); color: var(--tinta-2); }
-.mesmo p { margin: 0 0 0 20px; font: italic 400 34px/1.26 var(--f-texto-u); }
+.mesmo p { margin: 0 0 0 20px; font: italic 400 calc(34px * var(--lt, 1))/1.26 var(--f-texto-u); }
 .odo { display: flex; align-items: center; justify-content: center; gap: 22px; }
 .odo small, .restam small { font: 700 26px/1 var(--f-carimbo-u); letter-spacing: .14em; text-transform: uppercase; }
 .odo__janela { display: block; width: 150px; height: 180px; overflow: hidden; background: #160306; border: 6px solid var(--tinta); box-shadow: 8px 8px 0 var(--cm); }
@@ -339,7 +339,7 @@
 .slide:not(.e1) .passos-i--1, .slide:not(.e2) .passos-i--2 { opacity: .22; transform: scale(.94); }
 
 /* 58 e 63. testes de mesa */
-.tab--mesa td { font-size: 32px; } .tab--mesa td:first-child { width: 170px; }
+.tab--mesa td { font-size: calc(32px * var(--lt, 1)); } .tab--mesa td:first-child { width: 170px; }
 .tab--mesa td.mono { white-space: pre; }
 .odo--mesa .odo__janela { width: 120px; height: 140px; } .odo--mesa .odo__fita b { height: 140px; font-size: 96px; }
 .slide.e2 .odo--mesa .odo__fita, .slide.e1 .q--while .odo__fita--4 { transform: translateY(-25%); }
@@ -375,13 +375,13 @@
 .vem::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--c); border: 3px solid var(--tinta); box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .2); }
 .vem--1 { --c: var(--vermelho-2); } .vem--2 { --c: var(--ouro); } .vem--3 { --c: var(--verde); } .vem--4 { --c: #2f6fd6; }
 .etapas3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 4px solid var(--tinta); }
-.etapas3 li { display: flex; align-items: center; gap: 14px; padding: 9px 16px 8px; background: var(--papel-2); border-left: 4px solid var(--tinta); font: 700 22px/1.1 var(--f-carimbo-u); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.etapas3 li { display: flex; align-items: center; gap: 14px; padding: 9px 16px 8px; background: var(--papel-2); border-left: 4px solid var(--tinta); font: 700 calc(22px * var(--lr, 1))/1.1 var(--f-carimbo-u); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
 .etapas3 li:first-child { border-left: 0; }
-.etapas3 b { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--papel-3); color: var(--tinta); font: 800 24px/1 var(--f-titulo-u); }
+.etapas3 b { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--papel-3); color: var(--tinta); font: 800 calc(24px * var(--lr, 1))/1 var(--f-titulo-u); }
 .etapas3 .feita { background: var(--verde-2); color: #06241f; } .etapas3 .feita b { background: var(--verde); color: #f4fff9; }
 .etapas3 .atual { background: var(--cm); color: var(--cm-tinta); } .etapas3 .atual b { background: var(--tinta); color: var(--ouro-2); }
-.tab--testes td { font-size: 31px; } .tab--testes td:first-child { width: 220px; font-size: 40px; font-weight: 800; }
-.tab--testes .tarja { font-size: 28px; }
+.tab--testes td { font-size: calc(31px * var(--lt, 1)); } .tab--testes td:first-child { width: 220px; font-size: 40px; font-weight: 800; }
+.tab--testes .tarja { font-size: calc(28px * var(--lt, 1)); }
 
 /* 76. missão concluída */
 .cartela--fim .cartela__texto { top: 150px; width: 1060px; }
@@ -394,9 +394,9 @@
 
 /* 78 a 80. Scanner e a aba STDIN */
 .scanner-cartas { gap: 22px; align-content: center; }
-.scanner-cartas .card { padding: 20px 22px 22px; } .scanner-cartas .card h3 { font-size: 30px; } .scanner-cartas .card p { font-size: 27px; }
+.scanner-cartas .card { padding: 20px 22px 22px; } .scanner-cartas .card h3 { font-size: 30px; } .scanner-cartas .card p { font-size: calc(27px * var(--lt, 1)); }
 .stdin { margin: 0; background: #fffdf4; border: 4px solid var(--tinta); box-shadow: 10px 10px 0 var(--cm); }
-.stdin figcaption { display: flex; gap: 0; border-bottom: 4px solid var(--tinta); font: 700 20px/1 var(--f-carimbo-u); letter-spacing: .14em; text-transform: uppercase; }
+.stdin figcaption { display: flex; gap: 0; border-bottom: 4px solid var(--tinta); font: 700 calc(20px * var(--lr, 1))/1 var(--f-carimbo-u); letter-spacing: .14em; text-transform: uppercase; }
 .stdin figcaption span, .stdin figcaption b { padding: 12px 20px 10px; }
 .stdin figcaption span { color: var(--tinta-2); border-right: 4px solid var(--tinta); }
 .stdin figcaption b { background: var(--cm); color: var(--cm-tinta); }
